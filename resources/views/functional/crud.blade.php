@@ -1,0 +1,12 @@
+@extends('layout_public.front')
+
+@section('main')
+    <div class="d-flex justify-content-center align-items-center w-100 overflow-hidden" style="height: 100vh;">
+        <iframe src="https://zeustainable.github.io/crud/crud.html"
+            allowTransparency="true"
+            frameborder="0"
+            class="rounded"
+            style="width: 100%; height: 100%;">
+        </iframe>
+    </div>
+@endsection
