@@ -7,6 +7,7 @@
     <meta name="author" content="" />
     <meta name="generator" content="" />
     <title>Portfolio · {{ $title }}</title>
+    <link rel="icon" type="image/x-icon" href="/assets/img/public/logo/logo.png" />
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 </head>
 <body>

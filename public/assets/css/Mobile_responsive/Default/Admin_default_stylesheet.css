@@ -1,0 +1,33 @@
+/* === Mobile Sidebar === */
+#mobileSidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100%;
+    background: #212529;
+    color: white;
+    transition: left 0.3s ease-in-out;
+    z-index: 1050;
+    padding-top: 1rem;
+}
+
+#mobileSidebar.active {
+    left: 0;
+}
+
+#sidebarToggleTwo {
+    background-color: transparent !important;
+}
+
+/* === Responsive Adjustments === */
+@media (max-width: 768px) {
+    /* Desktop sidebar hidden on mobile */
+    .sidebar {
+        transform: translateX(-280px);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+}
