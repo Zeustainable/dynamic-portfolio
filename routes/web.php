@@ -31,9 +31,9 @@ Route::view('/calculator', 'functional.calculator', ['title' => 'Calculator', 'a
 Route::view('/crud', 'functional.crud', ['title' => 'Crud', 'active' => 'crud']);
 
 Route::view('/admin', 'admin.admin', ['title' => 'Admin', 'active' => 'admin']);
-    Route::view('/admin_dashboard', 'admin.dashboard', ['title' => 'Dashboard', 'active' => 'admin_dashboard']);
-    Route::view('/admin_home', 'admin.home', ['title' => 'Home', 'active' => 'admin_home']);
-    Route::view('/admin_about', 'admin.about', ['title' => 'About', 'active' => 'admin_about']);
-    Route::view('/admin_project', 'admin.project', ['title' => 'Project', 'active' => 'admin_project']);
-    Route::view('/admin_contact', 'admin.contact', ['title' => 'Contact', 'active' => 'admin_contact']);
-    //Route::view('/admin_user_management', 'admin.admin_user_management', ['title' => 'User Management', 'active' => 'admin']);
+    Route::view('/admin/dashboard', 'admin.dashboard', ['title' => 'Dashboard', 'active' => 'admin_dashboard']);
+    Route::view('/admin/home', 'admin.home', ['title' => 'Home', 'active' => 'admin_home']);
+    Route::view('/admin/about', 'admin.about', ['title' => 'About', 'active' => 'admin_about']);
+    Route::view('/admin/project', 'admin.project', ['title' => 'Project', 'active' => 'admin_project']);
+    Route::view('/admin/contact', 'admin.contact', ['title' => 'Contact', 'active' => 'admin_contact']);
+    //Route::view('/admin/user_management', 'admin.admin_user_management', ['title' => 'User Management', 'active' => 'admin']);

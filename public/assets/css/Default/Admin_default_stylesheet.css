@@ -161,3 +161,20 @@ body {
 #sidebarOverlay.active {
     display: block;
 }
+
+.card-body-custom {
+    min-height: 73vh;
+    max-height: 73vh;
+}
+
+.table-responsive {
+    overflow-y: auto;
+    max-height: 73vh;
+}
+
+.contact-description {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 5rem;
+}

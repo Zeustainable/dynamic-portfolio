@@ -9,27 +9,27 @@
     
     <ul class="nav flex-column">
         <li class="nav-item mb-2 mt-1 pt-1">
-            <a class="nav-link text-white {{ $active == 'admin_dashboard' ? 'active' : '' }}" href="/admin_dashboard">
+            <a class="nav-link text-white {{ $active == 'admin_dashboard' ? 'active' : '' }}" href="/admin/dashboard">
                 <i class="bi bi-speedometer2 me-2"></i> Dashboard
             </a>
         </li>
         <li class="nav-item my-1 pt-2" style="border-top: 1px solid #343a40;">
-            <a class="nav-link text-white {{ $active == 'admin_home' ? 'active' : '' }}" href="/admin_home">
+            <a class="nav-link text-white {{ $active == 'admin_home' ? 'active' : '' }}" href="/admin/home">
                 <i class="bi bi-house-door me-2"></i> Home
             </a>
         </li>
         <li class="nav-item my-1 pt-2" style="border-top: 1px solid #343a40;">
-            <a class="nav-link text-white {{ $active == 'admin_about' ? 'active' : '' }}" href="/admin_about">
+            <a class="nav-link text-white {{ $active == 'admin_about' ? 'active' : '' }}" href="/admin/about">
                 <i class="bi bi-person me-2"></i> About
             </a>
         </li>
         <li class="nav-item my-1 pt-2" style="border-top: 1px solid #343a40;">
-            <a class="nav-link text-white {{ $active == 'admin_project' ? 'active' : '' }}" href="/admin_project">
+            <a class="nav-link text-white {{ $active == 'admin_project' ? 'active' : '' }}" href="/admin/project">
                 <i class="bi bi-box-seam me-2"></i> Project
             </a>
         </li>
         <li class="nav-item my-1 pt-2" style="border-top: 1px solid #343a40;">
-            <a class="nav-link text-white {{ $active == 'admin_contact' ? 'active' : '' }}" href="/admin_contact">
+            <a class="nav-link text-white {{ $active == 'admin_contact' ? 'active' : '' }}" href="/admin/contact">
                 <i class="bi bi-chat-dots me-2"></i> Contact
             </a>
         </li>
@@ -52,27 +52,27 @@
     
     <ul class="nav flex-column">
         <li class="nav-item mb-2 mt-1 pt-1">
-            <a class="nav-link text-white {{ $active == 'admin_dashboard' ? 'active' : '' }}" href="/admin_dashboard">
+            <a class="nav-link text-white {{ $active == 'admin_dashboard' ? 'active' : '' }}" href="/admin/dashboard">
                 <i class="bi bi-speedometer2 me-2"></i> Dashboard
             </a>
         </li>
         <li class="nav-item my-1 pt-2" style="border-top: 1px solid #343a40;">
-            <a class="nav-link text-white {{ $active == 'admin_home' ? 'active' : '' }}" href="/admin_home">
+            <a class="nav-link text-white {{ $active == 'admin_home' ? 'active' : '' }}" href="/admin/home">
                 <i class="bi bi-house-door me-2"></i> Home
             </a>
         </li>
         <li class="nav-item my-1 pt-2" style="border-top: 1px solid #343a40;">
-            <a class="nav-link text-white {{ $active == 'admin_about' ? 'active' : '' }}" href="/admin_about">
+            <a class="nav-link text-white {{ $active == 'admin_about' ? 'active' : '' }}" href="/admin/about">
                 <i class="bi bi-person me-2"></i> About
             </a>
         </li>
         <li class="nav-item my-1 pt-2" style="border-top: 1px solid #343a40;">
-            <a class="nav-link text-white {{ $active == 'admin_project' ? 'active' : '' }}" href="/admin_project">
+            <a class="nav-link text-white {{ $active == 'admin_project' ? 'active' : '' }}" href="/admin/project">
                 <i class="bi bi-box-seam me-2"></i> Project
             </a>
         </li>
         <li class="nav-item my-1 pt-2" style="border-top: 1px solid #343a40;">
-            <a class="nav-link text-white {{ $active == 'admin_contact' ? 'active' : '' }}" href="/admin_contact">
+            <a class="nav-link text-white {{ $active == 'admin_contact' ? 'active' : '' }}" href="/admin/contact">
                 <i class="bi bi-chat-dots me-2"></i> Contact
             </a>
         </li>
