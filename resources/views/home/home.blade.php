@@ -68,7 +68,7 @@
                     data-aos-delay="300"
                     data-aos-offset="0"
                     data-aos-duration="2400">
-                    <a href="?page=Contact" class="text-decoration-none text-black">Contact</a>
+                    <a href="/contact" class="text-decoration-none text-black">Contact</a>
                 </button>
             </div>
             <div class="col-md-5">

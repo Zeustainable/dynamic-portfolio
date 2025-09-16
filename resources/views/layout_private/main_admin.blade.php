@@ -1,7 +1,7 @@
 <!-- Main Content -->
 <div class="main-content" id="mainContent">
     <!-- Top Navbar -->
-    <nav class="navbar navbar-expand-lg">
+    <nav class="navbar navbar-expand-lg position-sticky top-0 bg-white shadow-sm z-3">
         <div class="container-fluid">
             <button class="sidebar-toggle" id="sidebarToggle">
                 <i class="bi bi-list"></i>

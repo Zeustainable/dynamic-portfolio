@@ -163,6 +163,7 @@ body {
 }
 
 .card-body-custom {
+    overflow-y: auto;
     min-height: 73vh;
     max-height: 73vh;
 }
