@@ -3,7 +3,9 @@
     <div class="sidebar-header">
         <a href="#" class="sidebar-brand">
             <i class="bi bi-shield-lock-fill me-2"></i>
-            Admin Panel
+            <span class="fw-bold text-uppercase">
+                Admin Panel
+            </span>
         </a>
     </div>
     
@@ -41,7 +43,9 @@
     <div class="sidebar-header d-flex justify-content-between align-items-center">
         <a href="#" class="sidebar-brand d-flex align-items-center">
             <i class="bi bi-shield-lock-fill me-2"></i>
-            <span>Admin Panel</span>
+            <span class="text-uppercase">
+                Admin Panel
+            </span>
         </a>
 
         <!-- Only shows on mobile -->
