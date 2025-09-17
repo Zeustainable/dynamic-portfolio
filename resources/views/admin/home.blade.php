@@ -7,7 +7,10 @@
                 <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
                     <div class="d-flex justify-content-between">
                         <h6 class="h3 fw-bold">Home Page</h6>
-                        <a href="#" class="btn btn-light mb-2"><i class="bi bi-plus-lg me-2"></i>Add New Content</a>
+                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#homeAddModal">
+                            <i class="bi bi-plus-lg"></i>
+                            <span class="ms-2 d-none d-sm-inline">Add New Content</span>
+                        </button>
                     </div>
                 </div>
                 <div class="card-body card-body-custom p-0">

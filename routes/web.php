@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Resume_controller;
+use App\Http\Controllers\Login_controller;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -41,10 +42,15 @@ Route::view('/admin', 'admin.admin', ['title' => 'Admin', 'active' => 'admin']);
     Route::view('/admin/home', 'admin.home', ['title' => 'Home', 'active' => 'admin_home']);
     Route::view('/admin/about', 'admin.about', ['title' => 'About', 'active' => 'admin_about']);
     Route::get('/admin/about', [Resume_controller::class, 'view']);
+    Route::get('/admin/about/{id}', [Resume_controller::class, 'show']);
     Route::view('/admin/project', 'admin.project', ['title' => 'Project', 'active' => 'admin_project']);
     Route::view('/admin/contact', 'admin.contact', ['title' => 'Contact', 'active' => 'admin_contact']);
 
 // ================ FORM HANDLING ================ //
-Route::post('/auth/login', [App\Http\Controllers\Login_controller::class, 'authenticate']);
-Route::post('/auth/logout', [App\Http\Controllers\Login_controller::class, 'logout']);
-Route::post('/add_content/resume', [App\Http\Controllers\Resume_controller::class, 'store']);
+
+Route::post('/auth/login', [Login_controller::class, 'authenticate']);
+Route::post('/auth/logout', [Login_controller::class, 'logout']);
+
+Route::post('/add_content/resume', [Resume_controller::class, 'store']);
+Route::put('/edit_content/resume/{id}', [Resume_controller::class, 'update']);
+Route::delete('/delete_content/resume/{id}', [Resume_controller::class, 'destroy']);

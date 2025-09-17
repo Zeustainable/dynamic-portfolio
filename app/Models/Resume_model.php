@@ -22,6 +22,7 @@ class Resume_model extends Model
         'from_year',
         'to_month',
         'to_year',
-        'content_status'
+        'content_status',
+        'is_deleted'
     ];
 }
