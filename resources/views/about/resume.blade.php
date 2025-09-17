@@ -55,21 +55,32 @@
                     <div class="accordion-body">
                         <div class="container print-start my-4">
                             <div class="text-center mb-3">
-                                <h1 class="text-uppercase fs-3 fw-bolder">Rod Dominic Alarcon Satsatin</h1>
+                                @foreach($resume_header as $item)
+                                    @if($item->content_category == 'A')
+                                        <h1 class="text-uppercase fs-3 fw-bolder">{{ $item->content_title }}</h1>
+                                    @endif
+                                @endforeach
 
                                 <div class="d-flex justify-content-center gap-3 gap-md-5 flex-wrap contact-links">
-                                    <a class="text-decoration-none text-dark" href="mailto:roddominic.08@gmail.com">
-                                        <i class="bi bi-envelope-fill text-primary"></i> roddominic.08@gmail.com
-                                    </a>
-                                    <a class="text-decoration-none text-dark" href="tel:09763675138">
-                                        <i class="bi bi-telephone-fill text-primary"></i> +63 976 367 5138
-                                    </a>
-                                    <a class="text-decoration-none text-dark" href="https://www.linkedin.com/in/rod-dominic-satsatin/" target="_blank">
-                                        <i class="bi bi-linkedin text-primary"></i> rod-dominic-satsatin
-                                    </a>
-                                    <a class="text-decoration-none text-dark" href="https://github.com/Zeustainable" target="_blank">
-                                        <i class="bi bi-github text-primary"></i> Zeustainable
-                                    </a>
+                                    @foreach($resume_header as $item)
+                                        @if($item->content_category == 'B')
+                                            <a class="text-decoration-none text-dark" href="mailto:{{ $item->content_url }}">
+                                                <i class="bi bi-envelope-fill text-primary"></i> {{ $item->content_title }}
+                                            </a>
+                                        @elseif($item->content_category == 'C')
+                                            <a class="text-decoration-none text-dark" href="tel:{{ $item->content_url }}">
+                                                <i class="bi bi-telephone-fill text-primary"></i> {{ $item->content_title }}
+                                            </a>
+                                        @elseif($item->content_category == 'D')
+                                            <a class="text-decoration-none text-dark" href="{{ $item->content_url }}" target="_blank">
+                                                <i class="bi bi-linkedin text-primary"></i> {{ $item->content_title }}
+                                            </a>
+                                        @elseif($item->content_category == 'E')
+                                            <a class="text-decoration-none text-dark" href="{{ $item->content_url }}" target="_blank">
+                                                <i class="bi bi-github text-primary"></i> {{ $item->content_title }}
+                                            </a>
+                                        @endif
+                                    @endforeach
                                 </div>
                             </div>
 
@@ -77,77 +88,208 @@
                                 <span class="text-primary fs-5 fw-bolder section-header">OBJECTIVE</span>
                                 <hr class="hr-custom bg-dark opacity-100 rounded mt-1 mb-3" style="height: 3px;">
                                 <div class="mb-4">
-                                    <p>
-                                        To work progressively in an organization to meet company goals and objectives, while continuously 
-                                        developing my expertise, fostering teamwork, and aligning personal growth with the company's vision 
-                                        for sustained success.
-                                    </p>
+                                    @foreach($resume_header as $item)
+                                        @if($item->content_category == 'F')
+                                            <p>
+                                                {{ $item->content_url }}
+                                            </p>
+                                        @endif
+                                    @endforeach
                                 </div>
 
                                 <span class="text-primary fs-5 fw-bolder section-header">SKILLS AND PROFICIENCIES</span>
                                 <hr class="hr-custom bg-dark opacity-100 rounded mt-1 mb-3" style="height: 3px;">
                                 <div class="mb-4">
                                     <ul>
-                                        <li>Proficient understanding of C# .NET and PHP Framework.</li>
-                                        <li>Advanced understanding of front-end web development: HTML5, CSS3, JavaScript, and Bootstrap.</li>
-                                        <li>Efficient in managing database: MongoDB, SQL, MySQL, Database Design and Normalization.</li>
-                                        <li>Educational exposure to back-end programming languages: Turbo-C, Java, PHP, C#, C++, Node.js, and Dart.</li>
-                                        <li>Knowledgeable in UX/UI design with exposure to tools like Figma, Marvel, and Canva.</li>
-                                        <li>Practical experience with Adobe editing software: Adobe Photoshop, Adobe Premiere Pro, and Adobe Illustrator.</li>
-                                        <li>Efficient time management.</li>
-                                        <li>Adaptability to changing environment.</li>
-                                        <li>Effective collaboration and coordination with colleagues.</li>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'A')
+                                                @if($item->format_type == 'A')
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    </ul>
+
+                                    @foreach($resume_body as $item)
+                                            @if($item->content_category == 'A')
+                                            @if($item->format_type == 'B')
+                                                <div>
+                                                    <span class="fw-bold">{{ $item->content_title }}</span>
+                                                    <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                </div>
+                                                <ul>
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                </ul>
+                                            @endif
+                                        @endif
+                                    @endforeach
+
+                                    <ul>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'A')
+                                                @if($item->format_type == 'C')
+                                                    <li>
+                                                        <span>{{ $item->content_data }}</span>
+                                                        <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                    </li>
+                                                @endif
+                                            @endif
+                                        @endforeach
                                     </ul>
                                 </div>
 
                                 <span class="text-primary fs-5 fw-bolder section-header">WORK EXPERIENCE</span>
                                 <hr class="hr-custom bg-dark opacity-100 rounded mt-1 mb-3" style="height: 3px;">
-                                <div class="mb-1">
-                                    <div>
-                                        <span class="fw-bold">Web Development Engineer Intern (St. Dominic College of Asia)</span>
-                                        <span class="float-end">Jan 2025 – May 2025</span>
-                                    </div>
-                                    <ul>
-                                        <li>Developed a full-stack content management system using PHP CodeIgniter 3 framework and MySQL.</li>
-                                        <li>To identify the technical problems and establish the purpose of the website based on its target audience.</li>
-                                        <li>Implemented an admin panel and UI with dynamic content, responsive design, and cross-browser compatibility.</li>
-                                    </ul>
-                                </div>
                                 <div class="mb-4">
-                                    <div>
-                                        <span class="fw-bold">Freelance Web Developer (IRH Telereporting System)</span>
-                                        <span class="float-end">July 2025 – July 2025</span>
-                                    </div>
                                     <ul>
-                                        <li>Developed a full-stack referral tracking system using PHP CodeIgniter 3 framework and MySQL.</li>
-                                        <li>To improve tracking and communication using OGTT referrals, patient alerts, and GDM report submissions.</li>
-                                        <li>Developed interfaces for Midwives and Patients to enable efficient test monitoring, alerts, and feedback.</li>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'B')
+                                                @if($item->format_type == 'A')
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    </ul>
+
+                                    @foreach($resume_body as $item)
+                                            @if($item->content_category == 'B')
+                                            @if($item->format_type == 'B')
+                                                <div>
+                                                    <span class="fw-bold">{{ $item->content_title }}</span>
+                                                    <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                </div>
+                                                <ul>
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                </ul>
+                                            @endif
+                                        @endif
+                                    @endforeach
+
+                                    <ul>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'B')
+                                                @if($item->format_type == 'C')
+                                                    <li>
+                                                        <span>{{ $item->content_data }}</span>
+                                                        <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                    </li>
+                                                @endif
+                                            @endif
+                                        @endforeach
                                     </ul>
                                 </div>
 
                                 <span class="text-primary fs-5 fw-bolder section-header">EDUCATIONAL BACKGROUND</span>
                                 <hr class="hr-custom bg-dark opacity-100 rounded mt-1 mb-3" style="height: 3px;">
                                 <div class="mb-4">
-                                    <div>
-                                        <span class="fw-bold">De La Salle University-Dasmariñas, Dasmariñas Cavite</span>
-                                        <span class="float-end">Aug 2021 – July 2025</span>
-                                    </div>
                                     <ul>
-                                        <li>Bachelor of Science in Information Technology Specialized in Web Development – 3.77 GWA</li>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'C')
+                                                @if($item->format_type == 'A')
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    </ul>
+
+                                    @foreach($resume_body as $item)
+                                            @if($item->content_category == 'C')
+                                            @if($item->format_type == 'B')
+                                                <div>
+                                                    <span class="fw-bold">{{ $item->content_title }}</span>
+                                                    <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                </div>
+                                                <ul>
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                </ul>
+                                            @endif
+                                        @endif
+                                    @endforeach
+
+                                    <ul>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'C')
+                                                @if($item->format_type == 'C')
+                                                    <li>
+                                                        <span>{{ $item->content_data }}</span>
+                                                        <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                    </li>
+                                                @endif
+                                            @endif
+                                        @endforeach
                                     </ul>
                                 </div>
 
                                 <span class="text-primary fs-5 fw-bolder section-header">PROJECT</span>
                                 <hr class="hr-custom bg-dark opacity-100 rounded mt-1 mb-3" style="height: 3px;">
                                 <div class="mb-4">
-                                    <div>
-                                        <span class="fw-bold">Web-Based Appointment System (Our Lady of the Pillar Medical Center)</span>
-                                        <span class="float-end">Jan 2024 – Dec 2024</span>
-                                    </div>
                                     <ul>
-                                        <li>Designed and developed a full-stack appointment system using C#.NET framework and MongoDB.</li>
-                                        <li>To reduce patient waiting times and improving the efficiency of appointment management.</li>
-                                        <li>Integrated Doctors’ Clinical Schedule and HMO/CAAP Accreditation.</li>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'D')
+                                                @if($item->format_type == 'A')
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    </ul>
+
+                                    @foreach($resume_body as $item)
+                                            @if($item->content_category == 'D')
+                                            @if($item->format_type == 'B')
+                                                <div>
+                                                    <span class="fw-bold">{{ $item->content_title }}</span>
+                                                    <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                </div>
+                                                <ul>
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                </ul>
+                                            @endif
+                                        @endif
+                                    @endforeach
+
+                                    <ul>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'D')
+                                                @if($item->format_type == 'C')
+                                                    <li>
+                                                        <span>{{ $item->content_data }}</span>
+                                                        <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                    </li>
+                                                @endif
+                                            @endif
+                                        @endforeach
                                     </ul>
                                 </div>
 
@@ -155,18 +297,48 @@
                                 <hr class="hr-custom bg-dark opacity-100 rounded mt-1 mb-3" style="height: 3px;">
                                 <div class="mb-4">
                                     <ul>
-                                        <li>
-                                            <span>DLSU-D Lasallian CodeSpace</span>
-                                            <span class="float-end">Aug 2023 – May 2024</span>
-                                        </li>
-                                        <li>
-                                            <span>Consistent Student Leader</span>
-                                            <span class="float-end">Aug 2023 – July 2025</span>
-                                        </li>
-                                        <li>
-                                            <span>DLSU-D Information Technology Program Council - Director of Business Affairs</span>
-                                            <span class="float-end">Aug 2023 – July 2025</span>
-                                        </li>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'E')
+                                                @if($item->format_type == 'A')
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    </ul>
+
+                                    @foreach($resume_body as $item)
+                                            @if($item->content_category == 'E')
+                                            @if($item->format_type == 'B')
+                                                <div>
+                                                    <span class="fw-bold">{{ $item->content_title }}</span>
+                                                    <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                </div>
+                                                <ul>
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                </ul>
+                                            @endif
+                                        @endif
+                                    @endforeach
+
+                                    <ul>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'E')
+                                                @if($item->format_type == 'C')
+                                                    <li>
+                                                        <span>{{ $item->content_data }}</span>
+                                                        <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                    </li>
+                                                @endif
+                                            @endif
+                                        @endforeach
                                     </ul>
                                 </div>
 
@@ -174,26 +346,48 @@
                                 <hr class="hr-custom bg-dark opacity-100 rounded mt-1 mb-3" style="height: 3px;">
                                 <div class="mb-4">
                                     <ul>
-                                        <li>
-                                            <span>Dean’s Lister 1st Honor – 3.50 GPA</span>
-                                            <span class="float-end">.S.Y. 2021 – .S.Y. 2025</span>
-                                        </li>
-                                        <li>
-                                            <span>Course Certificate in Introduction to HTML (Sololearn)</span>
-                                            <span class="float-end">Jun 2023 - Aug 2023</span>
-                                        </li>
-                                        <li class="d-none">
-                                            <span>Course Certificate in Cybersecurity Administration (CISCO NetAcad)</span>
-                                            <span class="float-end">Aug 2023 - Sept 2023</span>
-                                        </li>
-                                        <li class="d-none">
-                                            <span>Course Certificate in Operating System and Endpoint Security (CISCO NetAcad)</span>
-                                            <span class="float-end">Oct 2023 - Dec 2023</span>
-                                        </li>
-                                        <li>
-                                            <span>Web Development Bootcamp Graduate (DLSU-D Lasallian CodeSpace)</span>
-                                            <span class="float-end">Sept 2023 – May 2024</span>
-                                        </li>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'F')
+                                                @if($item->format_type == 'A')
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    </ul>
+
+                                    @foreach($resume_body as $item)
+                                            @if($item->content_category == 'F')
+                                            @if($item->format_type == 'B')
+                                                <div>
+                                                    <span class="fw-bold">{{ $item->content_title }}</span>
+                                                    <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                </div>
+                                                <ul>
+                                                    @foreach(explode('=', $item->content_data) as $line)
+                                                        @if(trim($line) !== '')
+                                                            <li>{{ trim($line) }}</li>
+                                                        @endif
+                                                    @endforeach
+                                                </ul>
+                                            @endif
+                                        @endif
+                                    @endforeach
+
+                                    <ul>
+                                        @foreach($resume_body as $item)
+                                            @if($item->content_category == 'F')
+                                                @if($item->format_type == 'C')
+                                                    <li>
+                                                        <span>{{ $item->content_data }}</span>
+                                                        <span class="float-end">{{ $item->from_month }} {{ $item->from_year }} – {{ $item->to_month }} {{ $item->to_year }}</span>
+                                                    </li>
+                                                @endif
+                                            @endif
+                                        @endforeach
                                     </ul>
                                 </div>
                             </div>

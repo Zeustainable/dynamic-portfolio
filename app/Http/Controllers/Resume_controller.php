@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Resume_model;
+use App\Models\Resume_header_model;
 use Illuminate\Http\Request;
 
 class Resume_controller extends Controller
@@ -22,9 +23,29 @@ class Resume_controller extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a newly resume header created resource in storage.
      */
-    public function store(Request $request) {
+    public function store_header(Request $request) {
+        $rules = [
+            'content_category' => ['required'],
+            'content_status'   => ['required'],
+            'content_title'   => ['required'],
+            'content_url'   => ['required'],
+        ];
+
+        // Validate inputs
+        $validateData = $request->validate($rules);
+
+        // Save to database
+        Resume_header_model::create($validateData);
+
+        return redirect('/admin/about')->with('success', 'New Data Has Been Added!');
+    }
+
+    /**
+     * Store a newly resume body created resource in storage.
+     */
+    public function store_body(Request $request) {
         $rules = [
             'content_category' => ['required'],
             'format_type'      => ['required'],
@@ -78,24 +99,55 @@ class Resume_controller extends Controller
      * Display all the resource.
      */
     public function view() {
-        $data = Resume_model::all();
+        $resume_header = Resume_header_model::all();
+        $resume_body = Resume_model::all();
         return view('/admin/about', [
             'title' => 'About',
             'active' => 'admin_about',
-            'data' => $data
+            'resume_header' => $resume_header,
+            'resume_body' => $resume_body
+        ]);
+    }
+
+    /**
+     * Display all the resource in public page.
+     */
+    public function view_resume_public() {
+        $resume_header = Resume_header_model::where('content_status', 'published')
+            ->where('is_deleted', 0)
+            ->get();
+
+        $resume_body = Resume_model::where('content_status', 'published')
+            ->where('is_deleted', 0)
+            ->get();
+            
+        return view('/about/resume', [
+            'title' => 'Resume',
+            'active' => 'about',
+            'resume_header' => $resume_header,
+            'resume_body' => $resume_body
         ]);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id) {
-        $editData = Resume_model::where('id', $id)->first();
-        return view('/admin/edit_resume', [
-            'title' => 'About',
-            'active' => 'admin_about',
-            'data' => $editData
-        ]);
+    public function show(string $resume_type, string $id) {
+        if($resume_type == 'header'){
+            $data = Resume_header_model::findOrFail($id);
+            return view('/admin/edit_resume_header', [
+                'title' => 'Edit Resume Header',
+                'active' => 'admin_about',
+                'data' => $data
+            ]);
+        } else if($resume_type == 'body'){
+            $data = Resume_model::findOrFail($id);
+            return view('/admin/edit_resume_body', [
+                'title' => 'Edit Resume Body',
+                'active' => 'admin_about',
+                'data' => $data
+            ]);
+        }
     }
 
     /**
@@ -108,52 +160,67 @@ class Resume_controller extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id) {
-                $rules = [
-            'content_category' => ['required'],
-            'format_type'      => ['required'],
-            'content_data'     => ['required'],
-            'content_status'   => ['required'],
-        ];
+    public function update(Request $request, string $resume_type, string $id) {
+        if($resume_type == 'header') {
+            $rules = [
+                'content_category' => ['required'],
+                'content_title'      => ['required'],
+                'content_url'     => ['required'],
+                'content_status'   => ['required'],
+            ];
 
-        // Add conditional rules depending on format_type
-        switch ($request->input('format_type')) {
-            case 'A':
-                $request->merge([
-                    'content_title' => '###',
-                    'from_month'    => '###',
-                    'from_year'     => '###',
-                    'to_month'      => '###',
-                    'to_year'       => '###',
-                ]);
-                break;
+            // Validate inputs
+            $validateData = $request->validate($rules);
 
-            case 'B':
-                $rules = array_merge($rules, [
-                    'content_title' => ['required', 'min:3'],
-                    'from_month'    => ['required'],
-                    'from_year'     => ['required'],
-                    'to_month'      => ['required'],
-                    'to_year'       => ['required'],
-                ]);
-                break;
+            $record = Resume_header_model::findOrFail($id);
+            $record->update($validateData);
+        } else if($resume_type == 'body') {
+            $rules = [
+                'content_category' => ['required'],
+                'format_type'      => ['required'],
+                'content_data'     => ['required'],
+                'content_status'   => ['required'],
+            ];
 
-            case 'C':
-                $request->merge(['content_title' => '###']);
-                $rules = array_merge($rules, [
-                    'from_month'    => ['required'],
-                    'from_year'     => ['required'],
-                    'to_month'      => ['required'],
-                    'to_year'       => ['required'],
-                ]);
-                break;
+            // Add conditional rules depending on format_type
+            switch ($request->input('format_type')) {
+                case 'A':
+                    $request->merge([
+                        'content_title' => '###',
+                        'from_month'    => '###',
+                        'from_year'     => '###',
+                        'to_month'      => '###',
+                        'to_year'       => '###',
+                    ]);
+                    break;
+
+                case 'B':
+                    $rules = array_merge($rules, [
+                        'content_title' => ['required', 'min:3'],
+                        'from_month'    => ['required'],
+                        'from_year'     => ['required'],
+                        'to_month'      => ['required'],
+                        'to_year'       => ['required'],
+                    ]);
+                    break;
+
+                case 'C':
+                    $request->merge(['content_title' => '###']);
+                    $rules = array_merge($rules, [
+                        'from_month'    => ['required'],
+                        'from_year'     => ['required'],
+                        'to_month'      => ['required'],
+                        'to_year'       => ['required'],
+                    ]);
+                    break;
+            }
+
+            // Validate inputs
+            $validateData = $request->validate($rules);
+
+            $record = Resume_model::findOrFail($id);
+            $record->update($validateData);
         }
-
-        // Validate inputs
-        $validateData = $request->validate($rules);
-
-        $record = Resume_model::findOrFail($id);
-        $record->update($validateData);
 
         return redirect('/admin/about')->with('success', 'Data Has Been Updated!');
     }
@@ -161,11 +228,18 @@ class Resume_controller extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id) {
-        $record = Resume_model::findOrFail($id);
-        $record->update([
-            'is_deleted' => 1
-        ]);
+    public function destroy(string $resume_type, string $id) {
+        if($resume_type == 'header'){
+            $record = Resume_header_model::findOrFail($id);
+            $record->update([
+                'is_deleted' => 1
+            ]);
+        } else if($resume_type == 'body'){
+            $record = Resume_model::findOrFail($id);
+            $record->update([
+                'is_deleted' => 1
+            ]);
+        }
 
         return redirect('/admin/about')->with('success', 'Data has been deleted!');
     }

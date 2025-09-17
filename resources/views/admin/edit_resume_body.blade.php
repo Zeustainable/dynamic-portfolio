@@ -7,7 +7,7 @@
                 <div class="card-header bg-dark text-light rounded-top ps-4 py-3 pb-2">
                     <div class="d-flex justify-content-between">
                         <h6 class="h3 fw-bold">Edit Resume Content</h6>
-                        <form action="/delete_content/resume/{{ $data->id }}" method="POST">
+                        <form action="/delete_content/resume/body/{{ $data->id }}" method="POST">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn text-white bg-danger mb-2 rounded">
@@ -17,7 +17,7 @@
                         </form>
                     </div>
                 </div>
-                <form action="/edit_content/resume/{{ $data->id }}" method="POST">
+                <form action="/edit_content/resume/body/{{ $data->id }}" method="POST">
                     @csrf
                     @method('PUT')
                     <div class="card-body card-body-custom pb-0 mb-0">
@@ -31,7 +31,8 @@
                                         <option value="B" {{ $data->content_category == 'B' ? 'selected' : '' }}>Work Experience</option>
                                         <option value="C" {{ $data->content_category == 'C' ? 'selected' : '' }}>Educational Background</option>
                                         <option value="D" {{ $data->content_category == 'D' ? 'selected' : '' }}>Project</option>
-                                        <option value="E" {{ $data->content_category == 'E' ? 'selected' : '' }}>Awards and Achievements</option>
+                                        <option value="E" {{ $data->content_category == 'E' ? 'selected' : '' }}>Affiliations</option>
+                                        <option value="F" {{ $data->content_category == 'F' ? 'selected' : '' }}>Awards and Achievements</option>
                                     </select>
                                 </div>
                                 <div class="mb-3">

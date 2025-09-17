@@ -13,7 +13,8 @@ use App\Http\Controllers\Login_controller;
 Route::view('/', 'home.home', ['title' => 'Home', 'active' => 'home']);
 
 Route::view('/about', 'home.about', ['title' => 'About', 'active' => 'about']);
-Route::view('/resume', 'about.resume', ['title' => 'Resume', 'active' => 'about']);
+Route::get('/resume', [Resume_controller::class, 'view_resume_public']);
+
 Route::view('/awards_certifications', 'about.awards_certifications', ['title' => 'Awards & Certifications', 'active' => 'about']);
 Route::view('/educational_background', 'about.educational_background', ['title' => 'Educational Background', 'active' => 'about']);
 Route::view('/hobbies_interests', 'about.hobbies_interests', ['title' => 'Hobbies Interests', 'active' => 'about']);
@@ -42,7 +43,11 @@ Route::view('/admin', 'admin.admin', ['title' => 'Admin', 'active' => 'admin']);
     Route::view('/admin/home', 'admin.home', ['title' => 'Home', 'active' => 'admin_home']);
     Route::view('/admin/about', 'admin.about', ['title' => 'About', 'active' => 'admin_about']);
     Route::get('/admin/about', [Resume_controller::class, 'view']);
-    Route::get('/admin/about/{id}', [Resume_controller::class, 'show']);
+
+
+
+    Route::get('/admin/about/{resume_type}/{id}', [Resume_controller::class, 'show']);
+
     Route::view('/admin/project', 'admin.project', ['title' => 'Project', 'active' => 'admin_project']);
     Route::view('/admin/contact', 'admin.contact', ['title' => 'Contact', 'active' => 'admin_contact']);
 
@@ -51,6 +56,8 @@ Route::view('/admin', 'admin.admin', ['title' => 'Admin', 'active' => 'admin']);
 Route::post('/auth/login', [Login_controller::class, 'authenticate']);
 Route::post('/auth/logout', [Login_controller::class, 'logout']);
 
-Route::post('/add_content/resume', [Resume_controller::class, 'store']);
-Route::put('/edit_content/resume/{id}', [Resume_controller::class, 'update']);
-Route::delete('/delete_content/resume/{id}', [Resume_controller::class, 'destroy']);
+Route::post('/add_content/resume_header', [Resume_controller::class, 'store_header']);
+Route::post('/add_content/resume_body', [Resume_controller::class, 'store_body']);
+
+Route::put('/edit_content/resume/{resume_type}/{id}', [Resume_controller::class, 'update']);
+Route::delete('/delete_content/resume/{resume_type}/{id}', [Resume_controller::class, 'destroy']);

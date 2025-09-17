@@ -1,13 +1,135 @@
 @extends('layout_private.front')
 
 @section('main_admin')
+
+    <!-- ================================================= RESUME HEADER ================================================= -->
+
     <div class="row">
         <div class="col-12">
             <div class="card rounded shadow">
                 <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
                     <div class="d-flex justify-content-between">
-                        <h6 class="h3 fw-bold">Resume</h6>
-                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#resumeAddModal">
+                        <h6 class="h3 fw-bold">Resume Header</h6>
+                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#resumeHeaderAddModal">
+                            <i class="bi bi-plus-lg"></i>
+                            <span class="ms-2 d-none d-sm-inline">Add New Content</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body card-body-custom p-0">
+                    <div class="table-responsive">
+                        <table class="table table-light table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Url</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($resume_header as $item)
+                                    @if($item->is_deleted === 0)
+                                        <tr>
+                                            <th scope="row">{{ $item->id }}</th>
+                                            <td>{{ $item->content_category }}</td>
+                                            <td>{{ $item->content_title }}</td>
+                                            <td class="text-ellipsis-custom">{{ $item->content_url }}</td>
+                                            <td>
+                                                @if($item->content_status === 'hidden')
+                                                <span class="badge bg-secondary p-2 px-3 shadow-sm">
+                                                    Hidden <i class="bi bi-eye-slash-fill ms-2"></i>
+                                                </span>
+                                                @else
+                                                <span class="badge bg-success p-2 px-3 shadow-sm">
+                                                    Published <i class="bi bi-check-circle-fill ms-2"></i>
+                                                </span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center justify-content-center gap-2">
+                                                    <a href="/admin/about/header/{{ $item->id }}" class="btn bg-warning p-2 rounded">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                    </a>
+                                                    <form action="/delete_content/resume/header/{{ $item->id }}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn text-white bg-danger p-2 rounded">
+                                                            <i class="bi bi-trash-fill"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Resume Header | Modal -->
+    <div class="modal fade" id="resumeHeaderAddModal" tabindex="-1" aria-labelledby="resumeHeaderAddModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow border-0">
+                <form action="/add_content/resume_header" method="POST">
+                    @csrf
+                    <div class="modal-header bg-dark text-light">
+                        <h1 class="modal-title fs-5 fw-bold" id="resumeHeaderAddModalLabel">Add Resume Content</h1>
+                    </div>
+                    <div class="modal-body pb-0 mb-0">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_category">Content Category</label>
+                            <select class="form-select" name="content_category" id="content_category" required>
+                                <option value="#" selected disabled>Select Category</option>
+                                <option value="A">Applicant Name</option>
+                                <option value="B">Email Address</option>
+                                <option value="C">Phone Number</option>
+                                <option value="D">LinkedIn</option>
+                                <option value="E">GitHub</option>
+                                <option value="F">Objective</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_title">Content Title</label>
+                            <input type="text" class="form-control" id="content_title" name="content_title" placeholder="Enter Content Title" require>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_url">URL Link</label>
+                            <input type="text" class="form-control" id="content_url" name="content_url" placeholder="Enter URL Link">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                            <select class="form-select" name="content_status" id="content_status" required>
+                                <option value="#" selected disabled>Select Status</option>
+                                <option value="hidden">Hidden</option>
+                                <option value="published">Published</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 mt-0">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-dark">Add Content</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================= RESUME BODY ================================================= -->
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card rounded shadow">
+                <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="h3 fw-bold">Resume Body</h6>
+                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#resumeBodyAddModal">
                             <i class="bi bi-plus-lg"></i>
                             <span class="ms-2 d-none d-sm-inline">Add New Content</span>
                         </button>
@@ -28,11 +150,11 @@
                                     <th scope="col">To (Month)</th>
                                     <th scope="col">To (Year)</th>
                                     <th scope="col">Status</th>
-                                    <th scope="col">Edit</th>
+                                    <th scope="col">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($data as $item)
+                                @foreach ($resume_body as $item)
                                     @if($item->is_deleted === 0)
                                         <tr>
                                             <th scope="row">{{ $item->id }}</th>
@@ -57,10 +179,10 @@
                                             </td>
                                             <td>
                                                 <div class="d-flex align-items-center justify-content-center gap-2">
-                                                    <a href="/admin/about/{{ $item->id }}" class="btn bg-warning p-2 rounded">
+                                                    <a href="/admin/about/body/{{ $item->id }}" class="btn bg-warning p-2 rounded">
                                                         <i class="bi bi-pencil-square"></i>
                                                     </a>
-                                                    <form action="/delete_content/resume/{{ $item->id }}" method="POST">
+                                                    <form action="/delete_content/resume/body/{{ $item->id }}" method="POST">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn text-white bg-danger p-2 rounded">
@@ -80,14 +202,14 @@
         </div>
     </div>
 
-    <!-- Add New Resume | Modal -->
-    <div class="modal fade" id="resumeAddModal" tabindex="-1" aria-labelledby="resumeModalLabel" aria-hidden="true">
+    <!-- Add New Resume Body | Modal -->
+    <div class="modal fade" id="resumeBodyAddModal" tabindex="-1" aria-labelledby="resumeModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content shadow border-0">
-                <form action="/add_content/resume" method="POST">
+                <form action="/add_content/resume_body" method="POST">
                     @csrf
                     <div class="modal-header bg-dark text-light">
-                        <h1 class="modal-title fs-5 fw-bold" id="resumeAddModalLabel">Add Resume Content</h1>
+                        <h1 class="modal-title fs-5 fw-bold" id="resumeBodyAddModalLabel">Add Resume Content</h1>
                     </div>
                     <div class="modal-body pb-0 mb-0">
                         <div class="row g-3">
@@ -100,7 +222,8 @@
                                         <option value="B">Work Experience</option>
                                         <option value="C">Educational Background</option>
                                         <option value="D">Project</option>
-                                        <option value="E">Awards and Achievements</option>
+                                        <option value="E">Affiliations</option>
+                                        <option value="F">Awards and Achievements</option>
                                     </select>
                                 </div>
                                 <div class="mb-3">
@@ -186,75 +309,6 @@
                         <button type="submit" class="btn btn-dark">Add Content</button>
                     </div>
                 </form>
-            </div>
-        </div>
-    </div>
-
-    <div class="row mt-5 d-none">
-        <div class="col-12">
-            <div class="card rounded shadow">
-                <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
-                    <div class="d-flex justify-content-between">
-                        <h6 class="h3 fw-bold">Hobbies and Interest</h6>
-                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#hobbiesInterestAddModal">
-                            <i class="bi bi-plus-lg"></i>
-                            <span class="ms-2 d-none d-sm-inline">Add New Content</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="card-body card-body-custom p-0">
-                    <div class="table-responsive">
-                        <table class="table table-light table-striped text-center">
-                            <thead>
-                                <tr>
-                                    <th scope="col">#</th>
-                                    <th scope="col">Category</th>
-                                    <th scope="col">Format</th>
-                                    <th scope="col">Title</th>
-                                    <th scope="col">Data</th>
-                                    <th scope="col">From (Month)</th>
-                                    <th scope="col">From (Year)</th>
-                                    <th scope="col">To (Month)</th>
-                                    <th scope="col">To (Year)</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Edit</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($data as $item)
-                                <tr>
-                                    <th scope="row">{{ $item->id }}</th>
-                                    <td>{{ $item->content_category }}</td>
-                                    <td>{{ $item->format_type }}</td>
-                                    <td class="text-ellipsis-custom">{{ $item->content_title }}</td>
-                                    <td class="text-ellipsis-custom">{{ $item->content_data }}</td>
-                                    <td>{{ $item->from_month }}</td>
-                                    <td>{{ $item->from_year }}</td>
-                                    <td>{{ $item->to_month }}</td>
-                                    <td>{{ $item->to_year }}</td>
-                                    <td>
-                                        @if($item->content_status === 'hidden')
-                                        <span class="badge bg-secondary p-2 px-3 shadow-sm">
-                                            Hidden <i class="bi bi-eye-slash-fill ms-2"></i>
-                                        </span>
-                                        @else
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                        @endif
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="{{ $item->id }}" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
