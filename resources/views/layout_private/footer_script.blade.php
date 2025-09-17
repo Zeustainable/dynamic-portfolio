@@ -68,3 +68,9 @@
         window.addEventListener("resize", handleResize);
     });
 </script>
+
+<!-- ====================================== JAVASCRIPT | RESUME ===================================== -->
+
+<script type="text/javascript" src="/assets/js/Admin/Resume_script.js" defer></script>
+
+<!-- ================================================================================================= -->

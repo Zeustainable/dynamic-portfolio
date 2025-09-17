@@ -173,7 +173,7 @@ body {
     max-height: 73vh;
 }
 
-.contact-description {
+.text-ellipsis-custom {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

@@ -146,8 +146,8 @@
                                 <tr>
                                     <th scope="row">1</th>
                                     <td>LinkedIn</td>
-                                    <td class="contact-description">Connect with me on LinkedIn to explore my professional background, achievements, experience, and ongoing career goals.</td>
-                                    <td class="contact-description">https://www.linkedin.com/in/rod-dominic-satsatin/</td>
+                                    <td class="text-ellipsis-custom">Connect with me on LinkedIn to explore my professional background, achievements, experience, and ongoing career goals.</td>
+                                    <td class="text-ellipsis-custom">https://www.linkedin.com/in/rod-dominic-satsatin/</td>
                                     <td>
                                         <span class="badge bg-success p-2 px-3 shadow-sm">
                                             Published <i class="bi bi-check-circle-fill ms-2"></i>
@@ -163,8 +163,8 @@
                                 <tr>
                                     <th scope="row">2</th>
                                     <td>Jobs180</td>
-                                    <td class="contact-description">View my Jobs180 profile to access my resume, qualifications, work history, and professional contact information.</td>
-                                    <td class="contact-description">https://rod-dominic-satsatin.jobs180.com/</td>
+                                    <td class="text-ellipsis-custom">View my Jobs180 profile to access my resume, qualifications, work history, and professional contact information.</td>
+                                    <td class="text-ellipsis-custom">https://rod-dominic-satsatin.jobs180.com/</td>
                                     <td>
                                         <span class="badge bg-success p-2 px-3 shadow-sm">
                                             Published <i class="bi bi-check-circle-fill ms-2"></i>
@@ -180,8 +180,8 @@
                                 <tr>
                                     <th scope="row">3</th>
                                     <td>GitHub</td>
-                                    <td class="contact-description">Browse my GitHub portfolio to see source code, development projects, collaborative work, and contributions to open repositories.</td>
-                                    <td class="contact-description">https://github.com/Zeustainable</td>
+                                    <td class="text-ellipsis-custom">Browse my GitHub portfolio to see source code, development projects, collaborative work, and contributions to open repositories.</td>
+                                    <td class="text-ellipsis-custom">https://github.com/Zeustainable</td>
                                     <td>
                                         <span class="badge bg-success p-2 px-3 shadow-sm">
                                             Published <i class="bi bi-check-circle-fill ms-2"></i>
@@ -197,8 +197,8 @@
                                 <tr>
                                     <th scope="row">4</th>
                                     <td>Facebook</td>
-                                    <td class="contact-description">Follow my Facebook account for updates, insights, and occasional posts related to both personal and professional interests.</td>
-                                    <td class="contact-description">https://www.facebook.com/rdominics/</td>
+                                    <td class="text-ellipsis-custom">Follow my Facebook account for updates, insights, and occasional posts related to both personal and professional interests.</td>
+                                    <td class="text-ellipsis-custom">https://www.facebook.com/rdominics/</td>
                                     <td>
                                         <span class="badge bg-success p-2 px-3 shadow-sm">
                                             Published <i class="bi bi-check-circle-fill ms-2"></i>
@@ -214,8 +214,8 @@
                                 <tr>
                                     <th scope="row">5</th>
                                     <td>Telegram</td>
-                                    <td class="contact-description">Reach out via Telegram for direct communication, project discussions, urgent messages, or other professional correspondence anytime.</td>
-                                    <td class="contact-description">09763675138</td>
+                                    <td class="text-ellipsis-custom">Reach out via Telegram for direct communication, project discussions, urgent messages, or other professional correspondence anytime.</td>
+                                    <td class="text-ellipsis-custom">09763675138</td>
                                     <td>
                                         <span class="badge bg-success p-2 px-3 shadow-sm">
                                             Published <i class="bi bi-check-circle-fill ms-2"></i>
@@ -231,8 +231,8 @@
                                 <tr>
                                     <th scope="row">6</th>
                                     <td>Viber</td>
-                                    <td class="contact-description">Contact me on Viber for timely responses, quick coordination, and professional conversations in a secure environment.</td>
-                                    <td class="contact-description">09763675138</td>
+                                    <td class="text-ellipsis-custom">Contact me on Viber for timely responses, quick coordination, and professional conversations in a secure environment.</td>
+                                    <td class="text-ellipsis-custom">09763675138</td>
                                     <td>
                                         <span class="badge bg-success p-2 px-3 shadow-sm">
                                             Published <i class="bi bi-check-circle-fill ms-2"></i>

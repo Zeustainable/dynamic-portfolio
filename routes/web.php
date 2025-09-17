@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Resume_controller;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -15,7 +16,6 @@ Route::view('/resume', 'about.resume', ['title' => 'Resume', 'active' => 'about'
 Route::view('/awards_certifications', 'about.awards_certifications', ['title' => 'Awards & Certifications', 'active' => 'about']);
 Route::view('/educational_background', 'about.educational_background', ['title' => 'Educational Background', 'active' => 'about']);
 Route::view('/hobbies_interests', 'about.hobbies_interests', ['title' => 'Hobbies Interests', 'active' => 'about']);
-
 
 Route::view('/project', 'home.project', ['title' => 'Project', 'active' => 'project']);
     Route::view('/graphic_design', 'project.graphic_design', ['title' => 'Graphic Design', 'active' => 'project']);
@@ -40,5 +40,11 @@ Route::view('/admin', 'admin.admin', ['title' => 'Admin', 'active' => 'admin']);
     Route::view('/admin/dashboard', 'admin.dashboard', ['title' => 'Dashboard', 'active' => 'admin_dashboard']);
     Route::view('/admin/home', 'admin.home', ['title' => 'Home', 'active' => 'admin_home']);
     Route::view('/admin/about', 'admin.about', ['title' => 'About', 'active' => 'admin_about']);
+    Route::get('/admin/about', [Resume_controller::class, 'view']);
     Route::view('/admin/project', 'admin.project', ['title' => 'Project', 'active' => 'admin_project']);
     Route::view('/admin/contact', 'admin.contact', ['title' => 'Contact', 'active' => 'admin_contact']);
+
+// ================ FORM HANDLING ================ //
+Route::post('/auth/login', [App\Http\Controllers\Login_controller::class, 'authenticate']);
+Route::post('/auth/logout', [App\Http\Controllers\Login_controller::class, 'logout']);
+Route::post('/add_content/resume', [App\Http\Controllers\Resume_controller::class, 'store']);
