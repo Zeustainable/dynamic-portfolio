@@ -2,7 +2,7 @@
 
 @section('main_admin')
 
-    <!-- ================================================= RESUME HEADER ================================================= -->
+    <!-- =============================================== RESUME | HEADER SECTION =============================================== -->
 
     <div class="row">
         <div class="col-12">
@@ -34,7 +34,28 @@
                                     @if($item->is_deleted === 0)
                                         <tr>
                                             <th scope="row">{{ $item->id }}</th>
-                                            <td>{{ $item->content_category }}</td>
+                                            <td>
+                                                @switch($item->content_category)
+                                                    @case('A')
+                                                        Applicant Name
+                                                        @break
+                                                    @case('B')
+                                                        Email Address
+                                                        @break
+                                                    @case('C')
+                                                        Phone Number
+                                                        @break
+                                                    @case('D')
+                                                        LinkedIn
+                                                        @break
+                                                    @case('E')
+                                                        GitHub
+                                                        @break
+                                                    @case('F')
+                                                        Objective
+                                                        @break
+                                                @endswitch
+                                            </td>
                                             <td>{{ $item->content_title }}</td>
                                             <td class="text-ellipsis-custom">{{ $item->content_url }}</td>
                                             <td>
@@ -77,7 +98,7 @@
     <div class="modal fade" id="resumeHeaderAddModal" tabindex="-1" aria-labelledby="resumeHeaderAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content shadow border-0">
-                <form action="/add_content/resume_header" method="POST">
+                <form action="/add_content/about/header" method="POST">
                     @csrf
                     <div class="modal-header bg-dark text-light">
                         <h1 class="modal-title fs-5 fw-bold" id="resumeHeaderAddModalLabel">Add Resume Content</h1>
@@ -121,7 +142,7 @@
         </div>
     </div>
 
-    <!-- ================================================= RESUME BODY ================================================= -->
+    <!-- ================================================ RESUME | BODY SECTION ================================================ -->
 
     <div class="row mt-5">
         <div class="col-12">
@@ -158,7 +179,28 @@
                                     @if($item->is_deleted === 0)
                                         <tr>
                                             <th scope="row">{{ $item->id }}</th>
-                                            <td>{{ $item->content_category }}</td>
+                                            <td>
+                                                @switch($item->content_category)
+                                                    @case('A')
+                                                        Skills and Proficiencies
+                                                        @break
+                                                    @case('B')
+                                                        Work Experience
+                                                        @break
+                                                    @case('C')
+                                                        Educational Background
+                                                        @break
+                                                    @case('D')
+                                                        Project
+                                                        @break
+                                                    @case('E')
+                                                        Affiliations
+                                                        @break
+                                                    @case('F')
+                                                        Awards and Achievements
+                                                        @break
+                                                @endswitch
+                                            </td>
                                             <td>{{ $item->format_type }}</td>
                                             <td class="text-ellipsis-custom">{{ $item->content_title }}</td>
                                             <td class="text-ellipsis-custom">{{ $item->content_data }}</td>
@@ -206,7 +248,7 @@
     <div class="modal fade" id="resumeBodyAddModal" tabindex="-1" aria-labelledby="resumeModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content shadow border-0">
-                <form action="/add_content/resume_body" method="POST">
+                <form action="/add_content/about/body" method="POST">
                     @csrf
                     <div class="modal-header bg-dark text-light">
                         <h1 class="modal-title fs-5 fw-bold" id="resumeBodyAddModalLabel">Add Resume Content</h1>

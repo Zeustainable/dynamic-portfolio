@@ -19,6 +19,7 @@
     <!-- HERO | SECTION -->
     <section class="container">
         <div class="container-fluid row d-flex justify-content-evenly align-items-center">
+            @foreach($home_hero as $item)
             <div class="col-md-7 mt-custom">
                 <span class="text-uppercase letter-space text-dark"
                     data-aos="fade-zoom-in"
@@ -34,7 +35,7 @@
                     data-aos-delay="300"
                     data-aos-offset="0"
                     data-aos-duration="1600">
-                    Rod Dominic Satsatin
+                    {{ $item->applicant_name }}
                 </h1>
                 <h2 class="text-uppercase"
                     data-aos="fade-zoom-in"
@@ -42,17 +43,14 @@
                     data-aos-delay="300"
                     data-aos-offset="0"
                     data-aos-duration="1800">
-                    Web Developer
+                    {{ $item->applicant_position }}
                 </h2>
                 <p  data-aos="fade-zoom-in"
                     data-aos-easing="ease-in-back"
                     data-aos-delay="300"
                     data-aos-offset="0"
                     data-aos-duration="2000">
-                    Hi, I'm Rod Dominic Satsatin, a passionate Web Developer with a degree in Bachelor of Science in Information
-                    Technology , major in Web Development from De La Salle University - Dasmariñas (DLSU-D). I specialize in building 
-                    responsive, user-friendly websites  and constantly strive to enhance my skills in both front-end and back-end 
-                    technologies. I'm driven by a desire to create innovative digital experiences and contribute to impactful web solutions.
+                    {{ $item->content_data }}
                 </p>
                 <button class="text-uppercase letter-space fw-bold p-2 px-3 btn-custom btn btn-dark"
                     data-aos="fade-zoom-in"
@@ -71,6 +69,7 @@
                     <a href="/contact" class="text-decoration-none text-black">Contact</a>
                 </button>
             </div>
+            @endforeach
             <div class="col-md-5">
                 <img src="/assets/img/public/content/home/home-me-image.png" class="img-custom" alt="Me"
                     data-aos="fade-zoom-in"
