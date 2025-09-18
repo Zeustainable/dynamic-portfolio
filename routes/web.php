@@ -31,7 +31,6 @@ use App\Http\Controllers\Login_controller;
     Route::view('/folder_two', 'project.graphic_design.folder_two', ['title' => 'College Projects', 'active' => 'project']);
     Route::view('/folder_three', 'project.graphic_design.folder_three', ['title' => 'ITPC Organization', 'active' => 'project']);
     Route::view('/folder_four', 'project.graphic_design.folder_four', ['title' => 'Freelance Projects', 'active' => 'project']);
-
     Route::view('/web_design', 'project.web_design', ['title' => 'Web Design', 'active' => 'project']);
     Route::view('/web_development', 'project.web_development', ['title' => 'Web Development', 'active' => 'project']);
 
@@ -73,6 +72,7 @@ use App\Http\Controllers\Login_controller;
 // --------------------- HOME PAGE (START) | ROUTING -------------------- //
 
     Route::get('/admin/home', [Home_controller::class, 'view']);
+    Route::get('/admin/home/{home_type}/{id}', [Home_controller::class, 'show']);
 
 // ---------------------- HOME PAGE (END) | ROUTING --------------------- //
 

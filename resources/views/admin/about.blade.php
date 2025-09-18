@@ -117,8 +117,8 @@
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold" for="content_title">Content Title</label>
-                            <input type="text" class="form-control" id="content_title" name="content_title" placeholder="Enter Content Title" require>
+                            <label class="form-label fw-semibold" for="content_title_one">Content Title</label>
+                            <input type="text" class="form-control" id="content_title_one" name="content_title" placeholder="Enter Content Title" require>
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_url">URL Link</label>

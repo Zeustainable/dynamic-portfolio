@@ -36,7 +36,7 @@
                                             <th scope="row">{{ $item->id }}</th>
                                             <td>{{ $item->applicant_name }}</td>
                                             <td>{{ $item->applicant_position }}</td>
-                                            <td>{{ $item->content_data }}</td>
+                                            <td class="text-ellipsis-custom">{{ $item->content_data }}</td>
                                             <td>
                                                 @if($item->content_status === 'hidden')
                                                 <span class="badge bg-secondary p-2 px-3 shadow-sm">
@@ -50,7 +50,7 @@
                                             </td>
                                             <td>
                                                 <div class="d-flex align-items-center justify-content-center gap-2">
-                                                    <a href="/admin/about/header/{{ $item->id }}" class="btn bg-warning p-2 rounded">
+                                                    <a href="/admin/home/hero/{{ $item->id }}" class="btn bg-warning p-2 rounded">
                                                         <i class="bi bi-pencil-square"></i>
                                                     </a>
                                                     <form action="/delete_content/resume/header/{{ $item->id }}" method="POST">

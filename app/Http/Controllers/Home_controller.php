@@ -115,9 +115,15 @@ class Home_controller extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
-    {
-        //
+    public function show(string $home_type, string $id) {
+        if($home_type == 'hero'){
+            $data = Home_hero_model::findOrFail($id);
+            return view('/admin/edit_home_hero', [
+                'title' => 'Edit Home Hero',
+                'active' => 'admin_home',
+                'data' => $data
+            ]);
+        } 
     }
 
     /**
@@ -131,16 +137,36 @@ class Home_controller extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        //
+    public function update(Request $request, string $home_type, string $id) {
+        if($home_type == 'hero') {
+            $rules = [
+                'applicant_name'        => ['required'],
+                'applicant_position'    => ['required'],
+                'content_data'          => ['required'],
+                'content_status'        => ['required'],
+            ];
+
+            // Validate inputs
+            $validateData = $request->validate($rules);
+
+            $record = Home_hero_model::findOrFail($id);
+            $record->update($validateData);
+        }
+
+        return redirect('/admin/home')->with('success', 'Data Has Been Updated!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        //
+    public function destroy(string $home_type, string $id) {
+        if($home_type == 'hero'){
+            $record = Home_hero_model::findOrFail($id);
+            $record->update([
+                'is_deleted' => 1
+            ]);
+        }
+
+        return redirect('/admin/home')->with('success', 'Data has been deleted!');
     }
 }
