@@ -53,7 +53,7 @@
                                                     <a href="/admin/home/hero/{{ $item->id }}" class="btn bg-warning p-2 rounded">
                                                         <i class="bi bi-pencil-square"></i>
                                                     </a>
-                                                    <form action="/delete_content/resume/header/{{ $item->id }}" method="POST">
+                                                    <form action="/delete_content/home/hero/{{ $item->id }}" method="POST">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn text-white bg-danger p-2 rounded">
@@ -94,6 +94,146 @@
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_data">Description</label>
                             <textarea class="form-control" name="content_data" id="content_data" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                            <select class="form-select" name="content_status" id="content_status" required>
+                                <option value="#" selected disabled>Select Status</option>
+                                <option value="hidden">Hidden</option>
+                                <option value="published">Published</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 mt-0">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-dark">Add Content</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================= HOME | TECHNICAL SKILLS SECTION ================================================= -->
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card rounded shadow">
+                <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="h3 fw-bold">Technical Skills</h6>
+                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#homeTechnicalSkillsAddModal">
+                            <i class="bi bi-plus-lg"></i>
+                            <span class="ms-2 d-none d-sm-inline">Add New Content</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body card-body-custom p-0">
+                    <div class="table-responsive">
+                        <table class="table table-light table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Technical Skill</th>
+                                    <th scope="col">Content Theme</th>
+                                    <th scope="col">Content Icon</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Proficiency Level</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($home_technical as $item)
+                                    @if($item->is_deleted === 0)
+                                        <tr>
+                                            <th scope="row">{{ $item->id }}</th>
+                                            <td>{{ $item->technical_skill }}</td>
+                                            <td>
+                                                <span class="badge w-100 py-2 {{ $item->content_theme }}">
+
+                                                </span>
+                                            </td>
+                                            <td><i class="{{ $item->content_icon }} fs-5"></i></td>
+                                            <td class="text-ellipsis-custom">{{ $item->content_data }}</td>
+                                            <td>{{ $item->proficiency_level }}%</td>
+                                            <td>
+                                                @if($item->content_status === 'hidden')
+                                                <span class="badge bg-secondary p-2 px-3 shadow-sm">
+                                                    Hidden <i class="bi bi-eye-slash-fill ms-2"></i>
+                                                </span>
+                                                @else
+                                                <span class="badge bg-success p-2 px-3 shadow-sm">
+                                                    Published <i class="bi bi-check-circle-fill ms-2"></i>
+                                                </span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center justify-content-center gap-2">
+                                                    <a href="/admin/home/technical-skill/{{ $item->id }}" class="btn bg-warning p-2 rounded">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                    </a>
+                                                    <form action="/delete_content/home/technical-skill/{{ $item->id }}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn text-white bg-danger p-2 rounded">
+                                                            <i class="bi bi-trash-fill"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Home Hero | Modal -->
+    <div class="modal fade" id="homeTechnicalSkillsAddModal" tabindex="-1" aria-labelledby="homeTechnicalSkillsAddModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow border-0">
+                <form action="/add_content/home/technical-skill" method="POST">
+                    @csrf
+                    <div class="modal-header bg-dark text-light">
+                        <h1 class="modal-title fs-5 fw-bold" id="homeTechnicalSkillsAddModalLabel">Add Home Content</h1>
+                    </div>
+                    <div class="modal-body pb-0 mb-0">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="technical_skill">Technical Skill</label>
+                            <input type="text" class="form-control" id="technical_skill" name="technical_skill" placeholder="Enter Technical Skill" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_theme">Content Theme</label>
+                            <select class="form-select" name="content_theme" id="content_theme" required>
+                                <option value="#" selected disabled>Select Theme</option>
+                                <option value="bg-light">White</option>
+                                <option value="bg-danger">Red</option>
+                                <option value="bg-warning">Yellow</option>
+                                <option value="bg-success">Green</option>
+                                <option value="bg-info">Light Blue</option>
+                                <option value="bg-primary">Blue</option>
+                                <option value="bg-secondary">Gray</option>
+                                <option value="bg-dark">Black</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_icon">Content Icon</label>
+                            <input type="text" class="form-control" id="content_icon" name="content_icon" placeholder="Enter Content Icon" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_data">Description</label>
+                            <textarea class="form-control" name="content_data" id="content_data" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex gap-2 justify-content-between align-items-center">
+                                <label class="form-label fw-semibold" for="proficiency_level">Proficiency Level</label>
+                                <span id="proficiency_indicator">0%</span>
+                            </div>
+                            <input type="range" class="form-range" id="proficiency_level" name="proficiency_level" min="0" max="100" value="0" required oninput="document.getElementById('proficiency_indicator').innerText = this.value + '%'">
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_status">Content Status</label>

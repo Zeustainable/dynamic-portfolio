@@ -69,7 +69,7 @@ use App\Http\Controllers\Login_controller;
 
 // ------------------- DASHBOARD PAGE (END) | ROUTING ------------------- //
 
-// --------------------- HOME PAGE (START) | ROUTING -------------------- //
+// --------------------- HOME PAGE (START) | ROUTING -------------------- /j/
 
     Route::get('/admin/home', [Home_controller::class, 'view']);
     Route::get('/admin/home/{home_type}/{id}', [Home_controller::class, 'show']);

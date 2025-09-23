@@ -19,7 +19,6 @@
     <!-- HERO | SECTION -->
     <section class="container">
         <div class="container-fluid row d-flex justify-content-evenly align-items-center">
-            @foreach($home_hero as $item)
             <div class="col-md-7 mt-custom">
                 <span class="text-uppercase letter-space text-dark"
                     data-aos="fade-zoom-in"
@@ -29,6 +28,7 @@
                     data-aos-duration="1400">
                     Portfolio
                 </span>
+                @foreach($home_hero as $item)
                 <h1 class="text-uppercase fw-bold"
                     data-aos="fade-zoom-in"
                     data-aos-easing="ease-in-back"
@@ -52,6 +52,7 @@
                     data-aos-duration="2000">
                     {{ $item->content_data }}
                 </p>
+                @endforeach
                 <button class="text-uppercase letter-space fw-bold p-2 px-3 btn-custom btn btn-dark"
                     data-aos="fade-zoom-in"
                     data-aos-easing="ease-in-back"
@@ -69,7 +70,6 @@
                     <a href="/contact" class="text-decoration-none text-black">Contact</a>
                 </button>
             </div>
-            @endforeach
             <div class="col-md-5">
                 <img src="/assets/img/public/content/home/home-me-image.png" class="img-custom" alt="Me"
                     data-aos="fade-zoom-in"
@@ -115,161 +115,32 @@
                 data-aos-offset="0"
                 data-aos-duration="3200">
                 
-                <!-- FRONT-END DEVELOPMENT | TECHNICAL SKILLS -->
+                @foreach($home_technical as $item)
                 <div class="col-lg-4 col-md-6">
                     <div class="card h-100 shadow-sm border-0">
                         <div class="card-body p-4">
                             <div class="d-flex align-items-center mb-3">
-                                <div class="bg-primary text-white rounded-circle p-2 py-1 me-3">
-                                    <i class="bi bi-code-slash fs-5"></i>
+                                <div class="{{ $item->content_theme }} text-white rounded-circle p-2 py-1 me-3">
+                                    <i class="{{ $item->content_icon }} fs-5"></i>
                                 </div>
-                                <h5 class="card-title mb-0 fw-bold">Frontend Development</h5>
+                                <h5 class="card-title mb-0 fw-bold">{{ $item->technical_skill }}</h5>
                             </div>
                             <p class="card-text text-muted mb-3">
-                                Creating responsive, interactive user interfaces with modern HTML5, CSS3, and JavaScript ES6+
+                                {{ $item->content_data }}
                             </p>
                             <div class="mb-2">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <span class="small fw-semibold">Proficiency</span>
-                                    <span class="small text-muted">80%</span>
+                                    <span class="small text-muted">{{ $item->proficiency_level }}%</span>
                                 </div>
                                 <div class="progress" style="height: 6px;">
-                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 80%"></div>
+                                    <div class="progress-bar {{ $item->content_theme }}" role="progressbar" style="width: {{ $item->proficiency_level }}%"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- CSS & STYLING | TECHNICAL SKILLS -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card h-100 shadow-sm border-0">
-                        <div class="card-body p-4">
-                            <div class="d-flex align-items-center mb-3">
-                                <div class="bg-success text-white rounded-circle p-2 py-1 me-3">
-                                    <i class="bi bi-palette fs-5"></i>
-                                </div>
-                                <h5 class="card-title mb-0 fw-bold">CSS & Styling</h5>
-                            </div>
-                            <p class="card-text text-muted mb-3">
-                                Expert in CSS3, Flexbox, Grid, animations, and responsive design with Bootstrap framework
-                            </p>
-                            <div class="mb-2">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="small fw-semibold">Proficiency</span>
-                                    <span class="small text-muted">85%</span>
-                                </div>
-                                <div class="progress" style="height: 6px;">
-                                    <div class="progress-bar bg-success" role="progressbar" style="width: 85%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- JAVASCRIPT | TECHNICAL SKILLS -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card h-100 shadow-sm border-0">
-                        <div class="card-body p-4">
-                            <div class="d-flex align-items-center mb-3">
-                                <div class="bg-warning text-white rounded-circle p-2 py-1 me-3">
-                                    <i class="bi bi-lightning-charge fs-5"></i>
-                                </div>
-                                <h5 class="card-title mb-0 fw-bold">JavaScript</h5>
-                            </div>
-                            <p class="card-text text-muted mb-3">
-                                Proficient in vanilla JavaScript, DOM manipulation, async programming, and modern ES6+ features
-                            </p>
-                            <div class="mb-2">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="small fw-semibold">Proficiency</span>
-                                    <span class="small text-muted">75%</span>
-                                </div>
-                                <div class="progress" style="height: 6px;">
-                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 75%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- RESPONSIVE DESIGN | TECHNICAL SKILLS -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card h-100 shadow-sm border-0">
-                        <div class="card-body p-4">
-                            <div class="d-flex align-items-center mb-3">
-                                <div class="bg-info text-white rounded-circle p-2 py-1 me-3">
-                                    <i class="bi bi-phone fs-5"></i>
-                                </div>
-                                <h5 class="card-title mb-0 fw-bold">Responsive Design</h5>
-                            </div>
-                            <p class="card-text text-muted mb-3">
-                                Creating mobile-first designs that work seamlessly across all devices and screen sizes
-                            </p>
-                            <div class="mb-2">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="small fw-semibold">Proficiency</span>
-                                    <span class="small text-muted">85%</span>
-                                </div>
-                                <div class="progress" style="height: 6px;">
-                                    <div class="progress-bar bg-info" role="progressbar" style="width: 85%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VERSION CONTROL | TECHNICAL SKILLS -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card h-100 shadow-sm border-0">
-                        <div class="card-body p-4">
-                            <div class="d-flex align-items-center mb-3">
-                                <div class="bg-secondary text-white rounded-circle p-2 py-1 me-3">
-                                    <i class="bi bi-git fs-5"></i>
-                                </div>
-                                <h5 class="card-title mb-0 fw-bold">Version Control</h5>
-                            </div>
-                            <p class="card-text text-muted mb-3">
-                                Using Git for version control, collaborative development, and maintaining clean project history
-                            </p>
-                            <div class="mb-2">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="small fw-semibold">Proficiency</span>
-                                    <span class="small text-muted">70%</span>
-                                </div>
-                                <div class="progress" style="height: 6px;">
-                                    <div class="progress-bar bg-secondary" role="progressbar" style="width: 70%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PERFORMANCE | TECHNICAL SKILLS -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card h-100 shadow-sm border-0">
-                        <div class="card-body p-4">
-                            <div class="d-flex align-items-center mb-3">
-                                <div class="bg-danger text-white rounded-circle p-2 py-1 me-3">
-                                    <i class="bi bi-speedometer2 fs-5"></i>
-                                </div>
-                                <h5 class="card-title mb-0 fw-bold">Performance</h5>
-                            </div>
-                            <p class="card-text text-muted mb-3">
-                                Optimizing websites for speed, SEO, and user experience with modern performance techniques
-                            </p>
-                            <div class="mb-2">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="small fw-semibold">Proficiency</span>
-                                    <span class="small text-muted">70%</span>
-                                </div>
-                                <div class="progress" style="height: 6px;">
-                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 70%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
 
             <!-- FRONT-END DEVELOPMENT | TOOLS AND TECHNOLOGIES -->

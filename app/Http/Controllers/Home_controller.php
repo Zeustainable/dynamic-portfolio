@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Home_hero_model;
+use App\Models\Home_technical_model;
 
 class Home_controller extends Controller
 {
@@ -38,64 +39,36 @@ class Home_controller extends Controller
 
             // Save to database
             Home_hero_model::create($validateData);
-        } else if($home_type == 'body'){
+        } else if($home_type == 'technical-skill'){
             $rules = [
-                'content_category' => ['required'],
-                'format_type'      => ['required'],
-                'content_data'     => ['required'],
-                'content_status'   => ['required'],
+                'technical_skill'   => ['required'],
+                'content_theme'     => ['required'],
+                'content_icon'      => ['required'],
+                'content_data'      => ['required'],
+                'proficiency_level' => ['required'],
+                'content_status'    => ['required'],
             ];
-
-            // Add conditional rules depending on format_type
-            switch ($request->input('format_type')) {
-                case 'A':
-                    $request->merge([
-                        'content_title' => '###',
-                        'from_month'    => '###',
-                        'from_year'     => '###',
-                        'to_month'      => '###',
-                        'to_year'       => '###',
-                    ]);
-                    break;
-
-                case 'B':
-                    $rules = array_merge($rules, [
-                        'content_title' => ['required', 'min:3'],
-                        'from_month'    => ['required'],
-                        'from_year'     => ['required'],
-                        'to_month'      => ['required'],
-                        'to_year'       => ['required'],
-                    ]);
-                    break;
-
-                case 'C':
-                    $request->merge(['content_title' => '###']);
-                    $rules = array_merge($rules, [
-                        'from_month'    => ['required'],
-                        'from_year'     => ['required'],
-                        'to_month'      => ['required'],
-                        'to_year'       => ['required'],
-                    ]);
-                    break;
-            }
 
             // Validate inputs
             $validateData = $request->validate($rules);
 
             // Save to database
-            Home_hero_model::create($validateData);
+            Home_technical_model::create($validateData);
         }
 
-        return redirect('/admin/about')->with('success', 'New Data Has Been Added!');
+        return redirect('/admin/home')->with('success', 'New Data Has Been Added!');
     }
 
     // ======== Display all the resource in admin page ======== //
     public function view() {
         $home_hero = Home_hero_model::all();
+        $home_technical = Home_technical_model::all();
+        
         return view('/admin/home', [
             'title' => 'Home',
             'active' => 'admin_home',
-            'home_hero' => $home_hero
+            'home_hero' => $home_hero,
+            'home_technical' => $home_technical
         ]);
     }
 
@@ -104,11 +77,16 @@ class Home_controller extends Controller
         $home_hero = Home_hero_model::where('content_status', 'published')
             ->where('is_deleted', 0)
             ->get();
+
+        $home_technical = Home_technical_model::where('content_status', 'published')
+            ->where('is_deleted', 0)
+            ->get();
             
         return view('/home/home', [
             'title' => 'Home',
             'active' => 'home',
-            'home_hero' => $home_hero
+            'home_hero' => $home_hero,
+            'home_technical' => $home_technical
         ]);
     }
 
@@ -123,7 +101,14 @@ class Home_controller extends Controller
                 'active' => 'admin_home',
                 'data' => $data
             ]);
-        } 
+        } if($home_type == 'technical-skill'){
+            $data = Home_technical_model::findOrFail($id);
+            return view('/admin/edit_home_technical', [
+                'title' => 'Edit Home Technical Skills',
+                'active' => 'admin_home',
+                'data' => $data
+            ]);
+        }
     }
 
     /**
@@ -150,8 +135,23 @@ class Home_controller extends Controller
             $validateData = $request->validate($rules);
 
             $record = Home_hero_model::findOrFail($id);
-            $record->update($validateData);
+        } else if($home_type == 'technical-skill') {
+            $rules = [
+                'technical_skill'   => ['required'],
+                'content_theme'     => ['required'],
+                'content_icon'      => ['required'],
+                'content_data'      => ['required'],
+                'proficiency_level' => ['required'],
+                'content_status'    => ['required'],
+            ];
+
+            // Validate inputs
+            $validateData = $request->validate($rules);
+
+            $record = Home_technical_model::findOrFail($id);
         }
+
+        $record->update($validateData);
 
         return redirect('/admin/home')->with('success', 'Data Has Been Updated!');
     }
@@ -162,10 +162,13 @@ class Home_controller extends Controller
     public function destroy(string $home_type, string $id) {
         if($home_type == 'hero'){
             $record = Home_hero_model::findOrFail($id);
-            $record->update([
+        } else if($home_type == 'technical-skill'){
+            $record = Home_technical_model::findOrFail($id);
+        }
+
+        $record->update([
                 'is_deleted' => 1
             ]);
-        }
 
         return redirect('/admin/home')->with('success', 'Data has been deleted!');
     }
