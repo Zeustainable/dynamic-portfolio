@@ -179,3 +179,8 @@ body {
     text-overflow: ellipsis;
     max-width: 5rem;
 }
+
+.modal-body-custom {
+    overflow-y: auto;
+    max-height: 65vh;
+}

@@ -1,13 +1,13 @@
 document.addEventListener("DOMContentLoaded", function () {
     const select = document.getElementById("filter-section");
-    const sections = document.querySelectorAll("#section-hero, #section-technical-skills");
+    const sections = document.querySelectorAll("#section-resume-header, #section-resume-body");
 
     function toggleSections() {
         sections.forEach(section => {
             // Map dropdown values to section ids
             const map = {
-                "hero-section": "section-hero",
-                "technical-skills-section": "section-technical-skills"
+                "section-resume-header": "section-resume-header",
+                "section-resume-body": "section-resume-body"
             };
 
             section.style.display = (section.id === map[select.value]) ? "block" : "none";

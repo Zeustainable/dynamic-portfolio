@@ -34,7 +34,7 @@
                     <div class="table-responsive">
                         <table class="table table-light table-striped text-center">
                             <thead>
-                                <tr>
+                                <tr class="position-sticky top-0 w-100">
                                     <th scope="col">#</th>
                                     <th scope="col">Category</th>
                                     <th scope="col">Title</th>
@@ -117,7 +117,7 @@
                     <div class="modal-header bg-dark text-light">
                         <h1 class="modal-title fs-5 fw-bold" id="resumeHeaderAddModalLabel">Add Resume Content</h1>
                     </div>
-                    <div class="modal-body pb-0 mb-0">
+                    <div class="modal-body modal-body-custom pb-0 mb-0">
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_category">Content Category</label>
                             <select class="form-select" name="content_category" id="content_category" required>
@@ -174,7 +174,7 @@
                     <div class="table-responsive">
                         <table class="table table-light table-striped text-center">
                             <thead>
-                                <tr>
+                                <tr class="position-sticky top-0 w-100">
                                     <th scope="col">#</th>
                                     <th scope="col">Category</th>
                                     <th scope="col">Format</th>
@@ -267,7 +267,7 @@
                     <div class="modal-header bg-dark text-light">
                         <h1 class="modal-title fs-5 fw-bold" id="resumeBodyAddModalLabel">Add Resume Content</h1>
                     </div>
-                    <div class="modal-body pb-0 mb-0">
+                    <div class="modal-body modal-body-custom pb-0 mb-0">
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <div class="mb-3">

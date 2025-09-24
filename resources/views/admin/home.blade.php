@@ -35,7 +35,7 @@
                     <div class="table-responsive">
                         <table class="table table-light table-striped text-center">
                             <thead>
-                                <tr>
+                                <tr class="position-sticky top-0 w-100">
                                     <th scope="col">#</th>
                                     <th scope="col">Name</th>
                                     <th scope="col">Position</th>
@@ -97,7 +97,7 @@
                     <div class="modal-header bg-dark text-light">
                         <h1 class="modal-title fs-5 fw-bold" id="homeHeroAddModalLabel">Add Home Content</h1>
                     </div>
-                    <div class="modal-body pb-0 mb-0">
+                    <div class="modal-body modal-body-custom pb-0 mb-0">
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="applicant_name">Applicant Name</label>
                             <input type="text" class="form-control" id="applicant_name" name="applicant_name" placeholder="Enter Applicant Name" required>
@@ -146,7 +146,7 @@
                     <div class="table-responsive">
                         <table class="table table-light table-striped text-center">
                             <thead>
-                                <tr>
+                                <tr class="position-sticky top-0 w-100">
                                     <th scope="col">#</th>
                                     <th scope="col">Technical Skill</th>
                                     <th scope="col">Content Theme</th>
@@ -216,7 +216,7 @@
                     <div class="modal-header bg-dark text-light">
                         <h1 class="modal-title fs-5 fw-bold" id="homeTechnicalSkillsAddModalLabel">Add Home Content</h1>
                     </div>
-                    <div class="modal-body pb-0 mb-0">
+                    <div class="modal-body modal-body-custom pb-0 mb-0">
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="technical_skill">Technical Skill</label>
                             <input type="text" class="form-control" id="technical_skill" name="technical_skill" placeholder="Enter Technical Skill" required>
@@ -286,7 +286,7 @@
                     <div class="table-responsive">
                         <table class="table table-light table-striped text-center">
                             <thead>
-                                <tr>
+                                <tr class="position-sticky top-0 w-100">
                                     <th scope="col">#</th>
                                     <th scope="col">Tool Used</th>
                                     <th scope="col">Technology Used</th>
@@ -354,7 +354,7 @@
                     <div class="modal-header bg-dark text-light">
                         <h1 class="modal-title fs-5 fw-bold" id="homeToolsTechnologiesAddModalLabel">Add Home Content</h1>
                     </div>
-                    <div class="modal-body pb-0 mb-0">
+                    <div class="modal-body modal-body-custom pb-0 mb-0">
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="tool_used">Tool Used</label>
                             <input type="text" class="form-control" id="tool_used" name="tool_used" placeholder="Enter Tool Used" required>

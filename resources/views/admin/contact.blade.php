@@ -136,7 +136,7 @@
                     <div class="table-responsive">
                         <table class="table table-light table-striped text-center">
                             <thead>
-                                <tr>
+                                <tr class="position-sticky top-0 w-100">
                                     <th scope="col">#</th>
                                     <th scope="col">Contact Name</th>
                                     <th scope="col">Contact Description</th>

@@ -35,7 +35,7 @@
                     <div class="table-responsive">
                         <table class="table table-light table-striped text-center">
                             <thead>
-                                <tr>
+                                <tr class="position-sticky top-0 w-100">
                                     <th scope="col">#</th>
                                     <th scope="col">Contact Name</th>
                                     <th scope="col">Contact Description</th>
@@ -164,7 +164,7 @@
                     <div class="modal-header bg-dark text-light">
                         <h1 class="modal-title fs-5 fw-bold" id="resumeHeaderAddModalLabel">Add Resume Content</h1>
                     </div>
-                    <div class="modal-body pb-0 mb-0">
+                    <div class="modal-body modal-body-custom pb-0 mb-0">
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_category">Content Category</label>
                             <select class="form-select" name="content_category" id="content_category" required>
@@ -221,7 +221,7 @@
                     <div class="table-responsive">
                         <table class="table table-light table-striped text-center">
                             <thead>
-                                <tr>
+                                <tr class="position-sticky top-0 w-100">
                                     <th scope="col">#</th>
                                     <th scope="col">Contact Name</th>
                                     <th scope="col">Contact Description</th>
@@ -350,7 +350,7 @@
                     <div class="modal-header bg-dark text-light">
                         <h1 class="modal-title fs-5 fw-bold" id="resumeBodyAddModalLabel">Add Resume Content</h1>
                     </div>
-                    <div class="modal-body pb-0 mb-0">
+                    <div class="modal-body modal-body-custom pb-0 mb-0">
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <div class="mb-3">
@@ -470,7 +470,7 @@
                     <div class="table-responsive">
                         <table class="table table-light table-striped text-center">
                             <thead>
-                                <tr>
+                                <tr class="position-sticky top-0 w-100">
                                     <th scope="col">#</th>
                                     <th scope="col">Project Name</th>
                                     <th scope="col">Project URL</th>
@@ -529,14 +529,14 @@
 
     <!-- Add New Project - Web Development | Modal -->
     <div class="modal fade" id="projectDevelopmentAddModal" tabindex="-1" aria-labelledby="projectDevelopmentAddModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content shadow border-0">
                 <form action="/add_content/project/web-development" method="POST">
                     @csrf
                     <div class="modal-header bg-dark text-light">
                         <h1 class="modal-title fs-5 fw-bold" id="projectDevelopmentAddModalLabel">Add Project Content</h1>
                     </div>
-                    <div class="modal-body pb-0 mb-0">
+                    <div class="modal-body modal-body-custom pb-0 mb-0">
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="project_name">Project Name</label>
                             <input type="text" class="form-control" id="project_name" name="project_name" placeholder="Enter Project Name" required>
