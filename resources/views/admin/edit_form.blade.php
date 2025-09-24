@@ -6,7 +6,7 @@
             <div class="card rounded shadow">
                 @switch($active)
 
-                    {{-- EDIT | HOME - HERO PAGE --}}
+                    {{-- EDIT | HOME HEADER - PAGE --}}
                     @case('admin_home')
                         <div class="card-header bg-dark text-light rounded-top ps-4 py-3 pb-2">
                             <div class="d-flex justify-content-between">
@@ -23,7 +23,7 @@
                         </div>
                     @break
 
-                    {{-- EDIT | HOME - HERO PAGE --}}
+                    {{-- EDIT | ABOUT HEADER - PAGE --}}
                     @case('admin_about')
                         <div class="card-header bg-dark text-light rounded-top ps-4 py-3 pb-2">
                             <div class="d-flex justify-content-between">
@@ -39,9 +39,28 @@
                             </div>
                         </div>
                     @break
+
+                    {{-- EDIT | PROJECT HEADER - PAGE --}}
+                    @case('admin_project')
+                        <div class="card-header bg-dark text-light rounded-top ps-4 py-3 pb-2">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="h3 fw-bold">{{ $title }}</h6>
+                                <form action="/delete_content/project/{{ $page_type }}/{{ $data->id }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn text-white bg-danger mb-2 rounded">
+                                        <i class="bi bi-trash-fill"></i>
+                                        <span class="ms-2 d-none d-sm-inline">Delete Data</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    @break
                 @endswitch
 
                 @switch($title)
+
+                    {{-- ===================================== HOME - PAGE ===================================== --}}
 
                     {{-- EDIT | HOME - HERO PAGE --}}
                     @case('Edit Home Hero')
@@ -85,7 +104,7 @@
                             @method('PUT')
                             <div class="card-body card-body-custom pb-0 mb-0">
                                 <div class="mb-3">
-                                    <label class="form-label fw-semibold" for="technical_skill">Technical Skill</label>
+                                    <label class="form-label fw-semibold" for="technical_skill">Technical Skills</label>
                                     <input type="text" class="form-control" id="technical_skill" name="technical_skill" value="{{ $data->technical_skill }}" placeholder="Enter Technical Skill" required>
                                 </div>
                                 <div class="mb-3">
@@ -133,6 +152,67 @@
                             </div>
                         </form>
                     @break
+
+                    {{-- EDIT | HOME - TOOLS AND TECHNOLOGIES PAGE --}}
+                    @case('Edit Home Tools and Technologies')
+                        <form action="/edit_content/home/tool-technology/{{ $data->id }}" method="POST">
+                            @csrf
+                            @method('PUT')
+                            <div class="card-body card-body-custom pb-0 mb-0">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="tool_used">Tool Used</label>
+                                    <input type="text" class="form-control" id="tool_used" name="tool_used" value="{{ $data->tool_used }}" placeholder="Enter Tool/Technology Used" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="technology_used">Technology Used</label>
+                                    <select class="form-select" name="technology_used" id="technology_used" required>
+                                        <option value="#" selected disabled>Select Technology</option>
+                                        <option {{ $data->technology_used == 'Database' ? 'selected' : '' }} value="Database">Database</option>
+                                        <option {{ $data->technology_used == 'Design' ? 'selected' : '' }} value="Design">Design</option>
+                                        <option {{ $data->technology_used == 'Editor' ? 'selected' : '' }} value="Editor">Editor</option>
+                                        <option {{ $data->technology_used == 'Framework' ? 'selected' : '' }} value="Framework">Framework</option>
+                                        <option {{ $data->technology_used == 'Markup' ? 'selected' : '' }} value="Markup">Markup</option>
+                                        <option {{ $data->technology_used == 'Programming' ? 'selected' : '' }} value="Programming">Programming</option>
+                                        <option {{ $data->technology_used == 'Styling' ? 'selected' : '' }} value="Styling">Styling</option>
+                                        <option {{ $data->technology_used == 'Version Control' ? 'selected' : '' }} value="Version Control">Version Control</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="content_theme">Text Color</label>
+                                    <select class="form-select" name="content_theme" id="content_theme" required>
+                                        <option value="#" selected disabled>Select Color</option>
+                                        <option {{ $data->content_theme == 'text-light' ? 'selected' : '' }} value="text-light">White</option>
+                                        <option {{ $data->content_theme == 'text-danger' ? 'selected' : '' }} value="text-danger">Red</option>
+                                        <option {{ $data->content_theme == 'text-warning' ? 'selected' : '' }} value="text-warning">Yellow</option>
+                                        <option {{ $data->content_theme == 'text-success' ? 'selected' : '' }} value="text-success">Green</option>
+                                        <option {{ $data->content_theme == 'text-info' ? 'selected' : '' }} value="text-info">Light Blue</option>
+                                        <option {{ $data->content_theme == 'text-primary' ? 'selected' : '' }} value="text-primary">Blue</option>
+                                        <option {{ $data->content_theme == 'text-secondary' ? 'selected' : '' }} value="text-secondary">Gray</option>
+                                        <option {{ $data->content_theme == 'text-dark' ? 'selected' : '' }} value="text-dark">Black</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="content_icon">Content Icon</label>
+                                    <input type="text" class="form-control" id="content_icon" name="content_icon" value="{{ $data->content_icon }}" placeholder="Enter Content Icon" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                                    <select class="form-select" name="content_status" id="content_status" required>
+                                        <option value="#" selected disabled>Select Status</option>
+                                        <option {{ $data->content_status == 'hidden' ? 'selected' : '' }} value="hidden">Hidden</option>
+                                        <option {{ $data->content_status == 'published' ? 'selected' : '' }} value="published">Published</option>
+                                    </select>
+                                </div>
+
+                                <div class="card-footer bg-transparent border-0 d-flex justify-content-end gap-2 pe-0 pb-4">
+                                    <a href="/admin/home" class="btn btn-secondary" data-bs-dismiss="card">Close</a>
+                                    <button type="submit" class="btn btn-dark">Save Changes</button>
+                                </div>
+                            </div>
+                        </form>
+                    @break
+
+                    {{-- ===================================== ABOUT - PAGE ==================================== --}}
 
                     {{-- EDIT | ABOUT - RESUME HEADER PAGE --}}
                     @case('Edit Resume Header')
@@ -280,6 +360,147 @@
 
                                 <div class="card-footer bg-transparent border-0 d-flex justify-content-end gap-2 pe-0 pb-4">
                                     <a href="/admin/about" class="btn btn-secondary" data-bs-dismiss="card">Close</a>
+                                    <button type="submit" class="btn btn-dark">Save Changes</button>
+                                </div>
+                            </div>
+                        </form>
+                    @break
+
+                    {{-- ==================================== PROJECT - PAGE =================================== --}}
+
+                    {{-- EDIT | PROJECT - WEB DEVELOPMENT PAGE --}}
+                    @case('Edit Project Web Development')
+                        <form action="/edit_content/project/web-development/{{ $data->id }}" method="POST">
+                            @csrf
+                            @method('PUT')
+                            <div class="card-body card-body-custom pb-0 mb-0">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="project_name">Project Name</label>
+                                    <input type="text" class="form-control" id="project_name" name="project_name" value="{{ $data->project_name }}" placeholder="Enter Project Name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="project_url">Project URL</label>
+                                    <input type="text" class="form-control" id="project_url" name="project_url" value="{{ $data->project_url }}" placeholder="Enter Project URL" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="date_modified">Date Modified</label>
+                                    <input type="datetime-local" class="form-control" id="date_modified" name="date_modified" value="{{ $data->date_modified }}" placeholder="Enter Date Modified" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="project_type">Project Type</label>
+                                    <input type="text" class="form-control" id="project_type" name="project_type" value="{{ $data->project_type }}" placeholder="Enter Project Type" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="file_size">File Size</label>
+                                    <input type="text" class="form-control" id="file_size" name="file_size" value="{{ $data->file_size }}" placeholder="Enter File Size" required>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="html_content">HTML</label>
+                                            <select class="form-select" name="html_content" id="html_content" required>
+                                                <option value="#" selected disabled>Select Content</option>
+                                                <option value="1" {{ $data->html_content == '1' ? 'selected' : '' }}>Yes</option>
+                                                <option value="0" {{ $data->html_content == '0' ? 'selected' : '' }}>No</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="css_content">CSS</label>
+                                            <select class="form-select" name="css_content" id="css_content" required>
+                                                <option value="#" selected disabled>Select Content</option>
+                                                <option value="1" {{ $data->css_content == '1' ? 'selected' : '' }}>Yes</option>
+                                                <option value="0" {{ $data->css_content == '0' ? 'selected' : '' }}>No</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="bootstrap_content">Bootstrap</label>
+                                            <select class="form-select" name="bootstrap_content" id="bootstrap_content" required>
+                                                <option value="#" selected disabled>Select Content</option>
+                                                <option value="1" {{ $data->bootstrap_content == '1' ? 'selected' : '' }}>Yes</option>
+                                                <option value="0" {{ $data->bootstrap_content == '0' ? 'selected' : '' }}>No</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="javascript_content">JavaScript</label>
+                                            <select class="form-select" name="javascript_content" id="javascript_content" required>
+                                                <option value="#" selected disabled>Select Content</option>
+                                                <option value="1" {{ $data->javascript_content == '1' ? 'selected' : '' }}>Yes</option>
+                                                <option value="0" {{ $data->javascript_content == '0' ? 'selected' : '' }}>No</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="api_content">API</label>
+                                            <select class="form-select" name="api_content" id="api_content" required>
+                                                <option value="#" selected disabled>Select Content</option>
+                                                <option value="1" {{ $data->api_content == '1' ? 'selected' : '' }}>Yes</option>
+                                                <option value="0" {{ $data->api_content == '0' ? 'selected' : '' }}>No</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="github_content">GitHub</label>
+                                            <select class="form-select" name="github_content" id="github_content" required>
+                                                <option value="#" selected disabled>Select Content</option>
+                                                <option value="1" {{ $data->github_content == '1' ? 'selected' : '' }}>Yes</option>
+                                                <option value="0" {{ $data->github_content == '0' ? 'selected' : '' }}>No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="database_detail">Database</label>
+                                            <select class="form-select" name="database_detail" id="database_detail" required>
+                                                <option value="#" selected disabled>Select Content</option>
+                                                <option value="N/A" {{ $data->database_detail == 'N/A' ? 'selected' : '' }}>N/A</option>
+                                                <option value="Amazon DynamoDB" {{ $data->database_detail == 'Amazon DynamoDB' ? 'selected' : '' }}>Amazon DynamoDB</option>
+                                                <option value="Firebase" {{ $data->database_detail == 'Firebase' ? 'selected' : '' }}>Firebase</option>
+                                                <option value="MongoDB" {{ $data->database_detail == 'MongoDB' ? 'selected' : '' }}>MongoDB</option>
+                                                <option value="Microsoft SQL Server" {{ $data->database_detail == 'Microsoft SQL Server' ? 'selected' : '' }}>Microsoft SQL Server</option>
+                                                <option value="MySQL" {{ $data->database_detail == 'MySQL' ? 'selected' : '' }}>MySQL</option>
+                                                <option value="OracleDB" {{ $data->database_detail == 'OracleDB' ? 'selected' : '' }}>OracleDB</option>
+                                                <option value="PostgreSQL" {{ $data->database_detail == 'PostgreSQL' ? 'selected' : '' }}>PostgreSQL</option>
+                                                <option value="Redis" {{ $data->database_detail == 'Redis' ? 'selected' : '' }}>Redis</option>
+                                                <option value="SQL" {{ $data->database_detail == 'SQL' ? 'selected' : '' }}>SQL</option>
+                                                <option value="SQLite" {{ $data->database_detail == 'SQLite' ? 'selected' : '' }}>SQLite</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="mobile_detail">Mobile Responsive</label>
+                                            <select class="form-select" name="mobile_detail" id="mobile_detail" required>
+                                                <option value="#" selected disabled>Select Detail</option>
+                                                <option value="1" {{ $data->mobile_detail == '1' ? 'selected' : '' }}>Yes</option>
+                                                <option value="0" {{ $data->mobile_detail == '0' ? 'selected' : '' }}>No</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="interactive_detail">Static/Dynamic</label>
+                                            <select class="form-select" name="interactive_detail" id="interactive_detail" required>
+                                                <option value="#" selected disabled>Select Detail</option>
+                                                <option value="Static" {{ $data->interactive_detail == 'Static' ? 'selected' : '' }}>Static</option>
+                                                <option value="Dynamic" {{ $data->interactive_detail == 'Dynamic' ? 'selected' : '' }}>Dynamic</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="system_detail">System Type</label>
+                                            <input type="text" class="form-control" id="system_detail" name="system_detail" value="{{ $data->system_detail }}" placeholder="Enter System Type" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="framework_detail">Framework</label>
+                                            <input type="text" class="form-control" id="framework_detail" name="framework_detail" value="{{ $data->framework_detail }}" placeholder="Enter Framework" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                                            <select class="form-select" name="content_status" id="content_status" required>
+                                                <option value="#" selected disabled>Select Status</option>
+                                                <option value="hidden" {{ $data->content_status == 'hidden' ? 'selected' : '' }}>Hidden</option>
+                                                <option value="published" {{ $data->content_status == 'published' ? 'selected' : '' }}>Published</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card-footer bg-transparent border-0 d-flex justify-content-end gap-2 pe-0 pb-4">
+                                    <a href="/admin/project" class="btn btn-secondary" data-bs-dismiss="card">Close</a>
                                     <button type="submit" class="btn btn-dark">Save Changes</button>
                                 </div>
                             </div>

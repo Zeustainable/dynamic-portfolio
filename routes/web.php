@@ -2,8 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Home_controller;
-use App\Http\Controllers\Resume_controller;
 use App\Http\Controllers\Login_controller;
+use App\Http\Controllers\Resume_controller;
+use App\Http\Controllers\Project_controller;
 
 // ========================== PUBLIC | ROUTING ========================== //
 
@@ -85,7 +86,10 @@ use App\Http\Controllers\Login_controller;
 
 // -------------------- PROJECT PAGE (START) | ROUTING ------------------ //
 
-    Route::view('/admin/project', 'admin.project', ['title' => 'Project', 'active' => 'admin_project']);
+    Route::get('/admin/project', [Project_controller::class, 'view']);
+    Route::get('/admin/project/{project_type}/{id}', [Project_controller::class, 'show']);
+
+    // Route::view('/admin/project', 'admin.project', ['title' => 'Project', 'active' => 'admin_project']);
 
 // --------------------- PROJECT PAGE (END) | ROUTING ------------------- //
 
@@ -123,3 +127,11 @@ use App\Http\Controllers\Login_controller;
     Route::delete('/delete_content/about/{resume_type}/{id}', [Resume_controller::class, 'destroy']);
 
 // --------------------- ABOUT FORM (END) | HANDLING -------------------- //
+
+// ------------------- PROJECT FORM (START) | HANDLING ------------------ //
+
+    Route::post('/add_content/project/{project_type}', [Project_controller::class, 'store']);
+    Route::put('/edit_content/project/{project_type}/{id}', [Project_controller::class, 'update']);
+    Route::delete('/delete_content/project/{project_type}/{id}', [Project_controller::class, 'destroy']);
+
+// -------------------- PROJECT FORM (END) | HANDLING ------------------- //

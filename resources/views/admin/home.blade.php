@@ -8,6 +8,7 @@
         <select id="filter-section" class="form-select mb-4">
             <option value="section-hero" selected>Hero</option>
             <option value="section-technical-skills">Technical Skills</option>
+            <option value="section-tools-technologies">Tools and Technologies</option>
         </select>
         <select id="filter-status" class="form-select mb-4">
             <option value="#" selected>All Status</option>
@@ -87,7 +88,7 @@
         </div>
     </div>
 
-    <!-- Add New Home Hero | Modal -->
+    <!-- ADD HERO | MODAL -->
     <div class="modal fade" id="homeHeroAddModal" tabindex="-1" aria-labelledby="homeHeroAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content shadow border-0">
@@ -206,7 +207,7 @@
         </div>
     </div>
 
-    <!-- Add New Home Hero | Modal -->
+    <!-- ADD TECHNICAL SKILLS | MODAL -->
     <div class="modal fade" id="homeTechnicalSkillsAddModal" tabindex="-1" aria-labelledby="homeTechnicalSkillsAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content shadow border-0">
@@ -248,6 +249,147 @@
                                 <span id="proficiency_indicator">0%</span>
                             </div>
                             <input type="range" class="form-range" id="proficiency_level" name="proficiency_level" min="0" max="100" value="0" required oninput="document.getElementById('proficiency_indicator').innerText = this.value + '%'">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                            <select class="form-select" name="content_status" id="content_status" required>
+                                <option value="#" selected disabled>Select Status</option>
+                                <option value="hidden">Hidden</option>
+                                <option value="published">Published</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 mt-0">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-dark">Add Content</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================== HOME | TOOLS AND TECHNOLOGIES SECTION ======================================== -->
+
+    <div id="section-tools-technologies" class="row">
+        <div class="col-12">
+            <div class="card rounded shadow">
+                <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="h3 fw-bold">Tools and Technologies</h6>
+                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#homeToolsTechnologiesAddModal">
+                            <i class="bi bi-plus-lg"></i>
+                            <span class="ms-2 d-none d-sm-inline">Add New Content</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body card-body-custom p-0">
+                    <div class="table-responsive">
+                        <table class="table table-light table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Tool Used</th>
+                                    <th scope="col">Technology Used</th>
+                                    <th scope="col">Text Color</th>
+                                    <th scope="col">Content Icon</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($home_tool as $item)
+                                    @if($item->is_deleted === 0)
+                                        <tr>
+                                            <th scope="row">{{ $item->id }}</th>
+                                            <td>{{ $item->tool_used }}</td>
+                                            <td>{{ $item->technology_used }}</td>
+                                            <td>
+                                                <span class="badge w-100 py-2 {{ $item->content_theme }}">
+                                                    {{ $item->content_theme }}
+                                                </span>
+                                            </td>
+                                            <td><i class="{{ $item->content_icon }} fs-5"></i></td>
+                                            <td>
+                                                @if($item->content_status === 'hidden')
+                                                <span class="badge bg-secondary p-2 px-3 shadow-sm">
+                                                    Hidden <i class="bi bi-eye-slash-fill ms-2"></i>
+                                                </span>
+                                                @else
+                                                <span class="badge bg-success p-2 px-3 shadow-sm">
+                                                    Published <i class="bi bi-check-circle-fill ms-2"></i>
+                                                </span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center justify-content-center gap-2">
+                                                    <a href="/admin/home/tool-technology/{{ $item->id }}" class="btn bg-warning p-2 rounded">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                    </a>
+                                                    <form action="/delete_content/home/tool-technology/{{ $item->id }}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn text-white bg-danger p-2 rounded">
+                                                            <i class="bi bi-trash-fill"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD TOOLS AND TECHNOLOGIES | MODAL -->
+    <div class="modal fade" id="homeToolsTechnologiesAddModal" tabindex="-1" aria-labelledby="homeToolsTechnologiesAddModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow border-0">
+                <form action="/add_content/home/tool-technology" method="POST">
+                    @csrf
+                    <div class="modal-header bg-dark text-light">
+                        <h1 class="modal-title fs-5 fw-bold" id="homeToolsTechnologiesAddModalLabel">Add Home Content</h1>
+                    </div>
+                    <div class="modal-body pb-0 mb-0">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="tool_used">Tool Used</label>
+                            <input type="text" class="form-control" id="tool_used" name="tool_used" placeholder="Enter Tool Used" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="technology_used">Technology Used</label>
+                            <select class="form-select" name="technology_used" id="technology_used" required>
+                                <option value="#" selected disabled>Select Technology</option>
+                                <option value="Database">Database</option>
+                                <option value="Design">Design</option>
+                                <option value="Editor">Editor</option>
+                                <option value="Framework">Framework</option>
+                                <option value="Markup">Markup</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Styling">Styling</option>
+                                <option value="Version Control">Version Control</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_theme">Text Color</label>
+                            <select class="form-select" name="content_theme" id="content_theme" required>
+                                <option value="#" selected disabled>Select Color</option>
+                                <option value="text-light">White</option>
+                                <option value="text-danger">Red</option>
+                                <option value="text-warning">Yellow</option>
+                                <option value="text-success">Green</option>
+                                <option value="text-info">Light Blue</option>
+                                <option value="text-primary">Blue</option>
+                                <option value="text-secondary">Gray</option>
+                                <option value="text-dark">Black</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_icon">Content Icon</label>
+                            <input type="text" class="form-control" id="content_icon" name="content_icon" placeholder="Enter Content Icon" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_status">Content Status</label>

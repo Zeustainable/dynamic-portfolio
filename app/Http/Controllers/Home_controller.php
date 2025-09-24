@@ -5,22 +5,21 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Home_hero_model;
 use App\Models\Home_technical_model;
+use App\Models\Home_tool_model;
 
 class Home_controller extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
+    public function index() {
         //
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
+    public function create() {
         //
     }
 
@@ -54,6 +53,20 @@ class Home_controller extends Controller
 
             // Save to database
             Home_technical_model::create($validateData);
+        } else if($home_type == 'tool-technology'){
+            $rules = [
+                'tool_used'         => ['required'],
+                'technology_used'   => ['required'],
+                'content_theme'     => ['required'],
+                'content_icon'      => ['required'],
+                'content_status'    => ['required'],
+            ];
+
+            // Validate inputs
+            $validateData = $request->validate($rules);
+
+            // Save to database
+            Home_tool_model::create($validateData);
         }
 
         return redirect('/admin/home')->with('success', 'New Data Has Been Added!');
@@ -63,12 +76,14 @@ class Home_controller extends Controller
     public function view() {
         $home_hero = Home_hero_model::all();
         $home_technical = Home_technical_model::all();
+        $home_tool = Home_tool_model::all();
         
         return view('/admin/home', [
-            'title' => 'Home',
-            'active' => 'admin_home',
-            'home_hero' => $home_hero,
-            'home_technical' => $home_technical
+            'title'             => 'Home',
+            'active'            => 'admin_home',
+            'home_hero'         => $home_hero,
+            'home_technical'    => $home_technical,
+            'home_tool'         => $home_tool
         ]);
     }
 
@@ -81,12 +96,17 @@ class Home_controller extends Controller
         $home_technical = Home_technical_model::where('content_status', 'published')
             ->where('is_deleted', 0)
             ->get();
-            
+
+        $home_tool = Home_tool_model::where('content_status', 'published')
+            ->where('is_deleted', 0)
+            ->get();
+
         return view('/home/home', [
-            'title' => 'Home',
-            'active' => 'home',
-            'home_hero' => $home_hero,
-            'home_technical' => $home_technical
+            'title'             => 'Home',
+            'active'            => 'home',
+            'home_hero'         => $home_hero,
+            'home_technical'    => $home_technical,
+            'home_tool'         => $home_tool
         ]);
     }
 
@@ -97,18 +117,26 @@ class Home_controller extends Controller
         if($home_type == 'hero'){
             $data = Home_hero_model::findOrFail($id);
             return view('/admin/edit_form', [
-                'title' => 'Edit Home Hero',
-                'active' => 'admin_home',
+                'title'     => 'Edit Home Hero',
+                'active'    => 'admin_home',
                 'page_type' => $home_type,
-                'data' => $data
+                'data'      => $data
             ]);
-        } if($home_type == 'technical-skill'){
+        } else if($home_type == 'technical-skill'){
             $data = Home_technical_model::findOrFail($id);
             return view('/admin/edit_form', [
-                'title' => 'Edit Home Technical Skills',
-                'active' => 'admin_home',
+                'title'     => 'Edit Home Technical Skills',
+                'active'    => 'admin_home',
                 'page_type' => $home_type,
-                'data' => $data
+                'data'      => $data
+            ]);
+        } else if($home_type == 'tool-technology'){
+            $data = Home_tool_model::findOrFail($id);
+            return view('/admin/edit_form', [
+                'title'     => 'Edit Home Tools and Technologies',
+                'active'    => 'admin_home',
+                'page_type' => $home_type,
+                'data'      => $data
             ]);
         }
     }
@@ -151,6 +179,19 @@ class Home_controller extends Controller
             $validateData = $request->validate($rules);
 
             $record = Home_technical_model::findOrFail($id);
+        } else if($home_type == 'tool-technology') {
+            $rules = [
+                'tool_used'         => ['required'],
+                'technology_used'   => ['required'],
+                'content_theme'     => ['required'],
+                'content_icon'      => ['required'],
+                'content_status'    => ['required'],
+            ];
+
+            // Validate inputs
+            $validateData = $request->validate($rules);
+
+            $record = Home_tool_model::findOrFail($id);
         }
 
         $record->update($validateData);
@@ -166,6 +207,8 @@ class Home_controller extends Controller
             $record = Home_hero_model::findOrFail($id);
         } else if($home_type == 'technical-skill'){
             $record = Home_technical_model::findOrFail($id);
+        } else if($home_type == 'tool-technology'){
+            $record = Home_tool_model::findOrFail($id);
         }
 
         $record->update([
