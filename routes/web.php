@@ -69,7 +69,7 @@ use App\Http\Controllers\Login_controller;
 
 // ------------------- DASHBOARD PAGE (END) | ROUTING ------------------- //
 
-// --------------------- HOME PAGE (START) | ROUTING -------------------- /j/
+// --------------------- HOME PAGE (START) | ROUTING -------------------- //
 
     Route::get('/admin/home', [Home_controller::class, 'view']);
     Route::get('/admin/home/{home_type}/{id}', [Home_controller::class, 'show']);
@@ -119,7 +119,7 @@ use App\Http\Controllers\Login_controller;
 // -------------------- ABOUT FORM (START) | HANDLING ------------------- //
 
     Route::post('/add_content/about/{resume_type}', [Resume_controller::class, 'store']);
-    Route::put('/edit_content/resume/{resume_type}/{id}', [Resume_controller::class, 'update']);
-    Route::delete('/delete_content/resume/{resume_type}/{id}', [Resume_controller::class, 'destroy']);
+    Route::put('/edit_content/about/{resume_type}/{id}', [Resume_controller::class, 'update']);
+    Route::delete('/delete_content/about/{resume_type}/{id}', [Resume_controller::class, 'destroy']);
 
 // --------------------- ABOUT FORM (END) | HANDLING -------------------- //

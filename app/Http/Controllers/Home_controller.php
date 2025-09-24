@@ -96,16 +96,18 @@ class Home_controller extends Controller
     public function show(string $home_type, string $id) {
         if($home_type == 'hero'){
             $data = Home_hero_model::findOrFail($id);
-            return view('/admin/edit_home_hero', [
+            return view('/admin/edit_form', [
                 'title' => 'Edit Home Hero',
                 'active' => 'admin_home',
+                'page_type' => $home_type,
                 'data' => $data
             ]);
         } if($home_type == 'technical-skill'){
             $data = Home_technical_model::findOrFail($id);
-            return view('/admin/edit_home_technical', [
+            return view('/admin/edit_form', [
                 'title' => 'Edit Home Technical Skills',
                 'active' => 'admin_home',
+                'page_type' => $home_type,
                 'data' => $data
             ]);
         }

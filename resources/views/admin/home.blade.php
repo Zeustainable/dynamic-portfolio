@@ -2,9 +2,23 @@
 
 @section('main_admin')
 
+    <!-- ============================================== FILTER | DROPDOWN SECTION ============================================== -->
+
+    <div class="d-flex gap-2 align-items-center justify-content-between">
+        <select id="filter-section" class="form-select mb-4">
+            <option value="section-hero" selected>Hero</option>
+            <option value="section-technical-skills">Technical Skills</option>
+        </select>
+        <select id="filter-status" class="form-select mb-4">
+            <option value="#" selected>All Status</option>
+            <option value="hidden">Hidden</option>
+            <option value="published">Published</option>
+        </select>
+    </div>
+
     <!-- ================================================= HOME | HERO SECTION ================================================= -->
 
-    <div class="row">
+    <div id="section-hero" class="row">
         <div class="col-12">
             <div class="card rounded shadow">
                 <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
@@ -113,9 +127,9 @@
         </div>
     </div>
 
-    <!-- ================================================= HOME | TECHNICAL SKILLS SECTION ================================================= -->
+    <!-- =========================================== HOME | TECHNICAL SKILLS SECTION =========================================== -->
 
-    <div class="row mt-5">
+    <div id="section-technical-skills" class="row">
         <div class="col-12">
             <div class="card rounded shadow">
                 <div class="card-header bg-dark text-light ps-4 py-3 pb-2">

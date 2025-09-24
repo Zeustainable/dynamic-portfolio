@@ -71,6 +71,11 @@
 
 <!-- ====================================== JAVASCRIPT | RESUME ===================================== -->
 
+<script type="text/javascript" src="/assets/js/Admin/Filter_about_script.js" defer></script>
+<script type="text/javascript" src="/assets/js/Admin/Filter_contact_script.js" defer></script>
+<script type="text/javascript" src="/assets/js/Admin/Filter_home_script.js" defer></script>
+<script type="text/javascript" src="/assets/js/Admin/Filter_project_script.js" defer></script>
+
 <script type="text/javascript" src="/assets/js/Admin/Resume_script.js" defer></script>
 
 <!-- ================================================================================================= -->

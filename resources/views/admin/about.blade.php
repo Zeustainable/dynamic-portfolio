@@ -2,9 +2,23 @@
 
 @section('main_admin')
 
+    <!-- ============================================== FILTER | DROPDOWN SECTION ============================================== -->
+
+    <div class="d-flex gap-2 align-items-center justify-content-between">
+        <select id="filter-section" class="form-select mb-4">
+            <option value="section-resume-header" selected>Resume Header</option>
+            <option value="section-resume-body">Resume Body</option>
+        </select>
+        <select id="filter-status" class="form-select mb-4">
+            <option value="#" selected>All Status</option>
+            <option value="hidden">Hidden</option>
+            <option value="published">Published</option>
+        </select>
+    </div>
+
     <!-- =============================================== RESUME | HEADER SECTION =============================================== -->
 
-    <div class="row">
+    <div id="section-resume-header" class="row">
         <div class="col-12">
             <div class="card rounded shadow">
                 <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
@@ -74,7 +88,7 @@
                                                     <a href="/admin/about/header/{{ $item->id }}" class="btn bg-warning p-2 rounded">
                                                         <i class="bi bi-pencil-square"></i>
                                                     </a>
-                                                    <form action="/delete_content/resume/header/{{ $item->id }}" method="POST">
+                                                    <form action="/delete_content/about/header/{{ $item->id }}" method="POST">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn text-white bg-danger p-2 rounded">
@@ -144,7 +158,7 @@
 
     <!-- ================================================ RESUME | BODY SECTION ================================================ -->
 
-    <div class="row mt-5">
+    <div id="section-resume-body" class="row">
         <div class="col-12">
             <div class="card rounded shadow">
                 <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
@@ -224,7 +238,7 @@
                                                     <a href="/admin/about/body/{{ $item->id }}" class="btn bg-warning p-2 rounded">
                                                         <i class="bi bi-pencil-square"></i>
                                                     </a>
-                                                    <form action="/delete_content/resume/body/{{ $item->id }}" method="POST">
+                                                    <form action="/delete_content/about/body/{{ $item->id }}" method="POST">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn text-white bg-danger p-2 rounded">

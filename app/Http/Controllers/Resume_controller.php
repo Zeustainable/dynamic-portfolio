@@ -118,16 +118,18 @@ class Resume_controller extends Controller
     public function show(string $resume_type, string $id) {
         if($resume_type == 'header'){
             $data = Resume_header_model::findOrFail($id);
-            return view('/admin/edit_resume_header', [
+            return view('/admin/edit_form', [
                 'title' => 'Edit Resume Header',
                 'active' => 'admin_about',
+                'page_type' => $resume_type,
                 'data' => $data
             ]);
         } else if($resume_type == 'body'){
             $data = Resume_model::findOrFail($id);
-            return view('/admin/edit_resume_body', [
+            return view('/admin/edit_form', [
                 'title' => 'Edit Resume Body',
                 'active' => 'admin_about',
+                'page_type' => $resume_type,
                 'data' => $data
             ]);
         }
