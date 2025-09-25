@@ -6,11 +6,11 @@
 <!-- ====================================================================================================== -->
 
 <section class="section-header">
-    <nav class="navbar navbar-expand-lg bg-dark position-fixed top-0 w-100" data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg {{ $custom_page->background_color }} position-fixed top-0 w-100" data-bs-theme="dark">
         <div class="container">
 
             <!-- LOGO | HOME -->
-            <a data-aos="fade-down" data-aos-duration="1000" class="fs-2 text-white text-decoration-none fw-bold" href="/">Portfolio</a>
+            <a data-aos="fade-down" data-aos-duration="1000" class="fs-2 {{ $custom_page->text_color }} text-decoration-none fw-bold" href="/">{{ $custom_page->header_text }}</a>
 
             <!-- MOBILE TOGGLE -->
             <button data-aos="fade-down" data-aos-duration="1400" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
@@ -23,23 +23,17 @@
                 <!-- HOME NAVIGATION -->
                 <div class="d-flex flex-grow-1 justify-content-center">
                     <div class="navbar-nav gap-3">
-                        <a data-aos="fade-down" data-aos-duration="1200" class="nav-link fs-6 {{ $active == 'home' ? 'active' : '' }}" href="/">Home</a>
-                        <a data-aos="fade-down" data-aos-duration="1400" class="nav-link fs-6 {{ $active == 'about' ? 'active' : '' }}" href="/about">About</a>
-                        <a data-aos="fade-down" data-aos-duration="1600" class="nav-link fs-6 {{ $active == 'project' ? 'active' : '' }}" href="/project">Project</a>
-                        <a data-aos="fade-down" data-aos-duration="1800" class="nav-link fs-6 {{ $active == 'contact' ? 'active' : '' }}" href="/contact">Contact</a>
+                        <a data-aos="fade-down" data-aos-duration="1200" class="nav-link fs-6 {{ $custom_page->text_color }} {{ $active == 'home' ? 'active' : '' }}" href="/">Home</a>
+                        <a data-aos="fade-down" data-aos-duration="1400" class="nav-link fs-6 {{ $custom_page->text_color }} {{ $active == 'about' ? 'active' : '' }}" href="/about">About</a>
+                        <a data-aos="fade-down" data-aos-duration="1600" class="nav-link fs-6 {{ $custom_page->text_color }} {{ $active == 'project' ? 'active' : '' }}" href="/project">Project</a>
+                        <a data-aos="fade-down" data-aos-duration="1800" class="nav-link fs-6 {{ $custom_page->text_color }} {{ $active == 'contact' ? 'active' : '' }}" href="/contact">Contact</a>
                     </div>
-                </div>
-
-                <!-- LOGIN NAVIGATION | HIDDEN -->
-                <div class="d-none div-button d-flex justify-content-end">
-                    <a class="btn btn-outline-light text-decoration-none rounded p-1 px-4 m-1" href="/login">Log In</a>
-                    <a class="btn btn-light text-decoration-none text-dark rounded p-1 px-4 m-1" href="/signup">Sign Up</a>
                 </div>
 
                 <!-- FUNCTIONAL NAVIGATION -->
                 <div class="div-button d-flex justify-content-end">
-                    <a data-aos="fade-down" data-aos-duration="2000" class="btn btn-outline-light text-decoration-none rounded p-1 px-4 m-1" href="/calculator">Calculator</a>
-                    <a data-aos="fade-down" data-aos-duration="2200" class="btn btn-light text-decoration-none text-dark rounded p-1 px-4 m-1" href="/crud">C.R.U.D</a>
+                    <a data-aos="fade-down" data-aos-duration="2000" class="btn btn-outline-{{ str_replace('text-', '', $custom_page->text_color) }} {{ $custom_page->text_color }} text-decoration-none rounded p-1 px-4 m-1" href="/calculator">Calculator</a>
+                    <a data-aos="fade-down" data-aos-duration="2200" class="btn btn-{{ str_replace('text-', '', $custom_page->text_color) }} text-decoration-none text-dark rounded p-1 px-4 m-1" href="/crud">C.R.U.D</a>
                 </div>
             </div>
         </div>

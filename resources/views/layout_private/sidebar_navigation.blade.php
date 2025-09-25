@@ -35,6 +35,11 @@
                 <i class="bi bi-chat-dots me-2"></i> Contact
             </a>
         </li>
+        <li class="nav-item my-1 pt-2" style="border-top: 1px solid #343a40;">
+            <a class="nav-link text-white {{ $active == 'admin_custom' ? 'active' : '' }}" href="/admin/home/custom/1">
+                <i class="bi bi-palette me-2"></i> Customize
+            </a>
+        </li>
     </ul>
 </nav>
 
@@ -78,6 +83,11 @@
         <li class="nav-item my-1 pt-2" style="border-top: 1px solid #343a40;">
             <a class="nav-link text-white {{ $active == 'admin_contact' ? 'active' : '' }}" href="/admin/contact">
                 <i class="bi bi-chat-dots me-2"></i> Contact
+            </a>
+        </li>
+        <li class="nav-item my-1 pt-2" style="border-top: 1px solid #343a40;">
+            <a class="nav-link text-white {{ $active == 'admin_custom' ? 'active' : '' }}" href="/admin/home/custom/1">
+                <i class="bi bi-palette me-2"></i> Customize
             </a>
         </li>
     </ul>

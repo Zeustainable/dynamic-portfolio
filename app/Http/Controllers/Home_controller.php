@@ -4,8 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Home_hero_model;
-use App\Models\Home_technical_model;
 use App\Models\Home_tool_model;
+use App\Models\Custom_page_model;
+use App\Models\Home_technical_model;
 
 class Home_controller extends Controller
 {
@@ -25,7 +26,7 @@ class Home_controller extends Controller
 
     // ======== Store a newly created resource in storage ======== //
     public function store(Request $request, string $home_type) {
-        if($home_type == 'hero'){
+        if($home_type == 'hero') {
             $rules = [
                 'applicant_name'        => ['required'],
                 'applicant_position'    => ['required'],
@@ -38,7 +39,7 @@ class Home_controller extends Controller
 
             // Save to database
             Home_hero_model::create($validateData);
-        } else if($home_type == 'technical-skill'){
+        } else if($home_type == 'technical-skill') {
             $rules = [
                 'technical_skill'   => ['required'],
                 'content_theme'     => ['required'],
@@ -53,7 +54,7 @@ class Home_controller extends Controller
 
             // Save to database
             Home_technical_model::create($validateData);
-        } else if($home_type == 'tool-technology'){
+        } else if($home_type == 'tool-technology') {
             $rules = [
                 'tool_used'         => ['required'],
                 'technology_used'   => ['required'],
@@ -114,7 +115,18 @@ class Home_controller extends Controller
      * Display the specified resource.
      */
     public function show(string $home_type, string $id) {
-        if($home_type == 'hero'){
+
+        if($home_type == 'custom') {
+            $data = Custom_page_model::findOrFail($id);
+            return view('/admin/custom', [
+                'title'     => 'Custom Page',
+                'active'    => 'admin_custom',
+                'page_type' => $home_type,
+                'data'      => $data
+            ]);
+        }
+
+        if($home_type == 'hero') {
             $data = Home_hero_model::findOrFail($id);
             return view('/admin/edit_form', [
                 'title'     => 'Edit Home Hero',
@@ -122,7 +134,7 @@ class Home_controller extends Controller
                 'page_type' => $home_type,
                 'data'      => $data
             ]);
-        } else if($home_type == 'technical-skill'){
+        } else if($home_type == 'technical-skill') {
             $data = Home_technical_model::findOrFail($id);
             return view('/admin/edit_form', [
                 'title'     => 'Edit Home Technical Skills',
@@ -130,7 +142,7 @@ class Home_controller extends Controller
                 'page_type' => $home_type,
                 'data'      => $data
             ]);
-        } else if($home_type == 'tool-technology'){
+        } else if($home_type == 'tool-technology') {
             $data = Home_tool_model::findOrFail($id);
             return view('/admin/edit_form', [
                 'title'     => 'Edit Home Tools and Technologies',
@@ -153,6 +165,34 @@ class Home_controller extends Controller
      * Update the specified resource in storage.
      */
     public function update(Request $request, string $home_type, string $id) {
+
+        if($home_type == 'custom') {
+            $rules = [
+                'header_text'       => ['required'],
+                'background_color'  => ['required'],
+                'text_color'        => ['required'],
+                'footer_main_text'  => ['required'],
+                'footer_sub_text'   => ['required'],
+                'icon_slot_one'     => ['required'],
+                'url_slot_one'      => ['required'],
+                'icon_slot_two'     => ['required'],
+                'url_slot_two'      => ['required'],
+                'icon_slot_three'   => ['required'],
+                'url_slot_three'    => ['required'],
+                'icon_slot_four'    => ['required'],
+                'url_slot_four'     => ['required']
+            ];
+
+            // Validate inputs
+            $validateData = $request->validate($rules);
+
+            $record = Custom_page_model::findOrFail($id);
+
+            $record->update($validateData);
+
+            return redirect('/admin/home/custom/1')->with('success', 'Data Has Been Updated!');
+        }
+
         if($home_type == 'hero') {
             $rules = [
                 'applicant_name'        => ['required'],
@@ -203,11 +243,11 @@ class Home_controller extends Controller
      * Remove the specified resource from storage.
      */
     public function destroy(string $home_type, string $id) {
-        if($home_type == 'hero'){
+        if($home_type == 'hero') {
             $record = Home_hero_model::findOrFail($id);
-        } else if($home_type == 'technical-skill'){
+        } else if($home_type == 'technical-skill') {
             $record = Home_technical_model::findOrFail($id);
-        } else if($home_type == 'tool-technology'){
+        } else if($home_type == 'tool-technology') {
             $record = Home_tool_model::findOrFail($id);
         }
 
