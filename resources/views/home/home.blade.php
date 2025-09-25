@@ -20,7 +20,7 @@
     <section class="container">
         <div class="container-fluid row d-flex justify-content-evenly align-items-center">
             <div class="col-md-7 mt-custom">
-                <span class="text-uppercase letter-space text-dark"
+                <span class="text-{{ str_replace('bg-', '', $custom_page->background_color) }} text-uppercase letter-space"
                     data-aos="fade-zoom-in"
                     data-aos-easing="ease-in-back"
                     data-aos-delay="300"
@@ -29,7 +29,7 @@
                     Portfolio
                 </span>
                 @foreach($home_hero as $item)
-                <h1 class="text-uppercase fw-bold"
+                <h1 class="text-{{ str_replace('bg-', '', $custom_page->background_color) }} text-uppercase fw-bold"
                     data-aos="fade-zoom-in"
                     data-aos-easing="ease-in-back"
                     data-aos-delay="300"
@@ -37,7 +37,7 @@
                     data-aos-duration="1600">
                     {{ $item->applicant_name }}
                 </h1>
-                <h2 class="text-uppercase"
+                <h2 class="text-{{ str_replace('bg-', '', $custom_page->background_color) }} text-uppercase"
                     data-aos="fade-zoom-in"
                     data-aos-easing="ease-in-back"
                     data-aos-delay="300"
@@ -45,7 +45,8 @@
                     data-aos-duration="1800">
                     {{ $item->applicant_position }}
                 </h2>
-                <p  data-aos="fade-zoom-in"
+                <p  class="text-{{ str_replace('bg-', '', $custom_page->background_color) }}"
+                    data-aos="fade-zoom-in"
                     data-aos-easing="ease-in-back"
                     data-aos-delay="300"
                     data-aos-offset="0"
@@ -53,7 +54,7 @@
                     {{ $item->content_data }}
                 </p>
                 @endforeach
-                <button class="text-uppercase letter-space fw-bold p-2 px-3 btn-custom btn btn-dark"
+                <button class="text-uppercase letter-space fw-bold p-2 px-3 btn-custom btn btn-{{ str_replace('bg-', '', $custom_page->background_color) }}"
                     data-aos="fade-zoom-in"
                     data-aos-easing="ease-in-back"
                     data-aos-delay="300"
@@ -61,13 +62,13 @@
                     data-aos-duration="2200">
                     <a href="#GetStarted" class="text-decoration-none text-white">Get Started</a>
                 </button>
-                <button class="text-uppercase letter-space fw-bold p-2 px-3 btn-custom border border-2 border-black btn btn-white"
+                <button class="text-uppercase letter-space fw-bold p-2 px-3 btn-custom border border-2 border-{{ str_replace('bg-', '', $custom_page->background_color) }} btn btn-white"
                     data-aos="fade-zoom-in"
                     data-aos-easing="ease-in-back"
                     data-aos-delay="300"
                     data-aos-offset="0"
                     data-aos-duration="2400">
-                    <a href="/contact" class="text-decoration-none text-black">Contact</a>
+                    <a href="/contact" class="text-decoration-none text-{{ str_replace('bg-', '', $custom_page->background_color) }}">Contact</a>
                 </button>
             </div>
             <div class="col-md-5">
@@ -88,7 +89,7 @@
             <!-- HEADER | GET STARTED -->
             <div class="row">
                 <div class="col-12 text-center mb-5">
-                    <h2 class="fs-1 fw-bold text-uppercase mb-2"
+                    <h2 class="text-{{ str_replace('bg-', '', $custom_page->background_color) }} fs-1 fw-bold text-uppercase mb-2"
                         data-aos="fade-zoom-in"
                         data-aos-easing="ease-in-back"
                         data-aos-delay="300"
@@ -96,7 +97,7 @@
                         data-aos-duration="2800">
                         Technical Skills
                     </h2>
-                    <p class="fs-5 text-muted"
+                    <p class="fs-5 text-{{ str_replace('bg-', '', $custom_page->background_color) }}"
                         data-aos="fade-zoom-in"
                         data-aos-easing="ease-in-back"
                         data-aos-delay="300"
@@ -153,7 +154,7 @@
                 <div class="col-12">
                     <div class="card shadow-sm border-0">
                         <div class="card-body p-4">
-                            <h4 class="card-title text-uppercase text-center mb-4 fw-bold">Tools & Technologies</h4>
+                            <h4 class="card-title text-{{ str_replace('bg-', '', $custom_page->background_color) }} text-uppercase text-center mb-4 fw-bold">Tools & Technologies</h4>
                             <div class="row g-3">
 
                                 @foreach($home_tool as $item)

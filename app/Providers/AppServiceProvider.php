@@ -22,14 +22,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Make header data available to ALL views
-        View::composer('layout_public.header_navigation', function ($view) {
-            $custom_page = Custom_page_model::find(1); 
-            $view->with('custom_page', $custom_page);
-        });
-
-        // Make footer data available to ALL views
-        View::composer('layout_public.footer_navigation', function ($view) {
+        View::composer('layout_public.front', function ($view) {
             $custom_page = Custom_page_model::find(1); 
             $view->with('custom_page', $custom_page);
         });

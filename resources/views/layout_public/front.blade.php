@@ -27,7 +27,7 @@
         @include('layout_public.footer_navigation')
     </footer>
 
-    <a href="#" id="back-to-top" class="d-flex justify-content-center align-items-center position-fixed">
+    <a href="#" id="back-to-top" class="d-flex justify-content-center align-items-center position-fixed {{ $custom_page->background_color }} {{ $custom_page->text_color }}">
         <i class="bi bi-chevron-up"></i>
     </a>
 

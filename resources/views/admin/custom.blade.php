@@ -90,7 +90,7 @@
                                                     <!-- FUNCTIONAL NAVIGATION -->
                                                     <div class="div-button d-flex justify-content-end">
                                                         <a data-aos="fade-down" data-aos-duration="2000" class="btn btn-outline-{{ str_replace('text-', '', $data->text_color) }} {{ $data->text_color }} text-decoration-none rounded p-1 px-4 m-1" href="#">Calculator</a>
-                                                        <a data-aos="fade-down" data-aos-duration="2200" class="btn btn-{{ str_replace('text-', '', $data->text_color) }} text-decoration-none text-dark rounded p-1 px-4 m-1" href="#">C.R.U.D</a>
+                                                        <a data-aos="fade-down" data-aos-duration="2200" class="btn btn-{{ str_replace('text-', '', $data->text_color) }} text-decoration-none text-{{ str_replace('bg-', '', $data->background_color) }} rounded p-1 px-4 m-1" href="#">C.R.U.D</a>
                                                     </div>
                                                 </div>
                                             </div>

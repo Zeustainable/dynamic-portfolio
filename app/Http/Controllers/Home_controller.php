@@ -90,6 +90,8 @@ class Home_controller extends Controller
 
     // ======== Display all the resource in public page ======== //
     public function view_home_public() {
+        $custom_page = Custom_page_model::findOrFail(1);
+
         $home_hero = Home_hero_model::where('content_status', 'published')
             ->where('is_deleted', 0)
             ->get();
@@ -105,6 +107,7 @@ class Home_controller extends Controller
         return view('/home/home', [
             'title'             => 'Home',
             'active'            => 'home',
+            'custom_page'       => $custom_page,
             'home_hero'         => $home_hero,
             'home_technical'    => $home_technical,
             'home_tool'         => $home_tool

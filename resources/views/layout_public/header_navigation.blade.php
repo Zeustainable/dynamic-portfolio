@@ -33,7 +33,7 @@
                 <!-- FUNCTIONAL NAVIGATION -->
                 <div class="div-button d-flex justify-content-end">
                     <a data-aos="fade-down" data-aos-duration="2000" class="btn btn-outline-{{ str_replace('text-', '', $custom_page->text_color) }} {{ $custom_page->text_color }} text-decoration-none rounded p-1 px-4 m-1" href="/calculator">Calculator</a>
-                    <a data-aos="fade-down" data-aos-duration="2200" class="btn btn-{{ str_replace('text-', '', $custom_page->text_color) }} text-decoration-none text-dark rounded p-1 px-4 m-1" href="/crud">C.R.U.D</a>
+                    <a data-aos="fade-down" data-aos-duration="2200" class="btn btn-{{ str_replace('text-', '', $custom_page->text_color) }} text-decoration-none text-{{ str_replace('bg-', '', $custom_page->background_color) }} rounded p-1 px-4 m-1" href="/crud">C.R.U.D</a>
                 </div>
             </div>
         </div>
