@@ -67,7 +67,7 @@
                         <form action="/edit_content/home/hero/{{ $data->id }}" method="POST">
                             @csrf
                             @method('PUT')
-                            <div class="card-body card-body-custom pb-0 mb-0">
+                            <div class="card-body card-body-edit-custom pb-0 mb-0">
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold" for="applicant_name">Applicant Name</label>
                                     <input type="text" class="form-control" id="applicant_name" name="applicant_name" value="{{ $data->applicant_name }}" placeholder="Enter Applicant Name" required>
@@ -102,7 +102,7 @@
                         <form action="/edit_content/home/technical-skill/{{ $data->id }}" method="POST">
                             @csrf
                             @method('PUT')
-                            <div class="card-body card-body-custom pb-0 mb-0">
+                            <div class="card-body card-body-edit-custom pb-0 mb-0">
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold" for="technical_skill">Technical Skills</label>
                                     <input type="text" class="form-control" id="technical_skill" name="technical_skill" value="{{ $data->technical_skill }}" placeholder="Enter Technical Skill" required>
@@ -158,7 +158,7 @@
                         <form action="/edit_content/home/tool-technology/{{ $data->id }}" method="POST">
                             @csrf
                             @method('PUT')
-                            <div class="card-body card-body-custom pb-0 mb-0">
+                            <div class="card-body card-body-edit-custom pb-0 mb-0">
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold" for="tool_used">Tool Used</label>
                                     <input type="text" class="form-control" id="tool_used" name="tool_used" value="{{ $data->tool_used }}" placeholder="Enter Tool/Technology Used" required>
@@ -219,7 +219,7 @@
                         <form action="/edit_content/about/header/{{ $data->id }}" method="POST">
                             @csrf
                             @method('PUT')
-                            <div class="card-body card-body-custom pb-0 mb-0">
+                            <div class="card-body card-body-edit-custom pb-0 mb-0">
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold" for="content_category">Content Category</label>
                                     <select class="form-select" name="content_category" id="content_category" required>
@@ -264,7 +264,7 @@
                         <form action="/edit_content/about/body/{{ $data->id }}" method="POST">
                             @csrf
                             @method('PUT')
-                            <div class="card-body card-body-custom pb-0 mb-0">
+                            <div class="card-body card-body-edit-custom pb-0 mb-0">
                                 <div class="row g-3">
                                     <div class="col-md-6">
                                         <div class="mb-3">
@@ -368,12 +368,55 @@
 
                     {{-- ==================================== PROJECT - PAGE =================================== --}}
 
+                    {{-- EDIT | PROJECT - WEB DESIGN PAGE --}}
+                    @case('Edit Project Web Design')
+                        <form action="/edit_content/project/web-design/{{ $data->id }}" method="POST">
+                            @csrf
+                            @method('PUT')
+                            <div class="card-body card-body-edit-custom pb-0 mb-0">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="project_name">Project Name</label>
+                                    <input type="text" class="form-control" id="project_name" name="project_name" value="{{ $data->project_name }}" placeholder="Enter Project Name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="project_url">Project URL</label>
+                                    <input type="text" class="form-control" id="project_url" name="project_url" value="{{ $data->project_url }}" placeholder="Enter Project URL" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="date_modified">Date Modified</label>
+                                    <input type="datetime-local" class="form-control" id="date_modified" name="date_modified" value="{{ $data->date_modified }}" placeholder="Enter Date Modified" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="project_type">Project Type</label>
+                                    <input type="text" class="form-control" id="project_type" name="project_type" value="{{ $data->project_type }}" placeholder="Enter Project Type" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="file_size">File Size</label>
+                                    <input type="text" class="form-control" id="file_size" name="file_size" value="{{ $data->file_size }}" placeholder="Enter File Size" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                                    <select class="form-select" name="content_status" id="content_status" required>
+                                        <option value="#" disabled {{ empty($data->content_status) ? 'selected' : '' }}>Select Status</option>
+                                        <option value="hidden" {{ $data->content_status == 'hidden' ? 'selected' : '' }}>Hidden</option>
+                                        <option value="published" {{ $data->content_status == 'published' ? 'selected' : '' }}>Published</option>
+                                    </select>
+                                </div>
+
+                                <div class="card-footer bg-transparent border-0 d-flex justify-content-end gap-2 pe-0 pb-4">
+                                    <a href="/admin/project" class="btn btn-secondary" data-bs-dismiss="card">Close</a>
+                                    <button type="submit" class="btn btn-dark">Save Changes</button>
+                                </div>
+                            </div>
+                        </form>
+                    @break
+
                     {{-- EDIT | PROJECT - WEB DEVELOPMENT PAGE --}}
                     @case('Edit Project Web Development')
                         <form action="/edit_content/project/web-development/{{ $data->id }}" method="POST">
                             @csrf
                             @method('PUT')
-                            <div class="card-body card-body-custom pb-0 mb-0">
+                            <div class="card-body card-body-edit-custom pb-0 mb-0">
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold" for="project_name">Project Name</label>
                                     <input type="text" class="form-control" id="project_name" name="project_name" value="{{ $data->project_name }}" placeholder="Enter Project Name" required>
@@ -449,20 +492,25 @@
                                     <div class="col-md-6">
                                         <div class="mb-3">
                                             <label class="form-label fw-semibold" for="database_detail">Database</label>
-                                            <select class="form-select" name="database_detail" id="database_detail" required>
-                                                <option value="#" selected disabled>Select Content</option>
-                                                <option value="N/A" {{ $data->database_detail == 'N/A' ? 'selected' : '' }}>N/A</option>
-                                                <option value="Amazon DynamoDB" {{ $data->database_detail == 'Amazon DynamoDB' ? 'selected' : '' }}>Amazon DynamoDB</option>
-                                                <option value="Firebase" {{ $data->database_detail == 'Firebase' ? 'selected' : '' }}>Firebase</option>
-                                                <option value="MongoDB" {{ $data->database_detail == 'MongoDB' ? 'selected' : '' }}>MongoDB</option>
-                                                <option value="Microsoft SQL Server" {{ $data->database_detail == 'Microsoft SQL Server' ? 'selected' : '' }}>Microsoft SQL Server</option>
-                                                <option value="MySQL" {{ $data->database_detail == 'MySQL' ? 'selected' : '' }}>MySQL</option>
-                                                <option value="OracleDB" {{ $data->database_detail == 'OracleDB' ? 'selected' : '' }}>OracleDB</option>
-                                                <option value="PostgreSQL" {{ $data->database_detail == 'PostgreSQL' ? 'selected' : '' }}>PostgreSQL</option>
-                                                <option value="Redis" {{ $data->database_detail == 'Redis' ? 'selected' : '' }}>Redis</option>
-                                                <option value="SQL" {{ $data->database_detail == 'SQL' ? 'selected' : '' }}>SQL</option>
-                                                <option value="SQLite" {{ $data->database_detail == 'SQLite' ? 'selected' : '' }}>SQLite</option>
-                                            </select>
+                                            <div class="input-group">
+                                                <div class="input-group-text">
+                                                    <input class="form-check-input mt-0" type="checkbox" {{ $data->database_detail == 'N/A' ? 'checked' : '' }} id="noneDatabase_detail">
+                                                    <label class="form-check-label ms-2" for="noneDatabase_detail">N/A</label>
+                                                </div>
+                                                <select class="form-select" name="database_detail" id="database_detail">
+                                                    <option value="#" selected disabled>Select Content</option>
+                                                    <option value="Amazon DynamoDB" {{ $data->database_detail == 'Amazon DynamoDB' ? 'selected' : '' }}>Amazon DynamoDB</option>
+                                                    <option value="Firebase" {{ $data->database_detail == 'Firebase' ? 'selected' : '' }}>Firebase</option>
+                                                    <option value="MongoDB" {{ $data->database_detail == 'MongoDB' ? 'selected' : '' }}>MongoDB</option>
+                                                    <option value="Microsoft SQL Server" {{ $data->database_detail == 'Microsoft SQL Server' ? 'selected' : '' }}>Microsoft SQL Server</option>
+                                                    <option value="MySQL" {{ $data->database_detail == 'MySQL' ? 'selected' : '' }}>MySQL</option>
+                                                    <option value="OracleDB" {{ $data->database_detail == 'OracleDB' ? 'selected' : '' }}>OracleDB</option>
+                                                    <option value="PostgreSQL" {{ $data->database_detail == 'PostgreSQL' ? 'selected' : '' }}>PostgreSQL</option>
+                                                    <option value="Redis" {{ $data->database_detail == 'Redis' ? 'selected' : '' }}>Redis</option>
+                                                    <option value="SQL" {{ $data->database_detail == 'SQL' ? 'selected' : '' }}>SQL</option>
+                                                    <option value="SQLite" {{ $data->database_detail == 'SQLite' ? 'selected' : '' }}>SQLite</option>
+                                                </select>
+                                            </div>
                                         </div>
                                         <div class="mb-3">
                                             <label class="form-label fw-semibold" for="mobile_detail">Mobile Responsive</label>
@@ -486,7 +534,13 @@
                                         </div>
                                         <div class="mb-3">
                                             <label class="form-label fw-semibold" for="framework_detail">Framework</label>
-                                            <input type="text" class="form-control" id="framework_detail" name="framework_detail" value="{{ $data->framework_detail }}" placeholder="Enter Framework" required>
+                                            <div class="input-group">
+                                                <div class="input-group-text">
+                                                    <input class="form-check-input mt-0" type="checkbox" {{ $data->framework_detail == 'N/A' ? 'checked' : '' }} id="noneFramework_detail">
+                                                    <label class="form-check-label ms-2" for="noneFramework_detail">N/A</label>
+                                                </div>
+                                                <input type="text" class="form-control" id="framework_detail" name="framework_detail" value="{{ $data->framework_detail == 'N/A' ? '' : $data->framework_detail }}" placeholder="Enter Framework">
+                                            </div>
                                         </div>
                                         <div class="mb-3">
                                             <label class="form-label fw-semibold" for="content_status">Content Status</label>

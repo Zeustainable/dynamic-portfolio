@@ -42,11 +42,11 @@ class Project_controller extends Controller
             Project_gdesign_model::create($validateData);
         } else if($project_type == 'web-design'){
             $rules = [
-                'technical_skill'   => ['required'],
-                'content_theme'     => ['required'],
-                'content_icon'      => ['required'],
-                'content_data'      => ['required'],
-                'proficiency_level' => ['required'],
+                'project_name'      => ['required'],
+                'project_url'       => ['required'],
+                'date_modified'     => ['required'],
+                'project_type'      => ['required'],
+                'file_size'         => ['required'],
                 'content_status'    => ['required'],
             ];
 
@@ -70,11 +70,11 @@ class Project_controller extends Controller
                 'api_content'           => ['required'],
                 'github_content'        => ['required'],
 
-                'database_detail'       => ['required'],
+                'database_detail'       => [],
                 'mobile_detail'         => ['required'],
                 'interactive_detail'    => ['required'],
                 'system_detail'         => ['required'],
-                'framework_detail'      => ['required'],
+                'framework_detail'      => [],
 
                 'content_status'        => ['required'],
             ];
@@ -105,25 +105,27 @@ class Project_controller extends Controller
     }
 
     // ======== Display all the resource in public page ======== //
-    public function view_project_public() {
-        $graphic_design = Project_gdesign_model::where('content_status', 'published')
-            ->where('is_deleted', 0)
-            ->get();
-
-        $web_design = Project_wdesign_model::where('content_status', 'published')
-            ->where('is_deleted', 0)
-            ->get();
-
+    public function view_web_development() {
         $web_development = Project_development_model::where('content_status', 'published')
             ->where('is_deleted', 0)
             ->get();
 
-        return view('/home/home', [
+        return view('/project/web_development', [
             'title'             => 'Project',
-            'active'            => 'admin_project',
-            'graphic_design'    => $graphic_design,
-            'web_design'        => $web_design,
+            'active'            => 'project',
             'web_development'   => $web_development
+        ]);
+    }
+
+    public function view_web_design() {
+        $web_design = Project_wdesign_model::where('content_status', 'published')
+            ->where('is_deleted', 0)
+            ->get();
+
+        return view('/project/web_design', [
+            'title'         => 'Project',
+            'active'        => 'project',
+            'web_design'    => $web_design
         ]);
     }
 
@@ -183,11 +185,11 @@ class Project_controller extends Controller
             $record = Project_gdesign_model::findOrFail($id);
         } else if($project_type == 'web-design') {
             $rules = [
-                'technical_skill'   => ['required'],
-                'content_theme'     => ['required'],
-                'content_icon'      => ['required'],
-                'content_data'      => ['required'],
-                'proficiency_level' => ['required'],
+                'project_name'      => ['required'],
+                'project_url'       => ['required'],
+                'date_modified'     => ['required'],
+                'project_type'      => ['required'],
+                'file_size'         => ['required'],
                 'content_status'    => ['required'],
             ];
 
@@ -210,11 +212,11 @@ class Project_controller extends Controller
                 'api_content'           => ['required'],
                 'github_content'        => ['required'],
 
-                'database_detail'       => ['required'],
+                'database_detail'       => [],
                 'mobile_detail'         => ['required'],
                 'interactive_detail'    => ['required'],
                 'system_detail'         => ['required'],
-                'framework_detail'      => ['required'],
+                'framework_detail'      => [],
 
                 'content_status'        => ['required'],
             ];

@@ -32,8 +32,9 @@ use App\Http\Controllers\Project_controller;
     Route::view('/folder_two', 'project.graphic_design.folder_two', ['title' => 'College Projects', 'active' => 'project']);
     Route::view('/folder_three', 'project.graphic_design.folder_three', ['title' => 'ITPC Organization', 'active' => 'project']);
     Route::view('/folder_four', 'project.graphic_design.folder_four', ['title' => 'Freelance Projects', 'active' => 'project']);
-    Route::view('/web_design', 'project.web_design', ['title' => 'Web Design', 'active' => 'project']);
-    Route::view('/web_development', 'project.web_development', ['title' => 'Web Development', 'active' => 'project']);
+
+    Route::get('/web_design', [Project_controller::class, 'view_web_design']);
+    Route::get('/web_development', [Project_controller::class, 'view_web_development']);
 
 // -------------------- PROJECT PAGE (END) | ROUTING -------------------- //
 

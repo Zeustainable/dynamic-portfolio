@@ -179,7 +179,7 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_title_one">Content Title</label>
-                            <input type="text" class="form-control" id="content_title_one" name="content_title" placeholder="Enter Content Title" require>
+                            <input type="text" class="form-control" id="content_title_one" name="content_title" placeholder="Enter Content Title" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_url">URL Link</label>
@@ -211,7 +211,7 @@
                 <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
                     <div class="d-flex justify-content-between">
                         <h6 class="h3 fw-bold">Web Design</h6>
-                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#resumeBodyAddModal">
+                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#projectWebDesignAddModal">
                             <i class="bi bi-plus-lg"></i>
                             <span class="ms-2 d-none d-sm-inline">Add New Content</span>
                         </button>
@@ -223,116 +223,53 @@
                             <thead>
                                 <tr class="position-sticky top-0 w-100">
                                     <th scope="col">#</th>
-                                    <th scope="col">Contact Name</th>
-                                    <th scope="col">Contact Description</th>
-                                    <th scope="col">Contact Link</th>
+                                    <th scope="col">Project Name</th>
+                                    <th scope="col">Project URL</th>
+                                    <th scope="col">Date Modified</th>
+                                    <th scope="col">Project Type</th>
+                                    <th scope="col">File Size</th>
                                     <th scope="col">Status</th>
-                                    <th scope="col">Edit</th>
+                                    <th scope="col">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <th scope="row">1</th>
-                                    <td>LinkedIn</td>
-                                    <td class="text-ellipsis-custom">Connect with me on LinkedIn to explore my professional background, achievements, experience, and ongoing career goals.</td>
-                                    <td class="text-ellipsis-custom">https://www.linkedin.com/in/rod-dominic-satsatin/</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">2</th>
-                                    <td>Jobs180</td>
-                                    <td class="text-ellipsis-custom">View my Jobs180 profile to access my resume, qualifications, work history, and professional contact information.</td>
-                                    <td class="text-ellipsis-custom">https://rod-dominic-satsatin.jobs180.com/</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">3</th>
-                                    <td>GitHub</td>
-                                    <td class="text-ellipsis-custom">Browse my GitHub portfolio to see source code, development projects, collaborative work, and contributions to open repositories.</td>
-                                    <td class="text-ellipsis-custom">https://github.com/Zeustainable</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">4</th>
-                                    <td>Facebook</td>
-                                    <td class="text-ellipsis-custom">Follow my Facebook account for updates, insights, and occasional posts related to both personal and professional interests.</td>
-                                    <td class="text-ellipsis-custom">https://www.facebook.com/rdominics/</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">5</th>
-                                    <td>Telegram</td>
-                                    <td class="text-ellipsis-custom">Reach out via Telegram for direct communication, project discussions, urgent messages, or other professional correspondence anytime.</td>
-                                    <td class="text-ellipsis-custom">09763675138</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">6</th>
-                                    <td>Viber</td>
-                                    <td class="text-ellipsis-custom">Contact me on Viber for timely responses, quick coordination, and professional conversations in a secure environment.</td>
-                                    <td class="text-ellipsis-custom">09763675138</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
+                                @foreach ($web_design as $item)
+                                    @if($item->is_deleted === 0)
+                                        <tr>
+                                            <th scope="row">{{ $item->id }}</th>
+                                            <td>{{ $item->project_name }}</td>
+                                            <td class="text-ellipsis-custom">{{ $item->project_url }}</td>
+                                            <td>{{ (new DateTime($item->date_modified))->format('m/d/Y h:i a') }}</td>
+                                            <td>{{ $item->project_type }}</td>
+                                            <td class="text-uppercase">{{ $item->file_size }}</td>
+                                            <td>
+                                                @if($item->content_status === 'hidden')
+                                                <span class="badge bg-secondary p-2 px-3 shadow-sm">
+                                                    Hidden <i class="bi bi-eye-slash-fill ms-2"></i>
+                                                </span>
+                                                @else
+                                                <span class="badge bg-success p-2 px-3 shadow-sm">
+                                                    Published <i class="bi bi-check-circle-fill ms-2"></i>
+                                                </span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center justify-content-center gap-2">
+                                                    <a href="/admin/project/web-design/{{ $item->id }}" class="btn bg-warning p-2 rounded">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                    </a>
+                                                    <form action="/delete_content/project/web-design/{{ $item->id }}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn text-white bg-danger p-2 rounded">
+                                                            <i class="bi bi-trash-fill"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                @endforeach
                             </tbody>
                         </table>
                     </div>
@@ -341,106 +278,43 @@
         </div>
     </div>
 
-    <!-- Add New Resume Body | Modal -->
-    <div class="modal fade" id="resumeBodyAddModal" tabindex="-1" aria-labelledby="resumeModalLabel" aria-hidden="true">
+    <!-- Add New Project - Web Design | Modal -->
+    <div class="modal fade" id="projectWebDesignAddModal" tabindex="-1" aria-labelledby="projectWebDesignAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content shadow border-0">
-                <form action="/add_content/about/body" method="POST">
+                <form action="/add_content/project/web-design" method="POST">
                     @csrf
                     <div class="modal-header bg-dark text-light">
-                        <h1 class="modal-title fs-5 fw-bold" id="resumeBodyAddModalLabel">Add Resume Content</h1>
+                        <h1 class="modal-title fs-5 fw-bold" id="projectWebDesignAddModalLabel">Add Web Design Content</h1>
                     </div>
                     <div class="modal-body modal-body-custom pb-0 mb-0">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold" for="content_category">Content Category</label>
-                                    <select class="form-select" name="content_category" id="content_category" required>
-                                        <option value="#" selected disabled>Select Category</option>
-                                        <option value="A">Skills and Proficiencies</option>
-                                        <option value="B">Work Experience</option>
-                                        <option value="C">Educational Background</option>
-                                        <option value="D">Project</option>
-                                        <option value="E">Affiliations</option>
-                                        <option value="F">Awards and Achievements</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold" for="format_type">Format Type</label>
-                                    <select class="form-select" name="format_type" id="format_type" required>
-                                        <option value="#" selected disabled>Select Format</option>
-                                        <option value="A">Format A</option>
-                                        <option value="B">Format B</option>
-                                        <option value="C">Format C</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold" for="content_status">Content Status</label>
-                                    <select class="form-select" name="content_status" id="content_status" required>
-                                        <option value="#" selected disabled>Select Status</option>
-                                        <option value="hidden">Hidden</option>
-                                        <option value="published">Published</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold" for="content_title">Content Title</label>
-                                    <input type="text" class="form-control" id="content_title" name="content_title" placeholder="Enter Content Title">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold" for="from_month">From (Month)</label>
-                                    <select class="form-select" name="from_month" id="from_month">
-                                        <option value="#" selected disabled>Select Month</option>
-                                        <option value="Jan">January</option>
-                                        <option value="Feb">February</option>
-                                        <option value="Mar">March</option>
-                                        <option value="Apr">April</option>
-
-                                        <option value="May">May</option>
-                                        <option value="Jun">June</option>
-                                        <option value="July">July</option>
-                                        <option value="Aug">August</option>
-
-                                        <option value="Sept">September</option>
-                                        <option value="Oct">October</option>
-                                        <option value="Nov">November</option>
-                                        <option value="Dec">December</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold" for="from_year">From (Year)</label>
-                                    <input type="number" class="form-control" id="from_year" name="from_year" min="1900" max="2999" placeholder="Enter From (Year)">
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold" for="to_month">To (Month)</label>
-                                    <select class="form-select" name="to_month" id="to_month">
-                                        <option value="#" selected disabled>Select Month</option>
-                                        <option value="Jan">January</option>
-                                        <option value="Feb">February</option>
-                                        <option value="Mar">March</option>
-                                        <option value="Apr">April</option>
-
-                                        <option value="May">May</option>
-                                        <option value="Jun">June</option>
-                                        <option value="July">July</option>
-                                        <option value="Aug">August</option>
-
-                                        <option value="Sept">September</option>
-                                        <option value="Oct">October</option>
-                                        <option value="Nov">November</option>
-                                        <option value="Dec">December</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold" for="to_year">To (Year)</label>
-                                    <input type="number" class="form-control" id="to_year" name="to_year" min="1900" max="2999" placeholder="Enter To (Year)">
-                                </div>
-                            </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="project_name">Project Name</label>
+                            <input type="text" class="form-control" id="project_name" name="project_name" placeholder="Enter Project Name" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold" for="content_data">Content Data</label>
-                            <textarea class="form-control" name="content_data" id="content_data" required></textarea>
+                            <label class="form-label fw-semibold" for="project_url">Project URL</label>
+                            <input type="text" class="form-control" id="project_url" name="project_url" placeholder="Enter Project URL" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="date_modified">Date Modified</label>
+                            <input type="datetime-local" class="form-control" id="date_modified" name="date_modified" placeholder="Enter Date Modified" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="project_type">Project Type</label>
+                            <input type="text" class="form-control" id="project_type" name="project_type" placeholder="Enter Project Type" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="file_size">File Size</label>
+                            <input type="text" class="form-control" id="file_size" name="file_size" placeholder="Enter File Size" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                            <select class="form-select" name="content_status" id="content_status" required>
+                                <option value="#" selected disabled>Select Status</option>
+                                <option value="hidden">Hidden</option>
+                                <option value="published">Published</option>
+                            </select>
                         </div>
                     </div>
                     <div class="modal-footer border-0 pt-0 mt-0">
@@ -488,9 +362,9 @@
                                             <th scope="row">{{ $item->id }}</th>
                                             <td>{{ $item->project_name }}</td>
                                             <td class="text-ellipsis-custom">{{ $item->project_url }}</td>
-                                            <td>{{ $item->date_modified }}</td>
+                                            <td>{{ (new DateTime($item->date_modified))->format('m/d/Y h:i a') }}</td>
                                             <td>{{ $item->project_type }}</td>
-                                            <td>{{ $item->file_size }}</td>
+                                            <td class="text-uppercase">{{ $item->file_size }}</td>
                                             <td>
                                                 @if($item->content_status === 'hidden')
                                                 <span class="badge bg-secondary p-2 px-3 shadow-sm">
@@ -612,20 +486,25 @@
                             <div class="col-md-6">
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold" for="database_detail">Database</label>
-                                    <select class="form-select" name="database_detail" id="database_detail" required>
-                                        <option value="#" selected disabled>Select Content</option>
-                                        <option value="N/A">N/A</option>
-                                        <option value="Amazon DynamoDB">Amazon DynamoDB</option>
-                                        <option value="Firebase">Firebase</option>
-                                        <option value="MongoDB">MongoDB</option>
-                                        <option value="Microsoft SQL Server">Microsoft SQL Server</option>
-                                        <option value="MySQL">MySQL</option>
-                                        <option value="OracleDB">OracleDB</option>
-                                        <option value="PostgreSQL">PostgreSQL</option>
-                                        <option value="Redis">Redis</option>
-                                        <option value="SQL">SQL</option>
-                                        <option value="SQLite">SQLite</option>
-                                    </select>
+                                    <div class="input-group">
+                                        <div class="input-group-text">
+                                            <input class="form-check-input mt-0" type="checkbox" id="noneDatabase_detail">
+                                            <label class="form-check-label ms-2" for="noneDatabase_detail">N/A</label>
+                                        </div>
+                                        <select class="form-select" name="database_detail" id="database_detail">
+                                            <option value="#" selected disabled>Select Content</option>
+                                            <option value="Amazon DynamoDB">Amazon DynamoDB</option>
+                                            <option value="Firebase">Firebase</option>
+                                            <option value="MongoDB">MongoDB</option>
+                                            <option value="Microsoft SQL Server">Microsoft SQL Server</option>
+                                            <option value="MySQL">MySQL</option>
+                                            <option value="OracleDB">OracleDB</option>
+                                            <option value="PostgreSQL">PostgreSQL</option>
+                                            <option value="Redis">Redis</option>
+                                            <option value="SQL">SQL</option>
+                                            <option value="SQLite">SQLite</option>
+                                        </select>
+                                    </div>
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold" for="mobile_detail">Mobile Responsive</label>
@@ -649,7 +528,13 @@
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold" for="framework_detail">Framework</label>
-                                    <input type="text" class="form-control" id="framework_detail" name="framework_detail" placeholder="Enter Framework" required>
+                                    <div class="input-group">
+                                        <div class="input-group-text">
+                                            <input class="form-check-input mt-0" type="checkbox" id="noneFramework_detail">
+                                            <label class="form-check-label ms-2" for="noneFramework_detail">N/A</label>
+                                        </div>
+                                        <input type="text" class="form-control" id="framework_detail" name="framework_detail" placeholder="Enter Framework">
+                                    </div>
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold" for="content_status">Content Status</label>

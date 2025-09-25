@@ -31,3 +31,8 @@
     .mt-custom {
         margin-top: 5rem;
     }
+
+    .modal-project-body-custom {
+        overflow-y: auto;
+        max-height: 78vh;
+    }

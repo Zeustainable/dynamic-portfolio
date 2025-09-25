@@ -132,7 +132,7 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_title_one">Content Title</label>
-                            <input type="text" class="form-control" id="content_title_one" name="content_title" placeholder="Enter Content Title" require>
+                            <input type="text" class="form-control" id="content_title_one" name="content_title" placeholder="Enter Content Title" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_url">URL Link</label>
