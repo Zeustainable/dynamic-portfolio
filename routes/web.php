@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Home_controller;
 use App\Http\Controllers\Login_controller;
 use App\Http\Controllers\Resume_controller;
+use App\Http\Controllers\Contact_controller;
 use App\Http\Controllers\Project_controller;
 
 // ========================== PUBLIC | ROUTING ========================== //
@@ -40,7 +41,7 @@ use App\Http\Controllers\Project_controller;
 
 // ------------------- CONTACT PAGE (START) | ROUTING ------------------- //
     
-    Route::view('/contact', 'home.contact', ['title' => 'Contact', 'active' => 'contact']);
+    Route::get('/contact', [Contact_controller::class, 'view_contact_public']);
 
 // -------------------- CONTACT PAGE (END) | ROUTING -------------------- //
 
@@ -96,7 +97,8 @@ use App\Http\Controllers\Project_controller;
 
 // -------------------- CONTACT PAGE (START) | ROUTING ------------------ //
 
-    Route::view('/admin/contact', 'admin.contact', ['title' => 'Contact', 'active' => 'admin_contact']);
+    Route::get('/admin/contact', [Contact_controller::class, 'view']);
+    Route::get('/admin/contact/{id}', [Contact_controller::class, 'show']);
 
 // --------------------- CONTACT PAGE (END) | ROUTING ------------------- //
 
@@ -136,3 +138,11 @@ use App\Http\Controllers\Project_controller;
     Route::delete('/delete_content/project/{project_type}/{id}', [Project_controller::class, 'destroy']);
 
 // -------------------- PROJECT FORM (END) | HANDLING ------------------- //
+
+// ------------------- CONTACT FORM (START) | HANDLING ------------------ //
+
+    Route::post('/add_content/contact', [Contact_controller::class, 'store']);
+    Route::put('/edit_content/contact/{id}', [Contact_controller::class, 'update']);
+    Route::delete('/delete_content/contact/{id}', [Contact_controller::class, 'destroy']);
+
+// -------------------- CONTACT FORM (END) | HANDLING ------------------- //

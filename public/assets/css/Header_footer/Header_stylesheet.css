@@ -23,7 +23,7 @@
     }
 
     .nav-link.active {
-        color: #ffffff !important;
+        /* color: #ffffff !important; */
         font-weight: 600;
     }
 

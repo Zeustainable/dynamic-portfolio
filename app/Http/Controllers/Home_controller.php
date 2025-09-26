@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+
 use App\Models\Home_hero_model;
 use App\Models\Home_tool_model;
 use App\Models\Custom_page_model;
@@ -13,19 +14,24 @@ class Home_controller extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index() {
+    public function index()
+    {
         //
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create() {
+    public function create()
+    {
         //
     }
 
-    // ======== Store a newly created resource in storage ======== //
-    public function store(Request $request, string $home_type) {
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request, string $home_type)
+    {
         if($home_type == 'hero') {
             $rules = [
                 'applicant_name'        => ['required'],
@@ -73,8 +79,11 @@ class Home_controller extends Controller
         return redirect('/admin/home')->with('success', 'New Data Has Been Added!');
     }
 
-    // ======== Display all the resource in admin page ======== //
-    public function view() {
+    /**
+     * Display all the resource in admin page.
+     */
+    public function view()
+    {
         $home_hero = Home_hero_model::all();
         $home_technical = Home_technical_model::all();
         $home_tool = Home_tool_model::all();
@@ -88,8 +97,11 @@ class Home_controller extends Controller
         ]);
     }
 
-    // ======== Display all the resource in public page ======== //
-    public function view_home_public() {
+    /**
+     * Display all the resource in public page.
+     */
+    public function view_home_public()
+    {
         $custom_page = Custom_page_model::findOrFail(1);
 
         $home_hero = Home_hero_model::where('content_status', 'published')
@@ -104,10 +116,17 @@ class Home_controller extends Controller
             ->where('is_deleted', 0)
             ->get();
 
+        if($custom_page->background_color != 'bg-light') {
+            $preferred_color = str_replace('bg-', '', $custom_page->background_color);
+        } else {
+            $preferred_color = str_replace('text-', '', $custom_page->text_color);
+        }
+
         return view('/home/home', [
             'title'             => 'Home',
             'active'            => 'home',
             'custom_page'       => $custom_page,
+            'preferred_color'   => $preferred_color,
             'home_hero'         => $home_hero,
             'home_technical'    => $home_technical,
             'home_tool'         => $home_tool
@@ -117,8 +136,8 @@ class Home_controller extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $home_type, string $id) {
-
+    public function show(string $home_type, string $id)
+    {
         if($home_type == 'custom') {
             $data = Custom_page_model::findOrFail($id);
             return view('/admin/custom', [
@@ -167,8 +186,8 @@ class Home_controller extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $home_type, string $id) {
-
+    public function update(Request $request, string $home_type, string $id)
+    {
         if($home_type == 'custom') {
             $rules = [
                 'header_text'       => ['required'],
@@ -245,7 +264,8 @@ class Home_controller extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $home_type, string $id) {
+    public function destroy(string $home_type, string $id)
+    {
         if($home_type == 'hero') {
             $record = Home_hero_model::findOrFail($id);
         } else if($home_type == 'technical-skill') {

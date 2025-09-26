@@ -1,13 +1,6 @@
 @extends('layout_private.front')
 
 @section('main_admin')
-    <!-- ========================================= ASSETS (STYLESHEET) ======================================== -->
-
-    <link rel="stylesheet" href="/assets/css/Header_footer/Header_stylesheet.css" />
-    <link rel="stylesheet" href="/assets/css/Mobile_responsive/Header_footer/Header_stylesheet.css" />
-
-    <!-- ====================================================================================================== -->
-
     <div class="row">
         <div class="col-12">
             <div class="card rounded shadow">
@@ -24,12 +17,12 @@
                         </div>
                     </div>
                     <div class="card-body card-body-edit-custom">
-                        <div class="d-flex gap-2 align-items-center justify-content-between mb-4">
-                            <div class="w-100">
+                        <div class="row mb-4">
+                            <div class="col-md-4">
                                 <label class="form-label fw-semibold" for="header_text">Header Text</label>
                                 <input type="text" class="form-control" id="header_text" name="header_text" value="{{ $data->header_text }}" placeholder="Enter Header Text" required>
                             </div>
-                            <div class="w-100">
+                            <div class="col-md-4">
                                 <label class="form-label fw-semibold" for="background_color">Background Color</label>
                                 <select class="form-select" name="background_color" id="background_color" required>
                                     <option {{ $data->background_color == 'bg-light' ? 'selected' : '' }} value="bg-light">White</option>
@@ -42,7 +35,7 @@
                                     <option {{ $data->background_color == 'bg-dark' ? 'selected' : '' }} value="bg-dark">Black</option>
                                 </select>
                             </div>
-                            <div class="w-100">
+                            <div class="col-md-4">
                                 <label class="form-label fw-semibold" for="text_color">Text Color</label>
                                 <select class="form-select" name="text_color" id="text_color" required>
                                     <option {{ $data->text_color == 'text-light' ? 'selected' : '' }} value="text-light">White</option>
@@ -54,12 +47,12 @@
                                     <option {{ $data->text_color == 'text-secondary' ? 'selected' : '' }} value="text-secondary">Gray</option>
                                     <option {{ $data->text_color == 'text-dark' ? 'selected' : '' }} value="text-dark">Black</option>
                                 </select>
-                            </div>
+                            </div> 
                         </div>
 
                         <div class="card">
                             <div class="card-body shadow-sm">
-                                <h1 class="text-uppercase fs-6">Header Preview</h1>
+                                <h1 class="text-uppercase fw-bold fs-6">Header Preview</h1>
 
                                 <div class="border rounded shadow-sm overflow-hidden">
                                     <section class="section-header">
@@ -100,12 +93,12 @@
                             </div>
                         </div>
 
-                        <div class="d-flex gap-2 align-items-center justify-content-between my-4">
-                            <div class="w-100">
+                        <div class="row mt-4 mb-2">
+                            <div class="col-md-6 mb-2">
                                 <label class="form-label fw-semibold" for="footer_main_text">Footer Main Text</label>
                                 <input type="text" class="form-control" id="footer_main_text" name="footer_main_text" value="{{ $data->footer_main_text }}" placeholder="Enter Footer Main Text" required>
                             </div>
-                            <div class="w-100">
+                            <div class="col-md-6 mb-2">
                                 <label class="form-label fw-semibold" for="footer_sub_text">Footer Sub Text</label>
                                 <input type="text" class="form-control" id="footer_sub_text" name="footer_sub_text" value="{{ $data->footer_sub_text }}" placeholder="Enter Footer Sub Text" required>
                             </div>
@@ -113,7 +106,7 @@
 
                         <div class="card">
                             <div class="card-body shadow-sm">
-                                <h1 class="text-uppercase fs-6">Footer Preview</h1>
+                                <h1 class="text-uppercase fw-bold fs-6">Footer Preview</h1>
 
                                 <div class="border rounded shadow-sm overflow-hidden">
                                     <section class="section-footer container-fluid {{ $data->background_color }} py-5">
@@ -140,41 +133,66 @@
                             </div>
                         </div>
 
-                        <div class="d-flex gap-2 align-items-center justify-content-between my-4">
-                            <div class="w-100">
-                                <label class="form-label fw-semibold" for="icon_slot_one">Icon One</label>
-                                <input type="text" class="form-control" id="icon_slot_one" name="icon_slot_one" value="{{ $data->icon_slot_one }}" placeholder="Enter Icon One">
+                        <div class="row">
+                            <div class="col-md-6 mt-4">
+                                <div class="card">
+                                    <div class="card-body shadow-sm">
+                                        <h1 class="text-uppercase fw-bold fs-6">Slot One</h1>
+                                        <div class="mt-2">
+                                            <label class="form-label fw-semibold" for="icon_slot_one"><i class="bi bi-image me-2"></i>Icon</label>
+                                            <input type="text" class="form-control" id="icon_slot_one" name="icon_slot_one" value="{{ $data->icon_slot_one }}" placeholder="Enter Icon">
+                                        </div>
+                                        <div class="mt-2">
+                                            <label class="form-label fw-semibold" for="url_slot_one"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                            <input type="text" class="form-control" id="url_slot_one" name="url_slot_one" value="{{ $data->url_slot_one }}" placeholder="Enter URL">
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="w-100">
-                                <label class="form-label fw-semibold" for="url_slot_one">Url One</label>
-                                <input type="text" class="form-control" id="url_slot_one" name="url_slot_one" value="{{ $data->url_slot_one }}" placeholder="Enter Url One">
+                            <div class="col-md-6 mt-4">
+                                <div class="card">
+                                    <div class="card-body shadow-sm">
+                                        <h1 class="text-uppercase fw-bold fs-6">Slot Two</h1>
+                                        <div class="mt-2">
+                                            <label class="form-label fw-semibold" for="icon_slot_two"><i class="bi bi-image me-2"></i>Icon</label>
+                                            <input type="text" class="form-control" id="icon_slot_two" name="icon_slot_two" value="{{ $data->icon_slot_two }}" placeholder="Enter Icon">
+                                        </div>
+                                        <div class="mt-2">
+                                            <label class="form-label fw-semibold" for="url_slot_two"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                            <input type="text" class="form-control" id="url_slot_two" name="url_slot_two" value="{{ $data->url_slot_two }}" placeholder="Enter URL">
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="w-100">
-                                <label class="form-label fw-semibold" for="icon_slot_two">Icon Two</label>
-                                <input type="text" class="form-control" id="icon_slot_two" name="icon_slot_two" value="{{ $data->icon_slot_two }}" placeholder="Enter Icon Two">
+                            <div class="col-md-6 mt-4">
+                                <div class="card">
+                                    <div class="card-body shadow-sm">
+                                        <h1 class="text-uppercase fw-bold fs-6">Slot Three</h1>
+                                        <div class="mt-2">
+                                            <label class="form-label fw-semibold" for="icon_slot_three"><i class="bi bi-image me-2"></i>Icon</label>
+                                            <input type="text" class="form-control" id="icon_slot_three" name="icon_slot_three" value="{{ $data->icon_slot_three }}" placeholder="Enter Icon">
+                                        </div>
+                                        <div class="mt-2">
+                                            <label class="form-label fw-semibold" for="url_slot_three"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                            <input type="text" class="form-control" id="url_slot_three" name="url_slot_three" value="{{ $data->url_slot_three }}" placeholder="Enter URL">
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="w-100">
-                                <label class="form-label fw-semibold" for="url_slot_two">Url Two</label>
-                                <input type="text" class="form-control" id="url_slot_two" name="url_slot_two" value="{{ $data->url_slot_two }}" placeholder="Enter Url Two">
-                            </div>
-                        </div>
-
-                        <div class="d-flex gap-2 align-items-center justify-content-between my-4">
-                            <div class="w-100">
-                                <label class="form-label fw-semibold" for="icon_slot_three">Icon Three</label>
-                                <input type="text" class="form-control" id="icon_slot_three" name="icon_slot_three" value="{{ $data->icon_slot_three }}" placeholder="Enter Icon Three">
-                            </div>
-                            <div class="w-100">
-                                <label class="form-label fw-semibold" for="url_slot_three">Url Three</label>
-                                <input type="text" class="form-control" id="url_slot_three" name="url_slot_three" value="{{ $data->url_slot_three }}" placeholder="Enter Url Three">
-                            </div>
-                            <div class="w-100">
-                                <label class="form-label fw-semibold" for="icon_slot_four">Icon Four</label>
-                                <input type="text" class="form-control" id="icon_slot_four" name="icon_slot_four" value="{{ $data->icon_slot_four }}" placeholder="Enter Icon Four">
-                            </div>
-                            <div class="w-100">
-                                <label class="form-label fw-semibold" for="url_slot_four">Url Four</label>
-                                <input type="text" class="form-control" id="url_slot_four" name="url_slot_four" value="{{ $data->url_slot_four }}" placeholder="Enter Url Four">
+                            <div class="col-md-6 mt-4">
+                                <div class="card">
+                                    <div class="card-body shadow-sm">
+                                        <h1 class="text-uppercase fw-bold fs-6">Slot Four</h1>
+                                        <div class="mt-2">
+                                            <label class="form-label fw-semibold" for="icon_slot_four"><i class="bi bi-image me-2"></i>Icon</label>
+                                            <input type="text" class="form-control" id="icon_slot_four" name="icon_slot_four" value="{{ $data->icon_slot_four }}" placeholder="Enter Icon">
+                                        </div>
+                                        <div class="mt-2">
+                                            <label class="form-label fw-semibold" for="url_slot_four"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                            <input type="text" class="form-control" id="url_slot_four" name="url_slot_four" value="{{ $data->url_slot_four }}" placeholder="Enter URL">
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

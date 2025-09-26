@@ -25,113 +25,26 @@
         <div class="content-section">
             <div class="row">
 
-                <!-- LINKEDIN -->
-                <div class="col-md-4 mb-4"
-                    data-aos="fade-up"
-                    data-aos-anchor-placement="center-bottom"
-                    data-aos-duration="1400">
-                    <div class="card">
-                        <img src="/assets/img/public/content/contact/linkedin-icon.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">LinkedIn</h5>
-                            <p class="card-text">Connect with me on LinkedIn to explore my professional background, achievements, experience, and ongoing career goals.</p>
-                            <div class="d-flex">
-                                <a href="https://www.linkedin.com/in/rod-dominic-satsatin/" class="text-decoration-none btn btn-primary me-2 w-100" target="_blank">Proceed</a>
-                                <a onclick="copyURL('linkedin')" class="text-decoration-none btn btn-light border border-2" target="_blank"><i class="bi bi-clipboard-fill text-dark"></i></a>
+                @foreach($contact as $item)
+                    <div class="col-md-4 mb-4"
+                        data-aos="fade-up"
+                        data-aos-anchor-placement="center-bottom"
+                        data-aos-duration="1400">
+                        <div class="card">
+                            <img src="{{ $item->file_path }}" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ $item->contact_name }}</h5>
+                                <p class="card-text">{{ $item->contact_description }}</p>
+                                <div class="d-flex">
+                                    <a href="{{ $item->contact_url }}" class="text-decoration-none btn btn-primary me-2 w-100" target="_blank">Proceed</a>
+                                    <a onclick="copyURL('{{ $item->contact_url }}')" class="text-decoration-none btn btn-light border border-2" target="_blank">
+                                        <i class="bi bi-clipboard-fill text-dark"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <!-- JOBS180 -->
-                <div class="col-md-4 mb-4"
-                    data-aos="fade-up"
-                    data-aos-anchor-placement="center-bottom"
-                    data-aos-duration="1400">
-                    <div class="card">
-                        <img src="/assets/img/public/content/contact/jobs180-icon.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">Jobs180</h5>
-                            <p class="card-text">View my Jobs180 profile to access my resume, qualifications, work history, and professional contact information.</p>
-                            <div class="d-flex">
-                                <a href="https://rod-dominic-satsatin.jobs180.com/" class="text-decoration-none btn btn-primary me-2 w-100" target="_blank">Proceed</a>
-                                <a onclick="copyURL('jobs180')" class="text-decoration-none btn btn-light border border-2" target="_blank"><i class="bi bi-clipboard-fill text-dark"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- GITHUB -->
-                <div class="col-md-4 mb-4"
-                    data-aos="fade-up"
-                    data-aos-anchor-placement="center-bottom"
-                    data-aos-duration="1400">
-                    <div class="card">
-                        <img src="/assets/img/public/content/contact/github-icon.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">GitHub</h5>
-                            <p class="card-text">Browse my GitHub portfolio to see source code, development projects, collaborative work, and contributions to open repositories.</p>
-                            <div class="d-flex">
-                                <a href="https://github.com/Zeustainable" class="text-decoration-none btn btn-primary me-2 w-100" target="_blank">Proceed</a>
-                                <a onclick="copyURL('github')" class="text-decoration-none btn btn-light border border-2" target="_blank"><i class="bi bi-clipboard-fill text-dark"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FACEBOOK -->
-                <div class="col-md-4 mb-4"
-                    data-aos="fade-up"
-                    data-aos-anchor-placement="center-bottom"
-                    data-aos-duration="1400">
-                    <div class="card">
-                        <img src="/assets/img/public/content/contact/facebook-icon.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">Facebook</h5>
-                            <p class="card-text">Follow my Facebook account for updates, insights, and occasional posts related to both personal and professional interests.</p>
-                            <div class="d-flex">
-                                <a href="https://www.facebook.com/rdominics/" class="text-decoration-none btn btn-primary me-2 w-100" target="_blank">Proceed</a>
-                                <a onclick="copyURL('facebook')" class="text-decoration-none btn btn-light border border-2" target="_blank"><i class="bi bi-clipboard-fill text-dark"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TELEGRAM -->
-                <div class="col-md-4 mb-4"
-                    data-aos="fade-up"
-                    data-aos-anchor-placement="center-bottom"
-                    data-aos-duration="1400">
-                    <div class="card">
-                        <img src="/assets/img/public/content/contact/telegram-icon.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">Telegram</h5>
-                            <p class="card-text">Reach out via Telegram for direct communication, project discussions, urgent messages, or other professional correspondence anytime.</p>
-                            <div class="d-flex">
-                                <a href="tel:09763675138" class="text-decoration-none btn btn-primary me-2 w-100" target="_blank">Proceed</a>
-                                <a onclick="copyURL('telegram')" class="text-decoration-none btn btn-light border border-2" target="_blank"><i class="bi bi-clipboard-fill text-dark"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- VIBER -->
-                <div class="col-md-4 mb-4"
-                    data-aos="fade-up"
-                    data-aos-anchor-placement="center-bottom"
-                    data-aos-duration="1400">
-                    <div class="card">
-                        <img src="/assets/img/public/content/contact/viber-icon.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">Viber</h5>
-                            <p class="card-text">Contact me on Viber for timely responses, quick coordination, and professional conversations in a secure environment.</p>
-                            <div class="d-flex">
-                                <a href="tel:09763675138" class="text-decoration-none btn btn-primary me-2 w-100" target="_blank">Proceed</a>
-                                <a onclick="copyURL('viber')" class="text-decoration-none btn btn-light border border-2" target="_blank"><i class="bi bi-clipboard-fill text-dark"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
 
             <!-- LOCATION -->

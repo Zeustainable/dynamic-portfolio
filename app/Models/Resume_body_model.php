@@ -4,13 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Resume_model extends Model
+class Resume_body_model extends Model
 {
     // SET TIMESTAMP FALSE (when doesn't have any date or time)
     public $timestamps = false;
 
     // DATABASE TABLE
-    protected $table = 'resume_table';
+    protected $table = 'resume_body_table';
     
     // MASS ASSIGNMENT
     protected $fillable = [

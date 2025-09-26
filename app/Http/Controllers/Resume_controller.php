@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Resume_model;
+use App\Models\Resume_body_model;
 use App\Models\Resume_header_model;
 
 class Resume_controller extends Controller
@@ -78,7 +78,7 @@ class Resume_controller extends Controller
             $validateData = $request->validate($rules);
 
             // Save to database
-            Resume_model::create($validateData);
+            Resume_body_model::create($validateData);
         }
 
         return redirect('/admin/about')->with('success', 'New Data Has Been Added!');
@@ -87,7 +87,7 @@ class Resume_controller extends Controller
     // ======== Display all the resource in admin page ======== //
     public function view() {
         $resume_header = Resume_header_model::all();
-        $resume_body = Resume_model::all();
+        $resume_body = Resume_body_model::all();
         return view('/admin/about', [
             'title' => 'About',
             'active' => 'admin_about',
@@ -102,7 +102,7 @@ class Resume_controller extends Controller
             ->where('is_deleted', 0)
             ->get();
 
-        $resume_body = Resume_model::where('content_status', 'published')
+        $resume_body = Resume_body_model::where('content_status', 'published')
             ->where('is_deleted', 0)
             ->get();
             
@@ -125,7 +125,7 @@ class Resume_controller extends Controller
                 'data' => $data
             ]);
         } else if($resume_type == 'body'){
-            $data = Resume_model::findOrFail($id);
+            $data = Resume_body_model::findOrFail($id);
             return view('/admin/edit_form', [
                 'title' => 'Edit Resume Body',
                 'active' => 'admin_about',
@@ -199,7 +199,7 @@ class Resume_controller extends Controller
             // Validate inputs
             $validateData = $request->validate($rules);
 
-            $record = Resume_model::findOrFail($id);
+            $record = Resume_body_model::findOrFail($id);
             $record->update($validateData);
         }
 
@@ -214,7 +214,7 @@ class Resume_controller extends Controller
                 'is_deleted' => 1
             ]);
         } else if($resume_type == 'body'){
-            $record = Resume_model::findOrFail($id);
+            $record = Resume_body_model::findOrFail($id);
             $record->update([
                 'is_deleted' => 1
             ]);
