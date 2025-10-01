@@ -17,10 +17,10 @@
 
             <!-- COLUMN TWO | RIGHT SIDE -->
             <div class="col-md-6 d-flex justify-content-md-end justify-content-center align-items-center gap-3">
-                <a href="{{ $custom_page->url_slot_one }}" target="_blank"><i class="fs-4 {{ $custom_page->text_color }} {{ $custom_page->icon_slot_one }}"></i></a>
-                <a href="{{ $custom_page->url_slot_two }}" target="_blank"><i class="fs-4 {{ $custom_page->text_color }} {{ $custom_page->icon_slot_two }}"></i></a>
-                <a href="mailto:{{ $custom_page->url_slot_three }}"><i class="fs-4 {{ $custom_page->text_color }} {{ $custom_page->icon_slot_three }}"></i></a>
-                <a href="{{ $custom_page->url_slot_four }}" target="_blank"><i class="fs-4 {{ $custom_page->text_color }} {{ $custom_page->icon_slot_four }}"></i></a>
+                <a href="{{ $custom_page->url_slot_one }}" target="_blank"><i class="fs-4 {{ $custom_page->text_color }} bi bi-{{ $custom_page->icon_slot_one }}"></i></a>
+                <a href="{{ $custom_page->url_slot_two }}" target="_blank"><i class="fs-4 {{ $custom_page->text_color }} bi bi-{{ $custom_page->icon_slot_two }}"></i></a>
+                <a href="mailto:{{ $custom_page->url_slot_three }}"><i class="fs-4 {{ $custom_page->text_color }} bi bi-{{ $custom_page->icon_slot_three }}"></i></a>
+                <a href="{{ $custom_page->url_slot_four }}" target="_blank"><i class="fs-4 {{ $custom_page->text_color }} bi bi-{{ $custom_page->icon_slot_four }}"></i></a>
             </div>
         </div>
     </section>

@@ -80,7 +80,7 @@ use App\Http\Controllers\Project_controller;
 // --------------------- ABOUT PAGE (START) | ROUTING ------------------- //
 
     Route::get('/admin/about', [About_controller::class, 'index']);
-    Route::get('/admin/about/{about_type}/{id}', [About_controller::class, 'show_resume']);
+    Route::get('/admin/about/{about_type}/{id}', [About_controller::class, 'edit']);
 
 // ---------------------- ABOUT PAGE (END) | ROUTING -------------------- //
 

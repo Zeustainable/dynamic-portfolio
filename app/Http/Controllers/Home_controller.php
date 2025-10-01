@@ -36,23 +36,6 @@ class Home_controller extends Controller
     {
         switch($home_type)
         {
-            case 'hero':
-            {
-                $rules = [
-                    'applicant_name'        => ['required'],
-                    'applicant_position'    => ['required'],
-                    'content_data'          => ['required'],
-                    'content_status'        => ['required'],
-                ];
-
-                // Validate inputs
-                $validateData = $request->validate($rules);
-
-                // Save to database
-                Home_hero_model::create($validateData);
-
-                break;
-            }
             case 'technical-skill':
             {
                 $rules = [
@@ -101,10 +84,7 @@ class Home_controller extends Controller
     public function show()
     {
         $custom_page = Custom_page_model::findOrFail(1);
-
-        $home_hero = Home_hero_model::where('content_status', 'published')
-            ->where('is_deleted', 0)
-            ->get();
+        $home_hero = Home_hero_model::all();
 
         $home_technical = Home_technical_model::where('content_status', 'published')
             ->where('is_deleted', 0)
@@ -199,14 +179,14 @@ class Home_controller extends Controller
                     'text_color'        => ['required'],
                     'footer_main_text'  => ['required'],
                     'footer_sub_text'   => ['required'],
-                    'icon_slot_one'     => ['required'],
-                    'url_slot_one'      => ['required'],
-                    'icon_slot_two'     => ['required'],
-                    'url_slot_two'      => ['required'],
-                    'icon_slot_three'   => ['required'],
-                    'url_slot_three'    => ['required'],
-                    'icon_slot_four'    => ['required'],
-                    'url_slot_four'     => ['required']
+                    'icon_slot_one'     => ['nullable'],
+                    'url_slot_one'      => ['nullable'],
+                    'icon_slot_two'     => ['nullable'],
+                    'url_slot_two'      => ['nullable'],
+                    'icon_slot_three'   => ['nullable'],
+                    'url_slot_three'    => ['nullable'],
+                    'icon_slot_four'    => ['nullable'],
+                    'url_slot_four'     => ['nullable'],
                 ];
 
                 // Validate inputs
@@ -225,8 +205,6 @@ class Home_controller extends Controller
                 $rules = [
                     'applicant_name'        => ['required'],
                     'applicant_position'    => ['required'],
-                    'content_data'          => ['required'],
-                    'content_status'        => ['required'],
                 ];
 
                 // Validate inputs

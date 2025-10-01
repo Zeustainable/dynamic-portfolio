@@ -22,106 +22,84 @@
     <div id="section-hero" class="row">
         <div class="col-12">
             <div class="card rounded shadow">
-                <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
-                    <div class="d-flex justify-content-between">
-                        <h6 class="h3 fw-bold">Home Hero</h6>
-                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#homeHeroAddModal">
-                            <i class="bi bi-plus-lg"></i>
-                            <span class="ms-2 d-none d-sm-inline">Add New Content</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="card-body card-body-custom p-0">
-                    <div class="table-responsive">
-                        <table class="table table-light table-striped text-center">
-                            <thead>
-                                <tr class="position-sticky top-0 w-100">
-                                    <th scope="col">#</th>
-                                    <th scope="col">Name</th>
-                                    <th scope="col">Position</th>
-                                    <th scope="col">Description</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($home_hero as $item)
-                                    @if($item->is_deleted === 0)
-                                        <tr>
-                                            <th scope="row">{{ $item->id }}</th>
-                                            <td>{{ $item->applicant_name }}</td>
-                                            <td>{{ $item->applicant_position }}</td>
-                                            <td class="text-ellipsis-custom">{{ $item->content_data }}</td>
-                                            <td>
-                                                @if($item->content_status === 'hidden')
-                                                <span class="badge bg-secondary p-2 px-3 shadow-sm">
-                                                    Hidden <i class="bi bi-eye-slash-fill ms-2"></i>
-                                                </span>
-                                                @else
-                                                <span class="badge bg-success p-2 px-3 shadow-sm">
-                                                    Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                                </span>
-                                                @endif
-                                            </td>
-                                            <td>
-                                                <div class="d-flex align-items-center justify-content-center gap-2">
-                                                    <a href="/admin/home/hero/{{ $item->id }}" class="btn bg-warning p-2 rounded">
-                                                        <i class="bi bi-pencil-square"></i>
-                                                    </a>
-                                                    <form action="/delete_content/home/hero/{{ $item->id }}" method="POST">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="btn text-white bg-danger p-2 rounded">
-                                                            <i class="bi bi-trash-fill"></i>
-                                                        </button>
-                                                    </form>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    @endif
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ADD NEW HERO | MODAL -->
-    <div class="modal fade" id="homeHeroAddModal" tabindex="-1" aria-labelledby="homeHeroAddModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content shadow border-0">
-                <form action="/add_content/home/hero" method="POST">
+                <form action="/edit_content/home/hero/1" method="POST">
                     @csrf
-                    <div class="modal-header bg-dark text-light">
-                        <h1 class="modal-title fs-5 fw-bold" id="homeHeroAddModalLabel">Add Home Content</h1>
-                    </div>
-                    <div class="modal-body modal-body-custom pb-0 mb-0">
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold" for="applicant_name">Applicant Name</label>
-                            <input type="text" class="form-control" id="applicant_name" name="applicant_name" placeholder="Enter Applicant Name" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold" for="applicant_position">Applicant Position</label>
-                            <input type="text" class="form-control" id="applicant_position" name="applicant_position" placeholder="Enter Applicant Position" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold" for="content_data">Description</label>
-                            <textarea class="form-control" name="content_data" id="content_data" required></textarea>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold" for="content_status">Content Status</label>
-                            <select class="form-select" name="content_status" id="content_status" required>
-                                <option value="#" selected disabled>Select Status</option>
-                                <option value="hidden">Hidden</option>
-                                <option value="published">Published</option>
-                            </select>
+                    @method('PUT')
+                    <div class="card-header rounded-top bg-dark text-light ps-4 py-3 pb-2">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="h3 fw-bold">Home Hero</h6>
+                            <button type="submit" class="btn btn-light mb-2">
+                                <i class="bi bi-arrow-repeat"></i>
+                                <span class="ms-2 d-none d-sm-inline">Update Page</span>
+                            </button>
                         </div>
                     </div>
-                    <div class="modal-footer border-0 pt-0 mt-0">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-dark">Add Content</button>
+                    <div class="card-body card-body-custom p-0">
+                        <div class="container-fluid py-3">
+                            @foreach($home_hero as $item)
+                                <div class="row g-4 justify-content-center">
+                                    <div class="col-lg-6 col-md-12">
+                                        <div class="card border-0 shadow-sm h-100">
+                                            <div class="card-header bg-dark text-white py-3">
+                                                <h5 class="mb-0 fw-bold">
+                                                    <i class="bi bi-file-person me-2"></i>
+                                                    Profile Information
+                                                </h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-4">
+                                                    <label for="applicant_name" class="form-label fw-semibold text-dark">
+                                                        <i class="bi bi-person me-1"></i>
+                                                        Applicant Name
+                                                    </label>
+                                                    <input type="text" class="form-control shadow-sm" id="applicant_name" name="applicant_name" value="{{ $item->applicant_name }}" placeholder="Enter applicant name" required>
+                                                </div>
+                                                <div class="mb-4">
+                                                    <label for="applicant_position" class="form-label fw-semibold text-dark">
+                                                        <i class="bi bi-briefcase me-1"></i>
+                                                        Position / Title
+                                                    </label>
+                                                    <input type="text" class="form-control shadow-sm" id="applicant_position" name="applicant_position" value="{{ $item->applicant_position }}" placeholder="Enter position or job title" required>
+                                                </div>
+                                                <div>
+                                                    <label for="content_data" class="form-label fw-semibold text-dark">
+                                                        <i class="bi bi-card-text me-1"></i>
+                                                        Description
+                                                    </label>
+                                                    <textarea class="form-control shadow-sm" id="content_data" name="content_data" rows="12">{{ $item->content_data }}</textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6 col-md-12">
+                                        <div class="card border-0 shadow-sm h-100">
+                                            <div class="card-header bg-dark text-white py-3">
+                                                <h5 class="mb-0 fw-bold">
+                                                    <i class="bi bi-image me-2"></i>
+                                                    Profile Image
+                                                </h5>
+                                            </div>
+                                            <div class="card-body d-flex flex-column justify-content-center align-items-center">
+                                                <div class="position-relative mb-4">
+                                                    <img id="profileImg" 
+                                                        src="/assets/img/public/content/home/home-me-image.png" 
+                                                        class="img-fluid rounded-3 border shadow" 
+                                                        width="350" alt="Profile Picture">
+                                                </div>
+                                                <input type="file" class="d-none" id="file" name="file" accept="image/png,image/jpeg,image/jpg">
+                                                <div class="d-grid gap-2 w-100">
+                                                    <button type="button" class="btn btn-primary shadow">
+                                                        <i class="bi bi-upload me-2"></i>
+                                                        Choose New Image
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
                 </form>
             </div>

@@ -51,16 +51,17 @@
                         </div>
 
                         <div class="card">
+                            <div class="card-header bg-dark text-white">
+                                <h1 class="fw-bold fs-6 pt-2"><i class="bi bi-caret-up-fill me-2"></i>Header Preview</h1>
+                            </div>
                             <div class="card-body shadow-sm">
-                                <h1 class="text-uppercase fw-bold fs-6">Header Preview</h1>
-
                                 <div class="border rounded shadow-sm overflow-hidden">
                                     <section class="section-header">
                                         <nav class="navbar navbar-expand-lg {{ $data->background_color }} position-static w-100" data-bs-theme="dark">
                                             <div class="container">
 
                                                 <!-- LOGO | HOME -->
-                                                <a data-aos="fade-down" data-aos-duration="1000" class="fs-2 {{ $data->text_color }} text-decoration-none fw-bold" href="#">{{ $data->header_text }}</a>
+                                                <span data-aos="fade-down" data-aos-duration="1000" class="fs-2 {{ $data->text_color }} text-decoration-none fw-bold">{{ $data->header_text }}</span>
 
                                                 <!-- MOBILE TOGGLE -->
                                                 <button data-aos="fade-down" data-aos-duration="1400" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,17 +74,17 @@
                                                     <!-- HOME NAVIGATION -->
                                                     <div class="d-flex flex-grow-1 justify-content-center">
                                                         <div class="navbar-nav gap-3">
-                                                            <a data-aos="fade-down" data-aos-duration="1200" class="{{ $data->text_color }} nav-link fs-6" href="#">Home</a>
-                                                            <a data-aos="fade-down" data-aos-duration="1400" class="{{ $data->text_color }} nav-link fs-6" href="#">About</a>
-                                                            <a data-aos="fade-down" data-aos-duration="1600" class="{{ $data->text_color }} nav-link fs-6" href="#">Project</a>
-                                                            <a data-aos="fade-down" data-aos-duration="1800" class="{{ $data->text_color }} nav-link fs-6" href="#">Contact</a>
+                                                            <span data-aos="fade-down" data-aos-duration="1200" class="{{ $data->text_color }} mx-1 fs-6">Home</span>
+                                                            <span data-aos="fade-down" data-aos-duration="1400" class="{{ $data->text_color }} mx-1 fs-6">About</span>
+                                                            <span data-aos="fade-down" data-aos-duration="1600" class="{{ $data->text_color }} mx-1 fs-6">Project</span>
+                                                            <span data-aos="fade-down" data-aos-duration="1800" class="{{ $data->text_color }} mx-1 fs-6">Contact</span>
                                                         </div>
                                                     </div>
 
                                                     <!-- FUNCTIONAL NAVIGATION -->
                                                     <div class="div-button d-flex justify-content-end">
-                                                        <a data-aos="fade-down" data-aos-duration="2000" class="btn btn-outline-{{ str_replace('text-', '', $data->text_color) }} {{ $data->text_color }} text-decoration-none rounded p-1 px-4 m-1" href="#">Calculator</a>
-                                                        <a data-aos="fade-down" data-aos-duration="2200" class="btn btn-{{ str_replace('text-', '', $data->text_color) }} text-decoration-none text-{{ str_replace('bg-', '', $data->background_color) }} rounded p-1 px-4 m-1" href="#">C.R.U.D</a>
+                                                        <span data-aos="fade-down" data-aos-duration="2000" class="btn btn-outline-{{ str_replace('text-', '', $data->text_color) }} {{ $data->text_color }} text-decoration-none rounded p-1 px-4 m-1" style="cursor: default;">Calculator</span>
+                                                        <span data-aos="fade-down" data-aos-duration="2200" class="btn btn-{{ str_replace('text-', '', $data->text_color) }} text-decoration-none text-{{ str_replace('bg-', '', $data->background_color) }} rounded p-1 px-4 m-1" style="cursor: default;">C.R.U.D</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -105,9 +106,10 @@
                         </div>
 
                         <div class="card">
+                            <div class="card-header bg-dark text-white">
+                                <h1 class="fw-bold fs-6 pt-2"><i class="bi bi-caret-down-fill me-2"></i>Footer Preview</h1>
+                            </div>
                             <div class="card-body shadow-sm">
-                                <h1 class="text-uppercase fw-bold fs-6">Footer Preview</h1>
-
                                 <div class="border rounded shadow-sm overflow-hidden">
                                     <section class="section-footer container-fluid {{ $data->background_color }} py-5">
                                         <section class="container">
@@ -121,10 +123,10 @@
 
                                                 <!-- COLUMN TWO | RIGHT SIDE -->
                                                 <div class="col-md-6 d-flex justify-content-md-end justify-content-center align-items-center gap-3">
-                                                    <a href="#"><i class="fs-4 {{ $data->text_color }} {{ $data->icon_slot_one }}"></i></a>
-                                                    <a href="#"><i class="fs-4 {{ $data->text_color }} {{ $data->icon_slot_two }}"></i></a>
-                                                    <a href="#"><i class="fs-4 {{ $data->text_color }} {{ $data->icon_slot_three }}"></i></a>
-                                                    <a href="#"><i class="fs-4 {{ $data->text_color }} {{ $data->icon_slot_four }}"></i></a>
+                                                    <span><i class="fs-4 {{ $data->text_color }} bi bi-{{ $data->icon_slot_one }}"></i></span>
+                                                    <span><i class="fs-4 {{ $data->text_color }} bi bi-{{ $data->icon_slot_two }}"></i></span>
+                                                    <span><i class="fs-4 {{ $data->text_color }} bi bi-{{ $data->icon_slot_three }}"></i></span>
+                                                    <span><i class="fs-4 {{ $data->text_color }} bi bi-{{ $data->icon_slot_four }}"></i></span>
                                                 </div>
                                             </div>
                                         </section>
@@ -136,60 +138,80 @@
                         <div class="row">
                             <div class="col-md-6 mt-4">
                                 <div class="card">
+                                    <div class="card-header bg-dark text-white d-flex align-items-center">
+                                        <input type="checkbox" class="form-check-input me-3" id="disable_slot_one" style="width: 20px; height: 20px; cursor: pointer;">
+                                        <label for="disable_slot_one" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot One</label>
+                                    </div>
                                     <div class="card-body shadow-sm">
-                                        <h1 class="text-uppercase fw-bold fs-6">Slot One</h1>
-                                        <div class="mt-2">
-                                            <label class="form-label fw-semibold" for="icon_slot_one"><i class="bi bi-image me-2"></i>Icon</label>
-                                            <input type="text" class="form-control" id="icon_slot_one" name="icon_slot_one" value="{{ $data->icon_slot_one }}" placeholder="Enter Icon">
-                                        </div>
-                                        <div class="mt-2">
-                                            <label class="form-label fw-semibold" for="url_slot_one"><i class="bi bi-link-45deg me-2"></i>URL</label>
-                                            <input type="text" class="form-control" id="url_slot_one" name="url_slot_one" value="{{ $data->url_slot_one }}" placeholder="Enter URL">
+                                        <div class="row">
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-semibold" for="icon_slot_one"><i class="bi bi-image me-2"></i>Icon</label>
+                                                <input type="text" class="form-control" id="icon_slot_one" name="icon_slot_one" value="{{ $data->icon_slot_one }}" placeholder="Enter Icon">
+                                            </div>
+                                            <div class="col-12 col-md-6 mt-3 mt-md-0">
+                                                <label class="form-label fw-semibold" for="url_slot_one"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                                <input type="text" class="form-control" id="url_slot_one" name="url_slot_one" value="{{ $data->url_slot_one }}" placeholder="Enter URL">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6 mt-4">
                                 <div class="card">
+                                    <div class="card-header bg-dark text-white d-flex align-items-center">
+                                        <input type="checkbox" class="form-check-input me-3" id="disable_slot_two" style="width: 20px; height: 20px; cursor: pointer;">
+                                        <label for="disable_slot_two" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot Two</label>
+                                    </div>
                                     <div class="card-body shadow-sm">
-                                        <h1 class="text-uppercase fw-bold fs-6">Slot Two</h1>
-                                        <div class="mt-2">
-                                            <label class="form-label fw-semibold" for="icon_slot_two"><i class="bi bi-image me-2"></i>Icon</label>
-                                            <input type="text" class="form-control" id="icon_slot_two" name="icon_slot_two" value="{{ $data->icon_slot_two }}" placeholder="Enter Icon">
-                                        </div>
-                                        <div class="mt-2">
-                                            <label class="form-label fw-semibold" for="url_slot_two"><i class="bi bi-link-45deg me-2"></i>URL</label>
-                                            <input type="text" class="form-control" id="url_slot_two" name="url_slot_two" value="{{ $data->url_slot_two }}" placeholder="Enter URL">
+                                        <div class="row">
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-semibold" for="icon_slot_two"><i class="bi bi-image me-2"></i>Icon</label>
+                                                <input type="text" class="form-control" id="icon_slot_two" name="icon_slot_two" value="{{ $data->icon_slot_two }}" placeholder="Enter Icon">
+                                            </div>
+                                            <div class="col-12 col-md-6 mt-3 mt-md-0">
+                                                <label class="form-label fw-semibold" for="url_slot_two"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                                <input type="text" class="form-control" id="url_slot_two" name="url_slot_two" value="{{ $data->url_slot_two }}" placeholder="Enter URL">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6 mt-4">
                                 <div class="card">
+                                    <div class="card-header bg-dark text-white d-flex align-items-center">
+                                        <input type="checkbox" class="form-check-input me-3" id="disable_slot_three" style="width: 20px; height: 20px; cursor: pointer;">
+                                        <label for="disable_slot_three" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot Three</label>
+                                    </div>
                                     <div class="card-body shadow-sm">
-                                        <h1 class="text-uppercase fw-bold fs-6">Slot Three</h1>
-                                        <div class="mt-2">
-                                            <label class="form-label fw-semibold" for="icon_slot_three"><i class="bi bi-image me-2"></i>Icon</label>
-                                            <input type="text" class="form-control" id="icon_slot_three" name="icon_slot_three" value="{{ $data->icon_slot_three }}" placeholder="Enter Icon">
-                                        </div>
-                                        <div class="mt-2">
-                                            <label class="form-label fw-semibold" for="url_slot_three"><i class="bi bi-link-45deg me-2"></i>URL</label>
-                                            <input type="text" class="form-control" id="url_slot_three" name="url_slot_three" value="{{ $data->url_slot_three }}" placeholder="Enter URL">
+                                        <div class="row">
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-semibold" for="icon_slot_three"><i class="bi bi-image me-2"></i>Icon</label>
+                                                <input type="text" class="form-control" id="icon_slot_three" name="icon_slot_three" value="{{ $data->icon_slot_three }}" placeholder="Enter Icon">
+                                            </div>
+                                            <div class="col-12 col-md-6 mt-3 mt-md-0">
+                                                <label class="form-label fw-semibold" for="url_slot_three"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                                <input type="text" class="form-control" id="url_slot_three" name="url_slot_three" value="{{ $data->url_slot_three }}" placeholder="Enter URL">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6 mt-4">
                                 <div class="card">
+                                    <div class="card-header bg-dark text-white d-flex align-items-center">
+                                        <input type="checkbox" class="form-check-input me-3" id="disable_slot_four" style="width: 20px; height: 20px; cursor: pointer;">
+                                        <label for="disable_slot_four" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot Four</label>
+                                    </div>
                                     <div class="card-body shadow-sm">
-                                        <h1 class="text-uppercase fw-bold fs-6">Slot Four</h1>
-                                        <div class="mt-2">
-                                            <label class="form-label fw-semibold" for="icon_slot_four"><i class="bi bi-image me-2"></i>Icon</label>
-                                            <input type="text" class="form-control" id="icon_slot_four" name="icon_slot_four" value="{{ $data->icon_slot_four }}" placeholder="Enter Icon">
-                                        </div>
-                                        <div class="mt-2">
-                                            <label class="form-label fw-semibold" for="url_slot_four"><i class="bi bi-link-45deg me-2"></i>URL</label>
-                                            <input type="text" class="form-control" id="url_slot_four" name="url_slot_four" value="{{ $data->url_slot_four }}" placeholder="Enter URL">
+                                        <div class="row">
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-semibold" for="icon_slot_four"><i class="bi bi-image me-2"></i>Icon</label>
+                                                <input type="text" class="form-control" id="icon_slot_four" name="icon_slot_four" value="{{ $data->icon_slot_four }}" placeholder="Enter Icon">
+                                            </div>
+                                            <div class="col-12 col-md-6 mt-3 mt-md-0">
+                                                <label class="form-label fw-semibold" for="url_slot_four"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                                <input type="text" class="form-control" id="url_slot_four" name="url_slot_four" value="{{ $data->url_slot_four }}" placeholder="Enter URL">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -200,4 +222,54 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function initSlot(slot, iconVal, urlVal) {
+            const checkbox = document.getElementById(`disable_slot_${slot}`);
+            const iconInput = document.getElementById(`icon_slot_${slot}`);
+            const urlInput = document.getElementById(`url_slot_${slot}`);
+
+            // Initial state
+            if (iconInput.value && urlInput.value) {
+                checkbox.checked = true;
+                iconInput.readOnly = false;
+                urlInput.readOnly = false;
+                iconInput.required = true;
+                urlInput.required = true;
+            } else {
+                checkbox.checked = false;
+                iconInput.value = '';
+                urlInput.value = '';
+                iconInput.readOnly = true;
+                urlInput.readOnly = true;
+                iconInput.required = false;
+                urlInput.required = false;
+            }
+
+            // Toggle event
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    iconInput.readOnly = false;
+                    urlInput.readOnly = false;
+                    iconInput.required = true;
+                    urlInput.required = true;
+                    iconInput.value = iconVal;
+                    urlInput.value = urlVal;
+                } else {
+                    iconInput.value = '';
+                    urlInput.value = '';
+                    iconInput.readOnly = true;
+                    urlInput.readOnly = true;
+                    iconInput.required = false;
+                    urlInput.required = false;
+                }
+            });
+        }
+
+        // Initialize all slots
+        initSlot("one",   "{{ $data->icon_slot_one }}",   "{{ $data->url_slot_one }}");
+        initSlot("two",   "{{ $data->icon_slot_two }}",   "{{ $data->url_slot_two }}");
+        initSlot("three", "{{ $data->icon_slot_three }}", "{{ $data->url_slot_three }}");
+        initSlot("four",  "{{ $data->icon_slot_four }}",  "{{ $data->url_slot_four }}");
+    </script>
 @endsection
