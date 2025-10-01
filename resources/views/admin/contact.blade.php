@@ -85,7 +85,7 @@
         </div>
     </div>
 
-    <!-- ADD CONTACT | MODAL -->
+    <!-- ADD NEW CONTACT | MODAL -->
     <div class="modal fade" id="contactAddModal" tabindex="-1" aria-labelledby="contactAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content shadow border-0">

@@ -8,14 +8,6 @@
 
     <!-- ====================================================================================================== -->
 
-    <!-- HEADING | SECTION -->
-    <section class="d-none public-header position-relative d-flex justify-content-center align-items-center bg-dark">
-        <img src="/assets/img/public/wallpaper/home-wallpaper.png" class="img-fluid w-100 opacity-50" alt="Responsive image">
-        <div class="position-absolute">
-            <span class="fs-1 text-light text-uppercase custom-text-shadow">Rod Dominic Satsatin</span>
-        </div>
-    </section>
-
     <!-- HERO | SECTION -->
     <section class="container">
         <div class="container-fluid row d-flex justify-content-evenly align-items-center">

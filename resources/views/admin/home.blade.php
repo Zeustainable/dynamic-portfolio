@@ -88,7 +88,7 @@
         </div>
     </div>
 
-    <!-- ADD HERO | MODAL -->
+    <!-- ADD NEW HERO | MODAL -->
     <div class="modal fade" id="homeHeroAddModal" tabindex="-1" aria-labelledby="homeHeroAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content shadow border-0">
@@ -207,7 +207,7 @@
         </div>
     </div>
 
-    <!-- ADD TECHNICAL SKILLS | MODAL -->
+    <!-- ADD NEW TECHNICAL SKILLS | MODAL -->
     <div class="modal fade" id="homeTechnicalSkillsAddModal" tabindex="-1" aria-labelledby="homeTechnicalSkillsAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content shadow border-0">
@@ -345,7 +345,7 @@
         </div>
     </div>
 
-    <!-- ADD TOOLS AND TECHNOLOGIES | MODAL -->
+    <!-- ADD NEW TOOLS AND TECHNOLOGIES | MODAL -->
     <div class="modal fade" id="homeToolsTechnologiesAddModal" tabindex="-1" aria-labelledby="homeToolsTechnologiesAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content shadow border-0">
