@@ -25,7 +25,7 @@
                 <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
                     <div class="d-flex justify-content-between">
                         <h6 class="h3 fw-bold">Graphic Design</h6>
-                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#resumeHeaderAddModal">
+                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#projectGraphicDesignAddModal">
                             <i class="bi bi-plus-lg"></i>
                             <span class="ms-2 d-none d-sm-inline">Add New Content</span>
                         </button>
@@ -37,116 +37,49 @@
                             <thead>
                                 <tr class="position-sticky top-0 w-100">
                                     <th scope="col">#</th>
-                                    <th scope="col">Contact Name</th>
-                                    <th scope="col">Contact Description</th>
-                                    <th scope="col">Contact Link</th>
+                                    <th scope="col">Folder Type</th>
+                                    <th scope="col">File Name</th>
+                                    <th scope="col">File Type</th>
                                     <th scope="col">Status</th>
-                                    <th scope="col">Edit</th>
+                                    <th scope="col">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <th scope="row">1</th>
-                                    <td>LinkedIn</td>
-                                    <td class="text-ellipsis-custom">Connect with me on LinkedIn to explore my professional background, achievements, experience, and ongoing career goals.</td>
-                                    <td class="text-ellipsis-custom">https://www.linkedin.com/in/rod-dominic-satsatin/</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">2</th>
-                                    <td>Jobs180</td>
-                                    <td class="text-ellipsis-custom">View my Jobs180 profile to access my resume, qualifications, work history, and professional contact information.</td>
-                                    <td class="text-ellipsis-custom">https://rod-dominic-satsatin.jobs180.com/</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">3</th>
-                                    <td>GitHub</td>
-                                    <td class="text-ellipsis-custom">Browse my GitHub portfolio to see source code, development projects, collaborative work, and contributions to open repositories.</td>
-                                    <td class="text-ellipsis-custom">https://github.com/Zeustainable</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">4</th>
-                                    <td>Facebook</td>
-                                    <td class="text-ellipsis-custom">Follow my Facebook account for updates, insights, and occasional posts related to both personal and professional interests.</td>
-                                    <td class="text-ellipsis-custom">https://www.facebook.com/rdominics/</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">5</th>
-                                    <td>Telegram</td>
-                                    <td class="text-ellipsis-custom">Reach out via Telegram for direct communication, project discussions, urgent messages, or other professional correspondence anytime.</td>
-                                    <td class="text-ellipsis-custom">09763675138</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">6</th>
-                                    <td>Viber</td>
-                                    <td class="text-ellipsis-custom">Contact me on Viber for timely responses, quick coordination, and professional conversations in a secure environment.</td>
-                                    <td class="text-ellipsis-custom">09763675138</td>
-                                    <td>
-                                        <span class="badge bg-success p-2 px-3 shadow-sm">
-                                            Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <a href="#" class="btn bg-warning p-2 rounded"><i class="bi bi-pencil-square"></i></a>
-                                            <button type="button" class="btn text-white bg-danger p-2 rounded"><i class="bi bi-trash-fill"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
+                                @foreach ($graphic_design as $item)
+                                    @if($item->is_deleted === 0)
+                                        <tr>
+                                            <th scope="row">{{ $item->id }}</th>
+                                            <td>{{ $item->folder_type }}</td>
+                                            <td>{{ $item->complete_file_name }}</td>
+                                            <td>{{ $item->file_type }}</td>
+                                            <td>
+                                                @if($item->content_status === 'hidden')
+                                                <span class="badge bg-secondary p-2 px-3 shadow-sm">
+                                                    Hidden <i class="bi bi-eye-slash-fill ms-2"></i>
+                                                </span>
+                                                @else
+                                                <span class="badge bg-success p-2 px-3 shadow-sm">
+                                                    Published <i class="bi bi-check-circle-fill ms-2"></i>
+                                                </span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center justify-content-center gap-2">
+                                                    <a href="/admin/about/awards-certifications/{{ $item->id }}" class="btn bg-warning p-2 rounded">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                    </a>
+                                                    <form action="/delete_content/about/awards-certifications/{{ $item->id }}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn text-white bg-danger p-2 rounded">
+                                                            <i class="bi bi-trash-fill"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                @endforeach
                             </tbody>
                         </table>
                     </div>
@@ -155,35 +88,29 @@
         </div>
     </div>
 
-    <!-- Add New Resume Header | Modal -->
-    <div class="modal fade" id="resumeHeaderAddModal" tabindex="-1" aria-labelledby="resumeHeaderAddModalLabel" aria-hidden="true">
+    <!-- ADD NEW PROJECT - GRAPHIC DESIGN | MODAL -->
+    <div class="modal fade" id="projectGraphicDesignAddModal" tabindex="-1" aria-labelledby="projectGraphicDesignAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content shadow border-0">
-                <form action="/add_content/about/header" method="POST">
+                <form action="/add_content/project/graphic-design" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="modal-header bg-dark text-light">
-                        <h1 class="modal-title fs-5 fw-bold" id="resumeHeaderAddModalLabel">Add Resume Content</h1>
+                        <h1 class="modal-title fs-5 fw-bold" id="projectGraphicDesignAddModalLabel">Add New Content</h1>
                     </div>
                     <div class="modal-body modal-body-custom pb-0 mb-0">
                         <div class="mb-3">
-                            <label class="form-label fw-semibold" for="content_category">Content Category</label>
-                            <select class="form-select" name="content_category" id="content_category" required>
+                            <label class="form-label fw-semibold" for="folder_type">Folder Type</label>
+                            <select class="form-select" name="folder_type" id="folder_type" required>
                                 <option value="#" selected disabled>Select Category</option>
-                                <option value="A">Applicant Name</option>
-                                <option value="B">Email Address</option>
-                                <option value="C">Phone Number</option>
-                                <option value="D">LinkedIn</option>
-                                <option value="E">GitHub</option>
-                                <option value="F">Objective</option>
+                                <option value="folder-one">SHS Projects</option>
+                                <option value="folder-two">College Projects</option>
+                                <option value="folder-three">ITPC Organization</option>
+                                <option value="folder-four">Freelance Projects</option>
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold" for="content_title_one">Content Title</label>
-                            <input type="text" class="form-control" id="content_title_one" name="content_title" placeholder="Enter Content Title" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold" for="content_url">URL Link</label>
-                            <input type="text" class="form-control" id="content_url" name="content_url" placeholder="Enter URL Link">
+                            <label class="form-label fw-semibold" for="file">Insert File</label>
+                            <input type="file" class="form-control" id="file" name="file" placeholder="Insert File/Image" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_status">Content Status</label>
@@ -278,7 +205,7 @@
         </div>
     </div>
 
-    <!-- Add New Project - Web Design | Modal -->
+    <!-- ADD NEW PROJECT - WEB DESIGN | MODAL -->
     <div class="modal fade" id="projectWebDesignAddModal" tabindex="-1" aria-labelledby="projectWebDesignAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content shadow border-0">
@@ -401,7 +328,7 @@
         </div>
     </div>
 
-    <!-- Add New Project - Web Development | Modal -->
+    <!-- ADD NEW PROJECT - WEB DEVELOPMENT | MODAL -->
     <div class="modal fade" id="projectDevelopmentAddModal" tabindex="-1" aria-labelledby="projectDevelopmentAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content shadow border-0">

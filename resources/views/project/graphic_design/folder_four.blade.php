@@ -29,367 +29,97 @@
 
         <div class="content-section">
             <div class="row">
-
-                <!-- DUDZ NAIL SPA -->
-                <div class="col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#dudzNailSpaModal">
-                    <div class="card card-custom mb-3 position-relative">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Dudz_nail_spa.png" class="img-fluid img-custom rounded-top" alt="..." width="600" height="180">
-                            <div class="div-dot m-2 px-2 py-1 position-absolute top-0 end-0 bg-white rounded-circle">
-                                <i class="bi bi-three-dots-vertical"></i>
+                @foreach($data as $item)
+                    <div class="col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#viewDetailsModal{{ $item->id }}">
+                        <div class="card card-custom mb-3 position-relative">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                @if($item->file_type == 'pdf' || $item->file_type == 'PDF')
+                                    <img src="/assets/img/public/default/pdf-default-img.png" class="img-fluid img-custom rounded-top" alt="..." width="600" height="180">
+                                @else
+                                    <img src="{{ $item->file_path }}" class="img-fluid img-custom rounded-top" alt="..." width="600" height="180">
+                                @endif
+                                <div class="div-dot m-2 px-2 py-1 position-absolute top-0 end-0 bg-white rounded-circle">
+                                    <i class="bi bi-three-dots-vertical"></i>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <span class="fs-custom fw-medium">{{ $item->complete_file_name }}</span><br/>
+                                <span class="fs-sub-custom text-secondary">
+                                    @if($item->file_type == 'pdf' || $item->file_type == 'PDF')
+                                        <span class="text-uppercase">
+                                            {{ $item->file_type }}
+                                        </span>
+                                        Document
+                                    @else
+                                        <span class="text-uppercase">
+                                            {{ $item->file_type }}
+                                        </span>
+                                        Image
+                                    @endif
+                                </span>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <span class="fs-custom fw-medium">Dudz_nail_spa.png</span><br/>
-                            <span class="fs-sub-custom text-secondary">PNG Image</span>
-                        </div>
                     </div>
-                </div>
-
-                <!-- PACKAGE ONE -->
-                <div class="col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#packageOneModal">
-                    <div class="card card-custom mb-3 position-relative">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Package_one.png" class="img-fluid img-custom rounded-top" alt="..." width="600" height="180">
-                            <div class="div-dot m-2 px-2 py-1 position-absolute top-0 end-0 bg-white rounded-circle">
-                                <i class="bi bi-three-dots-vertical"></i>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="fs-custom fw-medium">Package_one.png</span><br/>
-                            <span class="fs-sub-custom text-secondary">PNG Image</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PACKAGE THREE -->
-                <div class="col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#packageThreeModal">
-                    <div class="card card-custom mb-3 position-relative">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Package_three.png" class="img-fluid img-custom rounded-top" alt="..." width="600" height="180">
-                            <div class="div-dot m-2 px-2 py-1 position-absolute top-0 end-0 bg-white rounded-circle">
-                                <i class="bi bi-three-dots-vertical"></i>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="fs-custom fw-medium">Package_three.png</span><br/>
-                            <span class="fs-sub-custom text-secondary">PNG Image</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PACKAGE FIVE -->
-                <div class="col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#packageFiveModal">
-                    <div class="card card-custom mb-3 position-relative">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Package_five.png" class="img-fluid img-custom rounded-top" alt="..." width="600" height="180">
-                            <div class="div-dot m-2 px-2 py-1 position-absolute top-0 end-0 bg-white rounded-circle">
-                                <i class="bi bi-three-dots-vertical"></i>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="fs-custom fw-medium">Package_five.png</span><br/>
-                            <span class="fs-sub-custom text-secondary">PNG Image</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- MLLN THREAD LOGO -->
-                <div class="col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#mllnThreadModalA">
-                    <div class="card card-custom mb-3 position-relative">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Mlln_thread_logo.png" class="img-fluid img-custom rounded-top" alt="..." width="600" height="180">
-                            <div class="div-dot m-2 px-2 py-1 position-absolute top-0 end-0 bg-white rounded-circle">
-                                <i class="bi bi-three-dots-vertical"></i>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="fs-custom fw-medium">Mlln_thread_logo.png</span><br/>
-                            <span class="fs-sub-custom text-secondary">PNG Image</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SHOPEE LINK -->
-                <div class="col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#mllnThreadModalB">
-                    <div class="card card-custom mb-3 position-relative">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Shopee_link.png" class="img-fluid img-custom rounded-top" alt="..." width="600" height="180">
-                            <div class="div-dot m-2 px-2 py-1 position-absolute top-0 end-0 bg-white rounded-circle">
-                                <i class="bi bi-three-dots-vertical"></i>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="fs-custom fw-medium">Shopee_link.png</span><br/>
-                            <span class="fs-sub-custom text-secondary">PNG Image</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PRODUCT SAMPLE -->
-                <div class="col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#mllnThreadModalC">
-                    <div class="card card-custom mb-3 position-relative">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Product_sample.png" class="img-fluid img-custom rounded-top" alt="..." width="600" height="180">
-                            <div class="div-dot m-2 px-2 py-1 position-absolute top-0 end-0 bg-white rounded-circle">
-                                <i class="bi bi-three-dots-vertical"></i>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="fs-custom fw-medium">Product_sample.png</span><br/>
-                            <span class="fs-sub-custom text-secondary">PNG Image</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PRODUCT DESCRIPTION -->
-                <div class="col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#mllnThreadModalD">
-                    <div class="card card-custom mb-3 position-relative">
-                        <div class="card-body d-flex justify-content-between align-items-center">
-                            <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Product_description.png" class="img-fluid img-custom rounded-top" alt="..." width="600" height="180">
-                            <div class="div-dot m-2 px-2 py-1 position-absolute top-0 end-0 bg-white rounded-circle">
-                                <i class="bi bi-three-dots-vertical"></i>
-                            </div>
-                        </div>
-                        <div class="card-footer">
-                            <span class="fs-custom fw-medium">Product_description.png</span><br/>
-                            <span class="fs-sub-custom text-secondary">PNG Image</span>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
 
-    <!-- DUDZ NAIL SPA | MODAL -->
-    <div class="modal fade" id="dudzNailSpaModal" tabindex="-1" aria-labelledby="dudzNailSpaModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-bottom-0 bg-secondary text-white py-2 px-3">
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-image-fill small me-2"></i>
-                        <h1 class="modal-title small fw-bold mb-0" id="dudzNailSpaModalLabel">Dudz_nail_spa.png</h1>
+    <!-- DYNAMIC | MODAL -->
+    @foreach($data as $item)
+        <div class="modal fade" id="viewDetailsModal{{ $item->id }}" tabindex="-1" aria-labelledby="viewDetailsModal{{ $item->id }}Label" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content shadow-lg border-0">
+                    <div class="modal-header border-bottom-0 bg-secondary text-white py-2 px-3">
+                        <div class="d-flex align-items-center">
+                            @if($item->file_type == 'pdf' || $item->file_type == 'PDF')
+                                <i class="bi bi-file-earmark-pdf-fill small me-2"></i>
+                            </small>
+                            @else
+                                <i class="bi bi-image-fill small me-2"></i>
+                            </small>
+                            @endif
+                            <h1 class="modal-title small fw-bold mb-0" id="viewDetailsModal{{ $item->id }}Label">{{ $item->complete_file_name }}</h1>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-2 pb-0">
-                    <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Dudz_nail_spa.png" class="img-fluid rounded w-100" alt="..." width="600" height="180">
-                </div>
-                <div class="modal-footer bg-light border-0 py-2">
-                    <div class="d-flex justify-content-between align-items-center w-100">
-                        <small class="text-muted">
-                            <i class="bi bi-info-circle me-1"></i>
-                            PNG Image
-                        </small>
-                        <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">
-                            <i class="bi bi-x-lg me-1"></i>Close
-                        </button>
+                    <div class="modal-body p-2 pb-0">
+                        @if($item->file_type == 'pdf' || $item->file_type == 'PDF')
+                            <div class="ratio ratio-4x3">
+                                <embed src="{{ $item->file_path }}" 
+                                    class="w-100 h-100 rounded" 
+                                    type="application/pdf">
+                            </div>
+                        @else
+                            <img src="{{ $item->file_path }}" class="img-fluid rounded w-100" alt="..." width="600" height="180">
+                        @endif
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- PACKAGE ONE | MODAL -->
-    <div class="modal fade" id="packageOneModal" tabindex="-1" aria-labelledby="packageOneModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-bottom-0 bg-secondary text-white py-2 px-3">
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-image-fill small me-2"></i>
-                        <h1 class="modal-title small fw-bold mb-0" id="packageOneModalLabel">Package_one.png</h1>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-2 pb-0">
-                    <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Package_one.png" class="img-fluid rounded w-100" alt="..." width="600" height="180">
-                </div>
-                <div class="modal-footer bg-light border-0 py-2">
-                    <div class="d-flex justify-content-between align-items-center w-100">
-                        <small class="text-muted">
-                            <i class="bi bi-info-circle me-1"></i>
-                            PNG Image
-                        </small>
-                        <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">
-                            <i class="bi bi-x-lg me-1"></i>Close
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- PACKAGE THREE | MODAL -->
-    <div class="modal fade" id="packageThreeModal" tabindex="-1" aria-labelledby="packageThreeModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-bottom-0 bg-secondary text-white py-2 px-3">
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-image-fill small me-2"></i>
-                        <h1 class="modal-title small fw-bold mb-0" id="packageThreeModalLabel">Package_three.png</h1>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-2 pb-0">
-                    <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Package_three.png" class="img-fluid rounded w-100" alt="..." width="600" height="180">
-                </div>
-                <div class="modal-footer bg-light border-0 py-2">
-                    <div class="d-flex justify-content-between align-items-center w-100">
-                        <small class="text-muted">
-                            <i class="bi bi-info-circle me-1"></i>
-                            PNG Image
-                        </small>
-                        <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">
-                            <i class="bi bi-x-lg me-1"></i>Close
-                        </button>
+                    <div class="modal-footer bg-light border-0 py-2">
+                        <div class="d-flex justify-content-between align-items-center w-100">
+                            @if($item->file_type == 'pdf' || $item->file_type == 'PDF')
+                                <small class="text-muted">
+                                <i class="bi bi-info-circle me-1"></i>
+                                <span class="text-uppercase">
+                                    {{ $item->file_type }}
+                                </span>
+                                Document
+                            </small>
+                            @else
+                                <small class="text-muted">
+                                <i class="bi bi-info-circle me-1"></i>
+                                <span class="text-uppercase">
+                                    {{ $item->file_type }}
+                                </span>
+                                Image
+                            </small>
+                            @endif
+                            <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">
+                                <i class="bi bi-x-lg me-1"></i>Close
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- PACKAGE FIVE | MODAL -->
-    <div class="modal fade" id="packageFiveModal" tabindex="-1" aria-labelledby="packageFiveModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-bottom-0 bg-secondary text-white py-2 px-3">
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-image-fill small me-2"></i>
-                        <h1 class="modal-title small fw-bold mb-0" id="packageFiveModalLabel">Package_five.png</h1>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-2 pb-0">
-                    <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Package_five.png" class="img-fluid rounded w-100" alt="..." width="600" height="180">
-                </div>
-                <div class="modal-footer bg-light border-0 py-2">
-                    <div class="d-flex justify-content-between align-items-center w-100">
-                        <small class="text-muted">
-                            <i class="bi bi-info-circle me-1"></i>
-                            PNG Image
-                        </small>
-                        <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">
-                            <i class="bi bi-x-lg me-1"></i>Close
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MLLN THREAD LOGO | MODAL -->
-    <div class="modal fade" id="mllnThreadModalA" tabindex="-1" aria-labelledby="mllnThreadModalALabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-bottom-0 bg-secondary text-white py-2 px-3">
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-image-fill small me-2"></i>
-                        <h1 class="modal-title small fw-bold mb-0" id="mllnThreadModalALabel">Mlln_thread_logo.png</h1>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-2 pb-0">
-                    <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Mlln_thread_logo.png" class="img-fluid rounded w-100" alt="..." width="600" height="180">
-                </div>
-                <div class="modal-footer bg-light border-0 py-2">
-                    <div class="d-flex justify-content-between align-items-center w-100">
-                        <small class="text-muted">
-                            <i class="bi bi-info-circle me-1"></i>
-                            PNG Image
-                        </small>
-                        <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">
-                            <i class="bi bi-x-lg me-1"></i>Close
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SHOPEE LINK | MODAL -->
-    <div class="modal fade" id="mllnThreadModalB" tabindex="-1" aria-labelledby="mllnThreadModalBLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-bottom-0 bg-secondary text-white py-2 px-3">
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-image-fill small me-2"></i>
-                        <h1 class="modal-title small fw-bold mb-0" id="mllnThreadModalBLabel">Shopee_link.png</h1>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-2 pb-0">
-                    <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Shopee_link.png" class="img-fluid rounded w-100" alt="..." width="600" height="180">
-                </div>
-                <div class="modal-footer bg-light border-0 py-2">
-                    <div class="d-flex justify-content-between align-items-center w-100">
-                        <small class="text-muted">
-                            <i class="bi bi-info-circle me-1"></i>
-                            PNG Image
-                        </small>
-                        <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">
-                            <i class="bi bi-x-lg me-1"></i>Close
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- PRODUCT SAMPLE | MODAL -->
-    <div class="modal fade" id="mllnThreadModalC" tabindex="-1" aria-labelledby="mllnThreadModalCLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-bottom-0 bg-secondary text-white py-2 px-3">
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-image-fill small me-2"></i>
-                        <h1 class="modal-title small fw-bold mb-0" id="mllnThreadModalCLabel">Product_sample.png</h1>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-2 pb-0">
-                    <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Product_sample.png" class="img-fluid rounded w-100" alt="..." width="600" height="180">
-                </div>
-                <div class="modal-footer bg-light border-0 py-2">
-                    <div class="d-flex justify-content-between align-items-center w-100">
-                        <small class="text-muted">
-                            <i class="bi bi-info-circle me-1"></i>
-                            PNG Image
-                        </small>
-                        <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">
-                            <i class="bi bi-x-lg me-1"></i>Close
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- PRODUCT DESCRIPTION | MODAL -->
-    <div class="modal fade" id="mllnThreadModalD" tabindex="-1" aria-labelledby="mllnThreadModalDLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-bottom-0 bg-secondary text-white py-2 px-3">
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-image-fill small me-2"></i>
-                        <h1 class="modal-title small fw-bold mb-0" id="mllnThreadModalDLabel">Product_description.png</h1>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-2 pb-0">
-                    <img src="/assets/img/public/content/project/graphic_design/freelance_projects/Product_description.png" class="img-fluid rounded w-100" alt="..." width="600" height="180">
-                </div>
-                <div class="modal-footer bg-light border-0 py-2">
-                    <div class="d-flex justify-content-between align-items-center w-100">
-                        <small class="text-muted">
-                            <i class="bi bi-info-circle me-1"></i>
-                            PNG Image
-                        </small>
-                        <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">
-                            <i class="bi bi-x-lg me-1"></i>Close
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    @endforeach
 @endsection

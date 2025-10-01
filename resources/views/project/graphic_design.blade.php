@@ -33,7 +33,7 @@
                     <tr>
                         <td>
                             <i class="bi bi-folder-fill text-warning me-2"></i>
-                            <a href="/folder_one" class="text-black">SHS Projects</a>
+                            <a href="/folder/one" class="text-black">SHS Projects</a>
                         </td>
                         <td>13/12/2022 10:14 pm</td>
                         <td>File Folder</td>
@@ -43,7 +43,7 @@
                     <tr>
                         <td>
                             <i class="bi bi-folder-fill text-warning me-2"></i>
-                            <a href="/folder_two" class="text-black">College Projects</a>
+                            <a href="/folder/two" class="text-black">College Projects</a>
                         </td>
                         <td>19/08/2024 3:42 pm</td>
                         <td>File Folder</td>
@@ -53,7 +53,7 @@
                     <tr>
                         <td>
                             <i class="bi bi-folder-fill text-warning me-2"></i>
-                            <a href="/folder_three" class="text-black">ITPC Organization</a>
+                            <a href="/folder/three" class="text-black">ITPC Organization</a>
                         </td>
                         <td>12/10/2024 11:10 pm</td>
                         <td>File Folder</td>
@@ -63,7 +63,7 @@
                     <tr>
                         <td>
                             <i class="bi bi-folder-fill text-warning me-2"></i>
-                            <a href="/folder_four" class="text-black">Freelance Projects</a>
+                            <a href="/folder/four" class="text-black">Freelance Projects</a>
                         </td>
                         <td>14/06/2025 7:49 pm</td>
                         <td>File Folder</td>

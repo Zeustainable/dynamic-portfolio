@@ -1,9 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\Home_controller;
+use App\Http\Controllers\About_controller;
 use App\Http\Controllers\Login_controller;
-use App\Http\Controllers\Resume_controller;
 use App\Http\Controllers\Contact_controller;
 use App\Http\Controllers\Project_controller;
 
@@ -11,17 +12,17 @@ use App\Http\Controllers\Project_controller;
 
 // --------------------- HOME PAGE (START) | ROUTING -------------------- //
 
-    Route::get('/', [Home_controller::class, 'view_home_public']);
+    Route::get('/', [Home_controller::class, 'show']);
 
 // ---------------------- HOME PAGE (END) | ROUTING --------------------- //
 
 // -------------------- ABOUT PAGE (START) | ROUTING -------------------- //
 
     Route::view('/about', 'home.about', ['title' => 'About', 'active' => 'about']);
-    Route::get('/resume', [Resume_controller::class, 'view_resume_public']);
-    Route::view('/awards_certifications', 'about.awards_certifications', ['title' => 'Awards & Certifications', 'active' => 'about']);
-    Route::view('/educational_background', 'about.educational_background', ['title' => 'Educational Background', 'active' => 'about']);
-    Route::view('/hobbies_interests', 'about.hobbies_interests', ['title' => 'Hobbies Interests', 'active' => 'about']);
+    Route::get('/resume', [About_controller::class, 'show_resume']);
+    Route::get('/awards_certifications', [About_controller::class, 'show_awards_certifications']);
+    Route::get('/educational_background', [About_controller::class, 'show_educational_background']);
+    Route::get('/hobbies_interests', [About_controller::class, 'show_hobbies_interests']);
 
 // --------------------- ABOUT PAGE (END) | ROUTING --------------------- //
 
@@ -29,19 +30,16 @@ use App\Http\Controllers\Project_controller;
 
     Route::view('/project', 'home.project', ['title' => 'Project', 'active' => 'project']);
     Route::view('/graphic_design', 'project.graphic_design', ['title' => 'Graphic Design', 'active' => 'project']);
-    Route::view('/folder_one', 'project.graphic_design.folder_one', ['title' => 'SHS Projects', 'active' => 'project']);
-    Route::view('/folder_two', 'project.graphic_design.folder_two', ['title' => 'College Projects', 'active' => 'project']);
-    Route::view('/folder_three', 'project.graphic_design.folder_three', ['title' => 'ITPC Organization', 'active' => 'project']);
-    Route::view('/folder_four', 'project.graphic_design.folder_four', ['title' => 'Freelance Projects', 'active' => 'project']);
-
-    Route::get('/web_design', [Project_controller::class, 'view_web_design']);
-    Route::get('/web_development', [Project_controller::class, 'view_web_development']);
+    
+    Route::get('/folder/{folder_type}', [Project_controller::class, 'show_graphic_design']);
+    Route::get('/web_design', [Project_controller::class, 'show_web_design']);
+    Route::get('/web_development', [Project_controller::class, 'show_web_development']);
 
 // -------------------- PROJECT PAGE (END) | ROUTING -------------------- //
 
 // ------------------- CONTACT PAGE (START) | ROUTING ------------------- //
     
-    Route::get('/contact', [Contact_controller::class, 'view_contact_public']);
+    Route::get('/contact', [Contact_controller::class, 'show']);
 
 // -------------------- CONTACT PAGE (END) | ROUTING -------------------- //
 
@@ -74,31 +72,29 @@ use App\Http\Controllers\Project_controller;
 
 // --------------------- HOME PAGE (START) | ROUTING -------------------- //
 
-    Route::get('/admin/home', [Home_controller::class, 'view']);
-    Route::get('/admin/home/{home_type}/{id}', [Home_controller::class, 'show']);
+    Route::get('/admin/home', [Home_controller::class, 'index']);
+    Route::get('/admin/home/{home_type}/{id}', [Home_controller::class, 'edit']);
 
 // ---------------------- HOME PAGE (END) | ROUTING --------------------- //
 
 // --------------------- ABOUT PAGE (START) | ROUTING ------------------- //
 
-    Route::get('/admin/about', [Resume_controller::class, 'view']);
-    Route::get('/admin/about/{resume_type}/{id}', [Resume_controller::class, 'show']);
+    Route::get('/admin/about', [About_controller::class, 'index']);
+    Route::get('/admin/about/{about_type}/{id}', [About_controller::class, 'show_resume']);
 
 // ---------------------- ABOUT PAGE (END) | ROUTING -------------------- //
 
 // -------------------- PROJECT PAGE (START) | ROUTING ------------------ //
 
-    Route::get('/admin/project', [Project_controller::class, 'view']);
-    Route::get('/admin/project/{project_type}/{id}', [Project_controller::class, 'show']);
-
-    // Route::view('/admin/project', 'admin.project', ['title' => 'Project', 'active' => 'admin_project']);
+    Route::get('/admin/project', [Project_controller::class, 'index']);
+    Route::get('/admin/project/{project_type}/{id}', [Project_controller::class, 'edit']);
 
 // --------------------- PROJECT PAGE (END) | ROUTING ------------------- //
 
 // -------------------- CONTACT PAGE (START) | ROUTING ------------------ //
 
-    Route::get('/admin/contact', [Contact_controller::class, 'view']);
-    Route::get('/admin/contact/{id}', [Contact_controller::class, 'show']);
+    Route::get('/admin/contact', [Contact_controller::class, 'index']);
+    Route::get('/admin/contact/{id}', [Contact_controller::class, 'edit']);
 
 // --------------------- CONTACT PAGE (END) | ROUTING ------------------- //
 
@@ -125,9 +121,9 @@ use App\Http\Controllers\Project_controller;
 
 // -------------------- ABOUT FORM (START) | HANDLING ------------------- //
 
-    Route::post('/add_content/about/{resume_type}', [Resume_controller::class, 'store']);
-    Route::put('/edit_content/about/{resume_type}/{id}', [Resume_controller::class, 'update']);
-    Route::delete('/delete_content/about/{resume_type}/{id}', [Resume_controller::class, 'destroy']);
+    Route::post('/add_content/about/{about_type}', [About_controller::class, 'store']);
+    Route::put('/edit_content/about/{about_type}/{id}', [About_controller::class, 'update']);
+    Route::delete('/delete_content/about/{about_type}/{id}', [About_controller::class, 'destroy']);
 
 // --------------------- ABOUT FORM (END) | HANDLING -------------------- //
 

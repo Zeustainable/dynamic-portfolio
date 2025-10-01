@@ -8,6 +8,9 @@
         <select id="filter-section" class="form-select mb-4">
             <option value="section-resume-header" selected>Resume Header</option>
             <option value="section-resume-body">Resume Body</option>
+            <option value="section-hobbies-interests">Hobbies & Interests</option>
+            <option value="section-educational-background">Educational Background</option>
+            <option value="section-awards-certifications">Awards & Certifications</option>
         </select>
         <select id="filter-status" class="form-select mb-4">
             <option value="#" selected>All Status</option>
@@ -16,7 +19,7 @@
         </select>
     </div>
 
-    <!-- =============================================== RESUME | HEADER SECTION =============================================== -->
+    <!-- ============================================ ABOUT | RESUME HEADER SECTION ============================================ -->
 
     <div id="section-resume-header" class="row">
         <div class="col-12">
@@ -108,7 +111,7 @@
         </div>
     </div>
 
-    <!-- Add New Resume Header | Modal -->
+    <!-- ADD NEW RESUME HEADER | MODAL -->
     <div class="modal fade" id="resumeHeaderAddModal" tabindex="-1" aria-labelledby="resumeHeaderAddModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content shadow border-0">
@@ -156,7 +159,7 @@
         </div>
     </div>
 
-    <!-- ================================================ RESUME | BODY SECTION ================================================ -->
+    <!-- ============================================= ABOUT | RESUME BODY SECTION ============================================= -->
 
     <div id="section-resume-body" class="row">
         <div class="col-12">
@@ -258,7 +261,7 @@
         </div>
     </div>
 
-    <!-- Add New Resume Body | Modal -->
+    <!-- ADD NEW RESUME BODY | MODAL -->
     <div class="modal fade" id="resumeBodyAddModal" tabindex="-1" aria-labelledby="resumeModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content shadow border-0">
@@ -358,6 +361,329 @@
                         <div class="mb-3">
                             <label class="form-label fw-semibold" for="content_data">Content Data</label>
                             <textarea class="form-control" name="content_data" id="content_data" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 mt-0">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-dark">Add Content</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= ABOUT | HOBBIES & INTERESTS SECTION ========================================= -->
+
+    <div id="section-hobbies-interests" class="row">
+        <div class="col-12">
+            <div class="card rounded shadow">
+                <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="h3 fw-bold">Hobbies & Interests</h6>
+                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#aboutHobbiesInterestsAddModal">
+                            <i class="bi bi-plus-lg"></i>
+                            <span class="ms-2 d-none d-sm-inline">Add New Content</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body card-body-custom p-0">
+                    <div class="table-responsive">
+                        <table class="table table-light table-striped text-center">
+                            <thead>
+                                <tr class="position-sticky top-0 w-100">
+                                    <th scope="col">#</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">File Name</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($hobbies_interests as $item)
+                                    @if($item->is_deleted === 0)
+                                        <tr>
+                                            <th scope="row">{{ $item->id }}</th>
+                                            <td class="text-ellipsis-custom">{{ $item->content_title }}</td>
+                                            <td class="text-ellipsis-custom">{{ $item->content_data }}</td>
+                                            <td>{{ $item->complete_file_name }}</td>
+                                            <td>
+                                                @if($item->content_status === 'hidden')
+                                                <span class="badge bg-secondary p-2 px-3 shadow-sm">
+                                                    Hidden <i class="bi bi-eye-slash-fill ms-2"></i>
+                                                </span>
+                                                @else
+                                                <span class="badge bg-success p-2 px-3 shadow-sm">
+                                                    Published <i class="bi bi-check-circle-fill ms-2"></i>
+                                                </span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center justify-content-center gap-2">
+                                                    <a href="/admin/about/hobbies-interests/{{ $item->id }}" class="btn bg-warning p-2 rounded">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                    </a>
+                                                    <form action="/delete_content/about/hobbies-interests/{{ $item->id }}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn text-white bg-danger p-2 rounded">
+                                                            <i class="bi bi-trash-fill"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD NEW HOBBIES AND INTERESTS | MODAL -->
+    <div class="modal fade" id="aboutHobbiesInterestsAddModal" tabindex="-1" aria-labelledby="aboutHobbiesInterestsAddModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow border-0">
+                <form action="/add_content/about/hobbies-interests" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-header bg-dark text-light">
+                        <h1 class="modal-title fs-5 fw-bold" id="aboutHobbiesInterestsAddModalLabel">Add New Content</h1>
+                    </div>
+                    <div class="modal-body modal-body-custom pb-0 mb-0">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_title">Content Title</label>
+                            <input type="text" class="form-control" id="content_title" name="content_title" placeholder="Enter Content Title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_data">Description</label>
+                            <textarea class="form-control" name="content_data" id="content_data" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="file">Insert File</label>
+                            <input type="file" class="form-control" id="file" name="file" placeholder="Insert File/Image" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                            <select class="form-select" name="content_status" id="content_status" required>
+                                <option value="#" selected disabled>Select Status</option>
+                                <option value="hidden">Hidden</option>
+                                <option value="published">Published</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 mt-0">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-dark">Add Content</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================== ABOUT | EDUCATIONAL BACKGROUND SECTION ======================================= -->
+
+    <div id="section-educational-background" class="row">
+        <div class="col-12">
+            <div class="card rounded shadow">
+                <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="h3 fw-bold">Educational Background</h6>
+                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#aboutEducationalBackgroundAddModal">
+                            <i class="bi bi-plus-lg"></i>
+                            <span class="ms-2 d-none d-sm-inline">Add New Content</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body card-body-custom p-0">
+                    <div class="table-responsive">
+                        <table class="table table-light table-striped text-center">
+                            <thead>
+                                <tr class="position-sticky top-0 w-100">
+                                    <th scope="col">#</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">File Name</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($educational_background as $item)
+                                    @if($item->is_deleted === 0)
+                                        <tr>
+                                            <th scope="row">{{ $item->id }}</th>
+                                            <td class="text-ellipsis-custom">{{ $item->content_title }}</td>
+                                            <td class="text-ellipsis-custom">{{ $item->content_data }}</td>
+                                            <td>{{ $item->complete_file_name }}</td>
+                                            <td>
+                                                @if($item->content_status === 'hidden')
+                                                <span class="badge bg-secondary p-2 px-3 shadow-sm">
+                                                    Hidden <i class="bi bi-eye-slash-fill ms-2"></i>
+                                                </span>
+                                                @else
+                                                <span class="badge bg-success p-2 px-3 shadow-sm">
+                                                    Published <i class="bi bi-check-circle-fill ms-2"></i>
+                                                </span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center justify-content-center gap-2">
+                                                    <a href="/admin/about/educational-background/{{ $item->id }}" class="btn bg-warning p-2 rounded">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                    </a>
+                                                    <form action="/delete_content/about/educational-background/{{ $item->id }}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn text-white bg-danger p-2 rounded">
+                                                            <i class="bi bi-trash-fill"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD NEW EDUCATIONAL BACKGROUND | MODAL -->
+    <div class="modal fade" id="aboutEducationalBackgroundAddModal" tabindex="-1" aria-labelledby="aboutEducationalBackgroundAddModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow border-0">
+                <form action="/add_content/about/educational-background" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-header bg-dark text-light">
+                        <h1 class="modal-title fs-5 fw-bold" id="aboutEducationalBackgroundAddModalLabel">Add New Content</h1>
+                    </div>
+                    <div class="modal-body modal-body-custom pb-0 mb-0">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_title">Content Title</label>
+                            <input type="text" class="form-control" id="content_title" name="content_title" placeholder="Enter Content Title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_data">Description</label>
+                            <textarea class="form-control" name="content_data" id="content_data" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="file">Insert File</label>
+                            <input type="file" class="form-control" id="file" name="file" placeholder="Insert File/Image" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                            <select class="form-select" name="content_status" id="content_status" required>
+                                <option value="#" selected disabled>Select Status</option>
+                                <option value="hidden">Hidden</option>
+                                <option value="published">Published</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 mt-0">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-dark">Add Content</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================= ABOUT | AWARDS & CERTIFICATIONS SECTION ======================================= -->
+
+    <div id="section-awards-certifications" class="row">
+        <div class="col-12">
+            <div class="card rounded shadow">
+                <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="h3 fw-bold">Awards & Certifications</h6>
+                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#aboutAwardsCertificationsAddModal">
+                            <i class="bi bi-plus-lg"></i>
+                            <span class="ms-2 d-none d-sm-inline">Add New Content</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body card-body-custom p-0">
+                    <div class="table-responsive">
+                        <table class="table table-light table-striped text-center">
+                            <thead>
+                                <tr class="position-sticky top-0 w-100">
+                                    <th scope="col">#</th>
+                                    <th scope="col">File Name</th>
+                                    <th scope="col">File Type</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($awards_certifications as $item)
+                                    @if($item->is_deleted === 0)
+                                        <tr>
+                                            <th scope="row">{{ $item->id }}</th>
+                                            <td>{{ $item->complete_file_name }}</td>
+                                            <td>{{ $item->file_type }}</td>
+                                            <td>
+                                                @if($item->content_status === 'hidden')
+                                                <span class="badge bg-secondary p-2 px-3 shadow-sm">
+                                                    Hidden <i class="bi bi-eye-slash-fill ms-2"></i>
+                                                </span>
+                                                @else
+                                                <span class="badge bg-success p-2 px-3 shadow-sm">
+                                                    Published <i class="bi bi-check-circle-fill ms-2"></i>
+                                                </span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center justify-content-center gap-2">
+                                                    <a href="/admin/about/awards-certifications/{{ $item->id }}" class="btn bg-warning p-2 rounded">
+                                                        <i class="bi bi-pencil-square"></i>
+                                                    </a>
+                                                    <form action="/delete_content/about/awards-certifications/{{ $item->id }}" method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn text-white bg-danger p-2 rounded">
+                                                            <i class="bi bi-trash-fill"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD NEW AWARDS & CERTIFICATIONS | MODAL -->
+    <div class="modal fade" id="aboutAwardsCertificationsAddModal" tabindex="-1" aria-labelledby="aboutAwardsCertificationsAddModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow border-0">
+                <form action="/add_content/about/awards-certifications" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-header bg-dark text-light">
+                        <h1 class="modal-title fs-5 fw-bold" id="aboutAwardsCertificationsAddModalLabel">Add New Content</h1>
+                    </div>
+                    <div class="modal-body modal-body-custom pb-0 mb-0">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="file">Insert File</label>
+                            <input type="file" class="form-control" id="file" name="file" placeholder="Insert File/Image" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                            <select class="form-select" name="content_status" id="content_status" required>
+                                <option value="#" selected disabled>Select Status</option>
+                                <option value="hidden">Hidden</option>
+                                <option value="published">Published</option>
+                            </select>
                         </div>
                     </div>
                     <div class="modal-footer border-0 pt-0 mt-0">

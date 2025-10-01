@@ -14,83 +14,6 @@ class Project_controller extends Controller
      */
     public function index()
     {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    // ======== Store a newly created resource in storage ======== //
-    public function store(Request $request, string $project_type) {
-        if($project_type == 'graphic-design'){
-            $rules = [
-                'applicant_name'        => ['required'],
-                'applicant_position'    => ['required'],
-                'content_data'          => ['required'],
-                'content_status'        => ['required'],
-            ];
-
-            // Validate inputs
-            $validateData = $request->validate($rules);
-
-            // Save to database
-            Project_gdesign_model::create($validateData);
-        } else if($project_type == 'web-design'){
-            $rules = [
-                'project_name'      => ['required'],
-                'project_url'       => ['required'],
-                'date_modified'     => ['required'],
-                'project_type'      => ['required'],
-                'file_size'         => ['required'],
-                'content_status'    => ['required'],
-            ];
-
-            // Validate inputs
-            $validateData = $request->validate($rules);
-
-            // Save to database
-            Project_wdesign_model::create($validateData);
-        } else if($project_type == 'web-development'){
-            $rules = [
-                'project_name'          => ['required'],
-                'project_url'           => ['required'],
-                'date_modified'         => ['required'],
-                'project_type'          => ['required'],
-                'file_size'             => ['required'],
-
-                'html_content'          => ['required'],
-                'css_content'           => ['required'],
-                'bootstrap_content'     => ['required'],
-                'javascript_content'    => ['required'],
-                'api_content'           => ['required'],
-                'github_content'        => ['required'],
-
-                'database_detail'       => [],
-                'mobile_detail'         => ['required'],
-                'interactive_detail'    => ['required'],
-                'system_detail'         => ['required'],
-                'framework_detail'      => [],
-
-                'content_status'        => ['required'],
-            ];
-
-            // Validate inputs
-            $validateData = $request->validate($rules);
-
-            // Save to database
-            Project_development_model::create($validateData);
-        }
-
-        return redirect('/admin/project')->with('success', 'New Data Has Been Added!');
-    }
-
-    // ======== Display all the resource in admin page ======== //
-    public function view() {
         $graphic_design = Project_gdesign_model::all();
         $web_design = Project_wdesign_model::all();
         $web_development = Project_development_model::all();
@@ -104,20 +27,211 @@ class Project_controller extends Controller
         ]);
     }
 
-    // ======== Display all the resource in public page ======== //
-    public function view_web_development() {
-        $web_development = Project_development_model::where('content_status', 'published')
-            ->where('is_deleted', 0)
-            ->get();
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request, string $project_type)
+    {
+        switch($project_type)
+        {
+            case 'graphic-design':
+            {
+                $rules = [
+                    'folder_type'       => ['required'],
+                    'file'              => ['required', 'file', 'mimes:jpg,jpeg,png,pdf,JPG,JPEG,PNG,PDF', 'max:102400'],
+                    'content_status'    => ['required']
+                ];
 
-        return view('/project/web_development', [
-            'title'             => 'Project',
-            'active'            => 'project',
-            'web_development'   => $web_development
+                $validated = $request->validate($rules);
+
+                // Handle file upload
+                $file = $request->file('file');
+
+                // Generate metadata
+                $complete_file_name = $file->getClientOriginalName();
+                $file_name          = pathinfo($complete_file_name, PATHINFO_FILENAME);
+                $file_type          = $file->getClientOriginalExtension();
+
+                // Correct target path (inside /public)
+                $specific_file_path = '';
+
+                switch($validated['folder_type'])
+                {
+                    case 'folder-one':
+                    {
+                        $specific_file_path = 'shs_projects';
+                        break;
+                    }
+                    case 'folder-two':
+                    {
+                        $specific_file_path = 'college_projects';
+                        break;
+                    }
+                    case 'folder-three':
+                    {
+                        $specific_file_path = 'itpc_organization';
+                        break;
+                    }
+                    case 'folder-four':
+                    {
+                        $specific_file_path = 'freelance_projects';
+                        break;
+                    }
+                }
+
+                $file_path = '/assets/img/public/content/project/graphic_design/'.$specific_file_path;
+
+                // Ensure the folder exists
+                if (!file_exists(public_path($file_path))) {
+                    mkdir(public_path($file_path), 0777, true);
+                }
+
+                $file->move(public_path($file_path), $complete_file_name);
+
+                // Save to DB
+                Project_gdesign_model::create([
+                    'folder_type'           => $validated['folder_type'],
+                    'complete_file_name'    => $complete_file_name,
+                    'file_name'             => $file_name,
+                    'file_type'             => $file_type,
+                    'file_path'             => "{$file_path}/{$complete_file_name}",
+                    'content_status'        => $validated['content_status'],
+                ]);
+
+                break;
+            }
+            case 'web-design':
+            {
+                $rules = [
+                    'project_name'      => ['required'],
+                    'project_url'       => ['required'],
+                    'date_modified'     => ['required'],
+                    'project_type'      => ['required'],
+                    'file_size'         => ['required'],
+                    'content_status'    => ['required'],
+                ];
+
+                // Validate inputs
+                $validateData = $request->validate($rules);
+
+                // Save to database
+                Project_wdesign_model::create($validateData);
+
+                break;
+            }
+            case 'web-development':
+            {
+                $rules = [
+                    'project_name'          => ['required'],
+                    'project_url'           => ['required'],
+                    'date_modified'         => ['required'],
+                    'project_type'          => ['required'],
+                    'file_size'             => ['required'],
+
+                    'html_content'          => ['required'],
+                    'css_content'           => ['required'],
+                    'bootstrap_content'     => ['required'],
+                    'javascript_content'    => ['required'],
+                    'api_content'           => ['required'],
+                    'github_content'        => ['required'],
+
+                    'database_detail'       => [],
+                    'mobile_detail'         => ['required'],
+                    'interactive_detail'    => ['required'],
+                    'system_detail'         => ['required'],
+                    'framework_detail'      => [],
+
+                    'content_status'        => ['required'],
+                ];
+
+                // Validate inputs
+                $validateData = $request->validate($rules);
+
+                // Save to database
+                Project_development_model::create($validateData);
+
+                break;
+            }
+        }
+
+        return redirect('/admin/project')->with('success', 'New Data Has Been Added!');
+    }
+
+    /**
+     * Display the graphic design resource.
+     */
+    public function show_graphic_design($folder_type)
+    {
+        $get_folder = ''; $data = ''; $title = '';
+
+        switch($folder_type)
+        {
+            case 'one':
+            {
+                $get_folder = 'folder_one';
+
+                $data = Project_gdesign_model::where('content_status', 'published')
+                    ->where('folder_type', 'folder-one')
+                    ->where('is_deleted', 0)
+                    ->get();
+                
+                $title = 'SHS Projects';
+
+                break;
+            }
+            case 'two':
+            {
+                $get_folder = 'folder_two';
+
+                $data = Project_gdesign_model::where('content_status', 'published')
+                    ->where('folder_type', 'folder-two')
+                    ->where('is_deleted', 0)
+                    ->get();
+                
+                $title = 'College Projects';
+
+                break;
+            }
+            case 'three':
+            {
+                $get_folder = 'folder_three';
+
+                $data = Project_gdesign_model::where('content_status', 'published')
+                    ->where('folder_type', 'folder-three')
+                    ->where('is_deleted', 0)
+                    ->get();
+                
+                $title = 'ITPC Organization';
+
+                break;
+            }
+            case 'four':
+            {
+                $get_folder = 'folder_four';
+
+                $data = Project_gdesign_model::where('content_status', 'published')
+                    ->where('folder_type', 'folder-four')
+                    ->where('is_deleted', 0)
+                    ->get();
+                
+                $title = 'Freelance Projects';
+
+                break;
+            }
+        }
+
+        return view('/project/graphic_design/'.$get_folder, [
+            'title'     => $title,
+            'active'    => 'project',
+            'data'      => $data
         ]);
     }
 
-    public function view_web_design() {
+    /**
+     * Display the web design resource.
+     */
+    public function show_web_design()
+    {
         $web_design = Project_wdesign_model::where('content_status', 'published')
             ->where('is_deleted', 0)
             ->get();
@@ -130,101 +244,131 @@ class Project_controller extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Display the web development resource.
      */
-    public function show(string $project_type, string $id) {
-        if($project_type == 'graphic-design'){
-            $data = Project_gdesign_model::findOrFail($id);
-            return view('/admin/edit_form', [
-                'title'     => 'Edit Project Graphic Design',
-                'active'    => 'admin_project',
-                'page_type' => $project_type,
-                'data'      => $data
-            ]);
-        } else if($project_type == 'web-design'){
-            $data = Project_wdesign_model::findOrFail($id);
-            return view('/admin/edit_form', [
-                'title'     => 'Edit Project Web Design',
-                'active'    => 'admin_project',
-                'page_type' => $project_type,
-                'data'      => $data
-            ]);
-        } else if($project_type == 'web-development'){
-            $data = Project_development_model::findOrFail($id);
-            return view('/admin/edit_form', [
-                'title'     => 'Edit Project Web Development',
-                'active'    => 'admin_project',
-                'page_type' => $project_type,
-                'data'      => $data
-            ]);
-        }
+    public function show_web_development()
+    {
+        $web_development = Project_development_model::where('content_status', 'published')
+            ->where('is_deleted', 0)
+            ->get();
+
+        return view('/project/web_development', [
+            'title'             => 'Project',
+            'active'            => 'project',
+            'web_development'   => $web_development
+        ]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id) {
-        //
+    public function edit(string $project_type, string $id)
+    {
+        $data = ''; $title = '';
+
+        switch($project_type)
+        {
+            case 'graphic-design':
+            {
+                $data = Project_gdesign_model::findOrFail($id);
+                $title = 'Project Graphic Design';
+                break;
+            }
+            case 'web-design':
+            {
+                $data = Project_wdesign_model::findOrFail($id);
+                $title = 'Project Web Design';
+                break;
+            }
+            case 'web-development':
+            {
+                $data = Project_development_model::findOrFail($id);
+                $title = 'Project Web Development';
+                break;
+            }
+        }
+
+        return view('/admin/edit_form', [
+            'title'     => 'Edit '.$title,
+            'active'    => 'admin_project',
+            'page_type' => $project_type,
+            'data'      => $data
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $project_type, string $id) {
-        if($project_type == 'graphic-design') {
-            $rules = [
-                'applicant_name'        => ['required'],
-                'applicant_position'    => ['required'],
-                'content_data'          => ['required'],
-                'content_status'        => ['required'],
-            ];
+    public function update(Request $request, string $project_type, string $id)
+    {
+        switch($project_type)
+        {
+            case 'graphic-design':
+            {
+                $rules = [
+                    'applicant_name'        => ['required'],
+                    'applicant_position'    => ['required'],
+                    'content_data'          => ['required'],
+                    'content_status'        => ['required'],
+                ];
 
-            // Validate inputs
-            $validateData = $request->validate($rules);
+                // Validate inputs
+                $validateData = $request->validate($rules);
 
-            $record = Project_gdesign_model::findOrFail($id);
-        } else if($project_type == 'web-design') {
-            $rules = [
-                'project_name'      => ['required'],
-                'project_url'       => ['required'],
-                'date_modified'     => ['required'],
-                'project_type'      => ['required'],
-                'file_size'         => ['required'],
-                'content_status'    => ['required'],
-            ];
+                $record = Project_gdesign_model::findOrFail($id);
 
-            // Validate inputs
-            $validateData = $request->validate($rules);
+                break;
+            }
+            case 'web-design':
+            {
+                $rules = [
+                    'project_name'      => ['required'],
+                    'project_url'       => ['required'],
+                    'date_modified'     => ['required'],
+                    'project_type'      => ['required'],
+                    'file_size'         => ['required'],
+                    'content_status'    => ['required'],
+                ];
 
-            $record = Project_wdesign_model::findOrFail($id);
-        } else if($project_type == 'web-development') {
-            $rules = [
-                'project_name'          => ['required'],
-                'project_url'           => ['required'],
-                'date_modified'         => ['required'],
-                'project_type'          => ['required'],
-                'file_size'             => ['required'],
+                // Validate inputs
+                $validateData = $request->validate($rules);
 
-                'html_content'          => ['required'],
-                'css_content'           => ['required'],
-                'bootstrap_content'     => ['required'],
-                'javascript_content'    => ['required'],
-                'api_content'           => ['required'],
-                'github_content'        => ['required'],
+                $record = Project_wdesign_model::findOrFail($id);
 
-                'database_detail'       => [],
-                'mobile_detail'         => ['required'],
-                'interactive_detail'    => ['required'],
-                'system_detail'         => ['required'],
-                'framework_detail'      => [],
+                break;
+            }
+            case 'web-development':
+            {
+                $rules = [
+                    'project_name'          => ['required'],
+                    'project_url'           => ['required'],
+                    'date_modified'         => ['required'],
+                    'project_type'          => ['required'],
+                    'file_size'             => ['required'],
 
-                'content_status'        => ['required'],
-            ];
+                    'html_content'          => ['required'],
+                    'css_content'           => ['required'],
+                    'bootstrap_content'     => ['required'],
+                    'javascript_content'    => ['required'],
+                    'api_content'           => ['required'],
+                    'github_content'        => ['required'],
 
-            // Validate inputs
-            $validateData = $request->validate($rules);
+                    'database_detail'       => [],
+                    'mobile_detail'         => ['required'],
+                    'interactive_detail'    => ['required'],
+                    'system_detail'         => ['required'],
+                    'framework_detail'      => [],
 
-            $record = Project_development_model::findOrFail($id);
+                    'content_status'        => ['required'],
+                ];
+
+                // Validate inputs
+                $validateData = $request->validate($rules);
+
+                $record = Project_development_model::findOrFail($id);
+                
+                break;
+            }
         }
 
         $record->update($validateData);
@@ -235,18 +379,28 @@ class Project_controller extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $project_type, string $id) {
-        if($project_type == 'graphic-design'){
-            $record = Project_gdesign_model::findOrFail($id);
-        } else if($project_type == 'web-design'){
-            $record = Project_wdesign_model::findOrFail($id);
-        } else if($project_type == 'web-development'){
-            $record = Project_development_model::findOrFail($id);
+    public function destroy(string $project_type, string $id)
+    {
+        switch($project_type)
+        {
+            case 'graphic-design':
+            {
+                $record = Project_gdesign_model::findOrFail($id);
+                break;
+            }
+            case 'web-design':
+            {
+                $record = Project_wdesign_model::findOrFail($id);
+                break;
+            }
+            case 'web-development':
+            {
+                $record = Project_development_model::findOrFail($id);
+                break;
+            }
         }
 
-        $record->update([
-                'is_deleted' => 1
-            ]);
+        $record->update([ 'is_deleted' => 1 ]);
 
         return redirect('/admin/project')->with('success', 'Data has been deleted!');
     }

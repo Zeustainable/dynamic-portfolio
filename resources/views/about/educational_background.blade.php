@@ -33,69 +33,24 @@
 
         <div class="content-section">
             <div class="row">
-
-                <!-- PRESCHOOL -->
-                <div class="col-md-4 mb-4"
-                    data-aos="fade-zoom-in"
-                    data-aos-easing="ease-in-back"
-                    data-aos-delay="300"
-                    data-aos-offset="0"
-                    data-aos-duration="1800">
-                    <div class="card">
-                        <img src="/assets/img/public/content/education/education-lta-icon.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">La Trinidad Academy</h5>
-                            <p class="card-text text-justify">
-                                I started my education at La Trinidad Academy, where I attended preschool. It was a time filled with 
-                                curiosity, learning through play, and building early social skills. This stage helped me become more 
-                                confident and prepared me for formal schooling. It played an important role in shaping my mindset 
-                                toward education and my eagerness to keep exploring new things.
-                            </p>
+                @foreach($educational_background as $item)
+                    <div class="col-md-4 mb-4"
+                        data-aos="fade-zoom-in"
+                        data-aos-easing="ease-in-back"
+                        data-aos-delay="300"
+                        data-aos-offset="0"
+                        data-aos-duration="1800">
+                        <div class="card">
+                            <img src="{{ $item->file_path }}" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ $item->content_title }}</h5>
+                                <p class="card-text text-justify">
+                                    {{ $item->content_data }}
+                                </p>
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                <!-- GRADE SCHOOL -->
-                <div class="col-md-4 mb-4"
-                    data-aos="fade-zoom-in"
-                    data-aos-easing="ease-in-back"
-                    data-aos-delay="300"
-                    data-aos-offset="0"
-                    data-aos-duration="2000">
-                    <div class="card">
-                        <img src="/assets/img/public/content/education/education-jgss-icon.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">Jesus Good Shepherd School</h5>
-                            <p class="card-text text-justify">
-                                I studied at Jesus Good Shepherd School for grade school, where I built a strong academic foundation. 
-                                During these years, I developed good study habits and discovered my interest in logic and creativity. 
-                                I also learned the value of discipline and responsibility, both in and out of the classroom—lessons 
-                                that helped guide me into higher education.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- JUNIOR HIGH SCHOOL - COLLEGE -->
-                <div class="col-md-4 mb-4"
-                    data-aos="fade-zoom-in"
-                    data-aos-easing="ease-in-back"
-                    data-aos-delay="300"
-                    data-aos-offset="0"
-                    data-aos-duration="2200">
-                    <div class="card">
-                        <img src="/assets/img/public/content/education/education-dlsud-icon.png" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <h5 class="card-title">De La Salle University - Dasmariñas</h5>
-                            <p class="card-text text-justify">
-                                From Junior High to College, I studied at De La Salle University - Dasmariñas. I took the CSS track in 
-                                Junior High and the STEM strand in Senior High. I graduated in July 2025 with a BS in Information 
-                                Technology, major in Web Development. These years shaped my skills in tech, programming, and 
-                                problem-solving—preparing me for a career in web development.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>

@@ -13,25 +13,25 @@ class Contact_controller extends Controller
      */
     public function index()
     {
-        //
+        $contact = Contact_page_model::all();
+        
+        return view('/admin/contact', [
+            'title'     => 'Contact',
+            'active'    => 'admin_contact',
+            'contact'   => $contact
+        ]);
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Store a newly created resource in storage.
      */
-    public function create()
-    {
-        //
-    }
-
-    // ======== Store a newly created resource in storage ======== //
     public function store(Request $request)
     {
         $rules = [
             'contact_name'        => ['required'],
             'contact_description' => ['required'],
             'contact_url'         => ['required'],
-            'file'                => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:102400'],
+            'file'              => ['required', 'file', 'mimes:jpg,jpeg,png,pdf,JPG,JPEG,PNG,PDF', 'max:102400'],
             'content_status'      => ['required']
         ];
 
@@ -71,20 +71,11 @@ class Contact_controller extends Controller
         return redirect('/admin/contact')->with('success', 'New Data Has Been Added!');
     }
 
-    // ======== Display all the resource in admin page ======== //
-    public function view()
+    /**
+     * Display the specified resource.
+     */
+    public function show()
     {
-        $contact = Contact_page_model::all();
-        
-        return view('/admin/contact', [
-            'title'     => 'Contact',
-            'active'    => 'admin_contact',
-            'contact'   => $contact
-        ]);
-    }
-
-    // ======== Display all the resource in public page ======== //
-    public function view_contact_public() {
         $contact = Contact_page_model::where('content_status', 'published')
             ->where('is_deleted', 0)
             ->get();
@@ -94,14 +85,6 @@ class Contact_controller extends Controller
             'active'    => 'contact',
             'contact'   => $contact
         ]);
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
     }
 
     /**
