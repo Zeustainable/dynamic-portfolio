@@ -45,15 +45,12 @@
                             <div class="card-footer">
                                 <span class="fs-custom fw-medium">{{ $item->complete_file_name }}</span><br/>
                                 <span class="fs-sub-custom text-secondary">
+                                    <span class="text-uppercase">
+                                        {{ $item->file_type }}
+                                    </span>
                                     @if($item->file_type == 'pdf' || $item->file_type == 'PDF')
-                                        <span class="text-uppercase">
-                                            {{ $item->file_type }}
-                                        </span>
                                         Document
                                     @else
-                                        <span class="text-uppercase">
-                                            {{ $item->file_type }}
-                                        </span>
                                         Image
                                     @endif
                                 </span>
@@ -74,10 +71,8 @@
                         <div class="d-flex align-items-center">
                             @if($item->file_type == 'pdf' || $item->file_type == 'PDF')
                                 <i class="bi bi-file-earmark-pdf-fill small me-2"></i>
-                            </small>
                             @else
                                 <i class="bi bi-image-fill small me-2"></i>
-                            </small>
                             @endif
                             <h1 class="modal-title small fw-bold mb-0" id="viewDetailsModal{{ $item->id }}Label">{{ $item->complete_file_name }}</h1>
                         </div>
@@ -96,23 +91,17 @@
                     </div>
                     <div class="modal-footer bg-light border-0 py-2">
                         <div class="d-flex justify-content-between align-items-center w-100">
-                            @if($item->file_type == 'pdf' || $item->file_type == 'PDF')
-                                <small class="text-muted">
+                            <small class="text-muted">
                                 <i class="bi bi-info-circle me-1"></i>
                                 <span class="text-uppercase">
                                     {{ $item->file_type }}
                                 </span>
-                                Document
+                                @if($item->file_type == 'pdf' || $item->file_type == 'PDF')
+                                    Document
+                                @else
+                                    Image
+                                @endif
                             </small>
-                            @else
-                                <small class="text-muted">
-                                <i class="bi bi-info-circle me-1"></i>
-                                <span class="text-uppercase">
-                                    {{ $item->file_type }}
-                                </span>
-                                Image
-                            </small>
-                            @endif
                             <button type="button" class="btn btn-outline-secondary btn-sm px-4" data-bs-dismiss="modal">
                                 <i class="bi bi-x-lg me-1"></i>Close
                             </button>

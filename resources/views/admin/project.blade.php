@@ -51,7 +51,16 @@
                                             <th scope="row">{{ $item->id }}</th>
                                             <td>{{ $item->folder_type }}</td>
                                             <td>{{ $item->complete_file_name }}</td>
-                                            <td>{{ $item->file_type }}</td>
+                                            <td>
+                                                <span class="text-uppercase">
+                                                        {{ $item->file_type }}
+                                                </span>
+                                                @if($item->file_type == 'pdf' || $item->file_type == 'PDF')
+                                                    Document
+                                                @else
+                                                    Image
+                                                @endif
+                                            </td>
                                             <td>
                                                 @if($item->content_status === 'hidden')
                                                 <span class="badge bg-secondary p-2 px-3 shadow-sm">
