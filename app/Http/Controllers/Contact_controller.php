@@ -110,7 +110,60 @@ class Contact_controller extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $rules = [
+            'contact_name'          => ['required'],
+            'contact_description'   => ['required'],
+            'contact_url'           => ['required'],
+            'file'                  => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf,JPG,JPEG,PNG,PDF', 'max:102400'],
+            'content_status'        => ['required']
+        ];
+
+        $validated = $request->validate($rules);
+
+        $record = Contact_page_model::findOrFail($id);
+
+        // Keep existing file details
+        $complete_file_name = $record->complete_file_name;
+        $file_name          = $record->file_name;
+        $file_type          = $record->file_type;
+        $file_path          = $record->file_path;
+
+        // If new file is uploaded
+        if ($request->hasFile('file')) {
+            $file = $request->file('file');
+
+            $complete_file_name = $file->getClientOriginalName();
+            $file_name          = pathinfo($complete_file_name, PATHINFO_FILENAME);
+            $file_type          = $file->getClientOriginalExtension();
+
+            $base_path = '/assets/img/public/content/contact';
+
+            if (!file_exists(public_path($base_path))) {
+                mkdir(public_path($base_path), 0777, true);
+            }
+
+            // Move new file
+            $file->move(public_path($base_path), $complete_file_name);
+
+            // Save full path with filename
+            $file_path = "{$base_path}/{$complete_file_name}";
+        }
+
+        // Final update payload (either new file or old one)
+        $validateData = [
+            'contact_name'          => $validated['contact_name'],
+            'contact_description'   => $validated['contact_description'],
+            'contact_url'           => $validated['contact_url'],
+            'complete_file_name'    => $complete_file_name,
+            'file_name'             => $file_name,
+            'file_type'             => $file_type,
+            'file_path'             => $file_path,
+            'content_status'        => $validated['content_status'],
+        ];
+
+        $record->update($validateData);
+
+        return redirect('/admin/contact')->with('success', 'Data Has Been Updated!');
     }
 
     /**
@@ -118,6 +171,9 @@ class Contact_controller extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $record = Contact_page_model::findOrFail($id);
+        $record->update([ 'is_deleted' => 1 ]);
+
+        return redirect('/admin/contact')->with('success', 'Data has been deleted!');
     }
 }
