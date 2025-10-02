@@ -17,12 +17,12 @@
                         </div>
                     </div>
                     <div class="card-body card-body-edit-custom">
-                        <div class="row mb-4">
-                            <div class="col-md-4">
+                        <div class="row mb-2">
+                            <div class="col-md-4 mb-2">
                                 <label class="form-label fw-semibold" for="header_text">Header Text</label>
                                 <input type="text" class="form-control" id="header_text" name="header_text" value="{{ $data->header_text }}" placeholder="Enter Header Text" required>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-4 mb-2">
                                 <label class="form-label fw-semibold" for="background_color">Background Color</label>
                                 <select class="form-select" name="background_color" id="background_color" required>
                                     <option {{ $data->background_color == 'bg-light' ? 'selected' : '' }} value="bg-light">White</option>
@@ -35,7 +35,7 @@
                                     <option {{ $data->background_color == 'bg-dark' ? 'selected' : '' }} value="bg-dark">Black</option>
                                 </select>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-4 mb-2">
                                 <label class="form-label fw-semibold" for="text_color">Text Color</label>
                                 <select class="form-select" name="text_color" id="text_color" required>
                                     <option {{ $data->text_color == 'text-light' ? 'selected' : '' }} value="text-light">White</option>

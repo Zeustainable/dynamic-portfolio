@@ -10,14 +10,31 @@ class Resume_header_model extends Model
     public $timestamps = false;
 
     // DATABASE TABLE
-    protected $table = 'resume_header_table';
+    protected $table = 'resume_header_table_copy';
     
     // MASS ASSIGNMENT
     protected $fillable = [
-        'content_category',
-        'content_title',
-        'content_url',
-        'content_status',
-        'is_deleted'
+        'applicant_name',
+        'applicant_objective',
+        
+        'icon_slot_one',
+        'title_slot_one',
+        'url_slot_one',
+
+        'icon_slot_two',
+        'title_slot_two',
+        'url_slot_two',
+
+        'icon_slot_three',
+        'title_slot_three',
+        'url_slot_three',
+
+        'icon_slot_four',
+        'title_slot_four',
+        'url_slot_four',
+
+        'location_url',
+        'location_embed',
+        'location_description'
     ];
 }

@@ -23,141 +23,240 @@
 
     <div id="section-resume-header" class="row">
         <div class="col-12">
-            <div class="card rounded shadow">
-                <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
-                    <div class="d-flex justify-content-between">
-                        <h6 class="h3 fw-bold">Resume Header</h6>
-                        <button type="button" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#resumeHeaderAddModal">
-                            <i class="bi bi-plus-lg"></i>
-                            <span class="ms-2 d-none d-sm-inline">Add New Content</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="card-body card-body-custom p-0">
-                    <div class="table-responsive">
-                        <table class="table table-light table-striped text-center">
-                            <thead>
-                                <tr class="position-sticky top-0 w-100">
-                                    <th scope="col">#</th>
-                                    <th scope="col">Category</th>
-                                    <th scope="col">Title</th>
-                                    <th scope="col">Url</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($resume_header as $item)
-                                    @if($item->is_deleted === 0)
-                                        <tr>
-                                            <th scope="row">{{ $item->id }}</th>
-                                            <td>
-                                                @switch($item->content_category)
-                                                    @case('A')
-                                                        Applicant Name
-                                                        @break
-                                                    @case('B')
-                                                        Email Address
-                                                        @break
-                                                    @case('C')
-                                                        Phone Number
-                                                        @break
-                                                    @case('D')
-                                                        LinkedIn
-                                                        @break
-                                                    @case('E')
-                                                        GitHub
-                                                        @break
-                                                    @case('F')
-                                                        Objective
-                                                        @break
-                                                @endswitch
-                                            </td>
-                                            <td>{{ $item->content_title }}</td>
-                                            <td class="text-ellipsis-custom">{{ $item->content_url }}</td>
-                                            <td>
-                                                @if($item->content_status === 'hidden')
-                                                <span class="badge bg-secondary p-2 px-3 shadow-sm">
-                                                    Hidden <i class="bi bi-eye-slash-fill ms-2"></i>
-                                                </span>
-                                                @else
-                                                <span class="badge bg-success p-2 px-3 shadow-sm">
-                                                    Published <i class="bi bi-check-circle-fill ms-2"></i>
-                                                </span>
-                                                @endif
-                                            </td>
-                                            <td>
-                                                <div class="d-flex align-items-center justify-content-center gap-2">
-                                                    <a href="/admin/about/header/{{ $item->id }}" class="btn bg-warning p-2 rounded">
-                                                        <i class="bi bi-pencil-square"></i>
-                                                    </a>
-                                                    <form action="/delete_content/about/header/{{ $item->id }}" method="POST">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="btn text-white bg-danger p-2 rounded">
-                                                            <i class="bi bi-trash-fill"></i>
-                                                        </button>
-                                                    </form>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    @endif
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ADD NEW RESUME HEADER | MODAL -->
-    <div class="modal fade" id="resumeHeaderAddModal" tabindex="-1" aria-labelledby="resumeHeaderAddModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content shadow border-0">
-                <form action="/add_content/about/header" method="POST">
+            <div class="card round shadow">
+                <form action="/edit_content/about/header/1" method="POST">
                     @csrf
-                    <div class="modal-header bg-dark text-light">
-                        <h1 class="modal-title fs-5 fw-bold" id="resumeHeaderAddModalLabel">Add Resume Content</h1>
-                    </div>
-                    <div class="modal-body modal-body-custom pb-0 mb-0">
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold" for="content_category">Content Category</label>
-                            <select class="form-select" name="content_category" id="content_category" required>
-                                <option value="#" selected disabled>Select Category</option>
-                                <option value="A">Applicant Name</option>
-                                <option value="B">Email Address</option>
-                                <option value="C">Phone Number</option>
-                                <option value="D">LinkedIn</option>
-                                <option value="E">GitHub</option>
-                                <option value="F">Objective</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold" for="content_title_one">Content Title</label>
-                            <input type="text" class="form-control" id="content_title_one" name="content_title" placeholder="Enter Content Title" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold" for="content_url">URL Link</label>
-                            <input type="text" class="form-control" id="content_url" name="content_url" placeholder="Enter URL Link">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold" for="content_status">Content Status</label>
-                            <select class="form-select" name="content_status" id="content_status" required>
-                                <option value="#" selected disabled>Select Status</option>
-                                <option value="hidden">Hidden</option>
-                                <option value="published">Published</option>
-                            </select>
+                    @method('PUT')
+                    <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="h3 fw-bold">Resume Header</h6>
+                            <button type="submit" class="btn btn-light mb-2">
+                                <i class="bi bi-arrow-repeat"></i>
+                                <span class="ms-2 d-none d-sm-inline">Update Page</span>
+                            </button>
                         </div>
                     </div>
-                    <div class="modal-footer border-0 pt-0 mt-0">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-dark">Add Content</button>
-                    </div>
+                    @foreach($resume_header as $item)
+                        <div class="card-body card-body-custom">
+                            <div class="row mb-1">
+                                <div class="col-md-6 mb-2">
+                                    <div class="card">
+                                        <div class="card-header bg-dark text-white d-flex align-items-center">
+                                            <label class="form-label fw-bold fs-6 pt-2"><i class="bi bi-person-fill me-2"></i>Applicant Information</label>
+                                        </div>
+                                        <div class="card-body shadow-sm">
+                                            <div class="row">
+                                                <div class="col-12 col-md-6 w-100">
+                                                    <label class="form-label fw-semibold" for="applicant_name"><i class="bi bi-caret-right-fill me-2"></i>Applicant Name</label>
+                                                    <input type="text" class="form-control" id="applicant_name" name="applicant_name" value="{{ $item->applicant_name }}" placeholder="Enter Applicant Name" required>
+
+                                                    <label class="form-label fw-semibold mt-2" for="applicant_objective"><i class="bi bi-paperclip me-2"></i>Applicant Objective</label>
+                                                    <textarea class="form-control" id="applicant_objective" name="applicant_objective"
+                                                        style="min-height: 190px;" required>{{ $item->applicant_objective }}</textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header bg-dark text-white d-flex align-items-center">
+                                            <label class="form-label fw-bold fs-6 pt-2"><i class="bi bi-geo-alt-fill me-2"></i>Applicant Location</label>
+                                        </div>
+                                        <div class="card-body shadow-sm">
+                                            <div class="row">
+                                                <div class="col-12 col-md-6 w-100">
+                                                    <label class="form-label fw-semibold" for="location_url"><i class="bi bi-caret-right-fill me-2"></i>Location URL (Google Maps)</label>
+                                                    <input type="text" class="form-control" id="location_url" name="location_url" value="{{ $item->location_url }}" placeholder="Enter Location URL" required>
+
+                                                    <label class="form-label fw-semibold mt-2" for="location_embed"><i class="bi bi-code-slash me-2"></i>Embed URL (Google Maps)</label>
+                                                    <input type="text" class="form-control" id="location_embed" name="location_embed" value="{{ $item->location_embed }}" placeholder="Enter Embedded URL" required>
+
+                                                    <label class="form-label fw-semibold mt-2" for="location_description"><i class="bi bi-paperclip me-2"></i>Location Description</label>
+                                                    <textarea class="form-control" id="location_description" name="location_description"
+                                                        style="min-height: 112px;" required>{{ $item->location_description }}</textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mt-2">
+                                    <div class="card">
+                                        <div class="card-header bg-dark text-white d-flex align-items-center">
+                                            <input type="checkbox" class="form-check-input me-3" id="disable_slot_one" style="width: 20px; height: 20px; cursor: pointer;">
+                                            <label for="disable_slot_one" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot One</label>
+                                        </div>
+                                        <div class="card-body shadow-sm">
+                                            <div class="row">
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="icon_slot_one"><i class="bi bi-image me-2"></i>Icon</label>
+                                                    <input type="text" class="form-control" id="icon_slot_one" name="icon_slot_one" value="{{ $item->icon_slot_one }}" placeholder="Enter Icon">
+                                                </div>
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="title_slot_one"><i class="bi bi-info-circle me-2"></i>Title</label>
+                                                    <input type="text" class="form-control" id="title_slot_one" name="title_slot_one" value="{{ $item->title_slot_one }}" placeholder="Enter Title">
+                                                </div>
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2 w-100">
+                                                    <label class="form-label fw-semibold" for="url_slot_one"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                                    <input type="text" class="form-control" id="url_slot_one" name="url_slot_one" value="{{ $item->url_slot_one }}" placeholder="Enter URL">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-2">
+                                    <div class="card">
+                                        <div class="card-header bg-dark text-white d-flex align-items-center">
+                                            <input type="checkbox" class="form-check-input me-3" id="disable_slot_two" style="width: 20px; height: 20px; cursor: pointer;">
+                                            <label for="disable_slot_two" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot Two</label>
+                                        </div>
+                                        <div class="card-body shadow-sm">
+                                            <div class="row">
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="icon_slot_two"><i class="bi bi-image me-2"></i>Icon</label>
+                                                    <input type="text" class="form-control" id="icon_slot_two" name="icon_slot_two" value="{{ $item->icon_slot_two }}" placeholder="Enter Icon">
+                                                </div>
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="title_slot_two"><i class="bi bi-info-circle me-2"></i>Title</label>
+                                                    <input type="text" class="form-control" id="title_slot_two" name="title_slot_two" value="{{ $item->title_slot_two }}" placeholder="Enter Title">
+                                                </div>
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2 w-100">
+                                                    <label class="form-label fw-semibold" for="url_slot_two"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                                    <input type="text" class="form-control" id="url_slot_two" name="url_slot_two" value="{{ $item->url_slot_two }}" placeholder="Enter URL">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-4">
+                                    <div class="card">
+                                        <div class="card-header bg-dark text-white d-flex align-items-center">
+                                            <input type="checkbox" class="form-check-input me-3" id="disable_slot_three" style="width: 20px; height: 20px; cursor: pointer;">
+                                            <label for="disable_slot_three" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot Three</label>
+                                        </div>
+                                        <div class="card-body shadow-sm">
+                                            <div class="row">
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="icon_slot_three"><i class="bi bi-image me-2"></i>Icon</label>
+                                                    <input type="text" class="form-control" id="icon_slot_three" name="icon_slot_three" value="{{ $item->icon_slot_three }}" placeholder="Enter Icon">
+                                                </div>
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="title_slot_three"><i class="bi bi-info-circle me-2"></i>Title</label>
+                                                    <input type="text" class="form-control" id="title_slot_three" name="title_slot_three" value="{{ $item->title_slot_three }}" placeholder="Enter Title">
+                                                </div>
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2 w-100">
+                                                    <label class="form-label fw-semibold" for="url_slot_three"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                                    <input type="text" class="form-control" id="url_slot_three" name="url_slot_three" value="{{ $item->url_slot_three }}" placeholder="Enter URL">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-4">
+                                    <div class="card">
+                                        <div class="card-header bg-dark text-white d-flex align-items-center">
+                                            <input type="checkbox" class="form-check-input me-3" id="disable_slot_four" style="width: 20px; height: 20px; cursor: pointer;">
+                                            <label for="disable_slot_four" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot Four</label>
+                                        </div>
+                                        <div class="card-body shadow-sm">
+                                            <div class="row">
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="icon_slot_four"><i class="bi bi-image me-2"></i>Icon</label>
+                                                    <input type="text" class="form-control" id="icon_slot_four" name="icon_slot_four" value="{{ $item->icon_slot_four }}" placeholder="Enter Icon">
+                                                </div>
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="title_slot_four"><i class="bi bi-info-circle me-2"></i>Title</label>
+                                                    <input type="text" class="form-control" id="title_slot_four" name="title_slot_four" value="{{ $item->title_slot_four }}" placeholder="Enter Title">
+                                                </div>
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2 w-100">
+                                                    <label class="form-label fw-semibold" for="url_slot_four"><i class="bi bi-link-45deg me-2"></i>URL</label>
+                                                    <input type="text" class="form-control" id="url_slot_four" name="url_slot_four" value="{{ $item->url_slot_four }}" placeholder="Enter URL">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
                 </form>
             </div>
         </div>
     </div>
+
+    <script>
+        function initSlot(slot, iconVal, titleVal, urlVal) {
+            const checkbox = document.getElementById(`disable_slot_${slot}`);
+            const iconInput = document.getElementById(`icon_slot_${slot}`);
+            const titleInput = document.getElementById(`title_slot_${slot}`);
+            const urlInput = document.getElementById(`url_slot_${slot}`);
+
+            // Initial state
+            if (iconInput.value && urlInput.value) {
+                checkbox.checked = true;
+
+                iconInput.readOnly = false;
+                titleInput.readOnly = false;
+                urlInput.readOnly = false;
+
+                iconInput.required = true;
+                titleInput.required = true;
+                urlInput.required = true;
+            } else {
+                checkbox.checked = false;
+
+                iconInput.value = '';
+                titleInput.value = '';
+                urlInput.value = '';
+
+                iconInput.readOnly = true;
+                titleInput.readOnly = true;
+                urlInput.readOnly = true;
+
+                iconInput.required = false;
+                titleInput.required = false;
+                urlInput.required = false;
+            }
+
+            // Toggle event
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    iconInput.readOnly = false;
+                    titleInput.readOnly = false;
+                    urlInput.readOnly = false;
+
+                    iconInput.required = true;
+                    titleInput.required = true;
+                    urlInput.required = true;
+
+                    iconInput.value = iconVal;
+                    titleInput.value = titleVal;
+                    urlInput.value = urlVal;
+                } else {
+                    iconInput.value = '';
+                    titleInput.value = '';
+                    urlInput.value = '';
+
+                    iconInput.readOnly = true;
+                    titleInput.readOnly = true;
+                    urlInput.readOnly = true;
+
+                    iconInput.required = false;
+                    titleInput.required = false;
+                    urlInput.required = false;
+                }
+            });
+        }
+
+        // Initialize all slots
+        initSlot("one",   "{{ $item->icon_slot_one }}", "{{ $item->title_slot_one }}", "{{ $item->url_slot_one }}");
+        initSlot("two",   "{{ $item->icon_slot_two }}", "{{ $item->title_slot_two }}", "{{ $item->url_slot_two }}");
+        initSlot("three", "{{ $item->icon_slot_three }}", "{{ $item->title_slot_three }}", "{{ $item->url_slot_three }}");
+        initSlot("four",  "{{ $item->icon_slot_four }}", "{{ $item->title_slot_four }}", "{{ $item->url_slot_four }}");
+    </script>
 
     <!-- ============================================= ABOUT | RESUME BODY SECTION ============================================= -->
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Models\Contact_page_model;
+use App\Models\Resume_header_model;
 
 class Contact_controller extends Controller
 {
@@ -80,10 +81,13 @@ class Contact_controller extends Controller
             ->where('is_deleted', 0)
             ->get();
 
+        $location = Resume_header_model::all();
+
         return view('/home/contact', [
             'title'     => 'Contact',
             'active'    => 'contact',
-            'contact'   => $contact
+            'contact'   => $contact,
+            'location'  => $location
         ]);
     }
 

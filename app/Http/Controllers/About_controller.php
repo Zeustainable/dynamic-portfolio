@@ -231,9 +231,7 @@ class About_controller extends Controller
      */
     public function show_resume()
     {
-        $resume_header = Resume_header_model::where('content_status', 'published')
-            ->where('is_deleted', 0)
-            ->get();
+        $resume_header = Resume_header_model::all();
 
         $resume_body = Resume_body_model::where('content_status', 'published')
             ->where('is_deleted', 0)
@@ -359,10 +357,28 @@ class About_controller extends Controller
             case 'header':
             {
                 $rules = [
-                    'content_category' => ['required'],
-                    'content_title'      => ['required'],
-                    'content_url'     => ['required'],
-                    'content_status'   => ['required'],
+                    'applicant_name'        => ['required'],
+                    'applicant_objective'   => ['required'],
+        
+                    'icon_slot_one'         => ['nullable'],
+                    'title_slot_one'        => ['nullable'],
+                    'url_slot_one'          => ['nullable'],
+
+                    'icon_slot_two'         => ['nullable'],
+                    'title_slot_two'        => ['nullable'],
+                    'url_slot_two'          => ['nullable'],
+
+                    'icon_slot_three'       => ['nullable'],
+                    'title_slot_three'      => ['nullable'],
+                    'url_slot_three'        => ['nullable'],
+
+                    'icon_slot_four'        => ['nullable'],
+                    'title_slot_four'       => ['nullable'],
+                    'url_slot_four'         => ['nullable'],
+
+                    'location_url'          => ['required'],
+                    'location_embed'        => ['required'],
+                    'location_description'  => ['required'],
                 ];
 
                 // Validate inputs

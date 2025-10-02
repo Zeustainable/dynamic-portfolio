@@ -56,32 +56,22 @@
                         <div class="container print-start my-4">
                             <div class="text-center mb-3">
                                 @foreach($resume_header as $item)
-                                    @if($item->content_category == 'A')
-                                        <h1 class="text-uppercase fs-3 fw-bolder">{{ $item->content_title }}</h1>
-                                    @endif
+                                    <h1 class="text-uppercase fs-3 fw-bolder">{{ $item->applicant_name }}</h1>
+                                    <div class="d-flex justify-content-center gap-3 gap-md-5 flex-wrap contact-links">
+                                        <a class="text-decoration-none text-dark" href="mailto:{{ $item->url_slot_one }}">
+                                            <i class="bi bi-{{ $item->icon_slot_one }} text-primary"></i> {{ $item->title_slot_one }}
+                                        </a>
+                                        <a class="text-decoration-none text-dark" href="tel:{{ $item->url_slot_two }}">
+                                            <i class="bi bi-{{ $item->icon_slot_two }} text-primary"></i> {{ $item->title_slot_two }}
+                                        </a>
+                                        <a class="text-decoration-none text-dark" href="{{ $item->url_slot_three }}" target="_blank">
+                                            <i class="bi bi-{{ $item->icon_slot_three }} text-primary"></i> {{ $item->title_slot_three }}
+                                        </a>
+                                        <a class="text-decoration-none text-dark" href="{{ $item->url_slot_four }}" target="_blank">
+                                            <i class="bi bi-{{ $item->icon_slot_four }} text-primary"></i> {{ $item->title_slot_four }}
+                                        </a>
+                                    </div>
                                 @endforeach
-
-                                <div class="d-flex justify-content-center gap-3 gap-md-5 flex-wrap contact-links">
-                                    @foreach($resume_header as $item)
-                                        @if($item->content_category == 'B')
-                                            <a class="text-decoration-none text-dark" href="mailto:{{ $item->content_url }}">
-                                                <i class="bi bi-envelope-fill text-primary"></i> {{ $item->content_title }}
-                                            </a>
-                                        @elseif($item->content_category == 'C')
-                                            <a class="text-decoration-none text-dark" href="tel:{{ $item->content_url }}">
-                                                <i class="bi bi-telephone-fill text-primary"></i> {{ $item->content_title }}
-                                            </a>
-                                        @elseif($item->content_category == 'D')
-                                            <a class="text-decoration-none text-dark" href="{{ $item->content_url }}" target="_blank">
-                                                <i class="bi bi-linkedin text-primary"></i> {{ $item->content_title }}
-                                            </a>
-                                        @elseif($item->content_category == 'E')
-                                            <a class="text-decoration-none text-dark" href="{{ $item->content_url }}" target="_blank">
-                                                <i class="bi bi-github text-primary"></i> {{ $item->content_title }}
-                                            </a>
-                                        @endif
-                                    @endforeach
-                                </div>
                             </div>
 
                             <div class="container px-2 px-md-5">
@@ -89,11 +79,7 @@
                                 <hr class="hr-custom bg-dark opacity-100 rounded mt-1 mb-3" style="height: 3px;">
                                 <div class="mb-4">
                                     @foreach($resume_header as $item)
-                                        @if($item->content_category == 'F')
-                                            <p>
-                                                {{ $item->content_url }}
-                                            </p>
-                                        @endif
+                                        <p>{{ $item->applicant_objective }}</p>
                                     @endforeach
                                 </div>
 
