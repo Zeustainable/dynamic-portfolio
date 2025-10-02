@@ -302,45 +302,38 @@ class About_controller extends Controller
 
         switch($about_type)
         {
-            case 'header':
-            {
-                $data = Resume_header_model::findOrFail($id);
-                $title = 'Edit Resume Header';
-
-                break;
-            }
             case 'body':
             {
                 $data = Resume_body_model::findOrFail($id);
-                $title = 'Edit Resume Body';
+                $title = 'Resume Body';
 
                 break;
             }
             case 'hobbies-interests':
             {
                 $data = About_hobbies_interests_model::findOrFail($id);
-                $title = 'Edit Hobbies & Interests';
+                $title = 'Hobbies & Interests';
 
                 break;
             }
             case 'educational-background':
             {
                 $data = About_educational_background_model::findOrFail($id);
-                $title = 'Edit Educational Background';
+                $title = 'Educational Background';
 
                 break;
             }
             case 'awards-certifications':
             {
                 $data = About_awards_certifications_model::findOrFail($id);
-                $title = 'Edit Awards & Certifications';
+                $title = 'Awards & Certifications';
 
                 break;
             }
         }
 
         return view('/admin/edit_form', [
-            'title'     => $title,
+            'title'     => 'Edit '.$title,
             'active'    => 'admin_about',
             'page_type' => $about_type,
             'data'      => $data

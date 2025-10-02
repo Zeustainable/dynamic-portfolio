@@ -47,7 +47,7 @@ class Contact_controller extends Controller
         $file_type          = $file->getClientOriginalExtension();
 
         // Correct target path (inside /public)
-        $file_path = 'assets/img/public/content/contact';
+        $file_path = '/assets/img/public/content/contact';
 
         // Ensure the folder exists
         if (!file_exists(public_path($file_path))) {
@@ -96,7 +96,13 @@ class Contact_controller extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $data = Contact_page_model::findOrFail($id);
+
+        return view('/admin/edit_form', [
+            'title'     => 'Edit Contact Page',
+            'active'    => 'admin_contact',
+            'data'      => $data
+        ]);
     }
 
     /**

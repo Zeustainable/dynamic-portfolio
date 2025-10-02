@@ -74,10 +74,10 @@
                                             </td>
                                             <td>
                                                 <div class="d-flex align-items-center justify-content-center gap-2">
-                                                    <a href="/admin/about/awards-certifications/{{ $item->id }}" class="btn bg-warning p-2 rounded">
+                                                    <a href="/admin/project/graphic-design/{{ $item->id }}" class="btn bg-warning p-2 rounded">
                                                         <i class="bi bi-pencil-square"></i>
                                                     </a>
-                                                    <form action="/delete_content/about/awards-certifications/{{ $item->id }}" method="POST">
+                                                    <form action="/delete_content/project/graphic-design/{{ $item->id }}" method="POST">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn text-white bg-danger p-2 rounded">

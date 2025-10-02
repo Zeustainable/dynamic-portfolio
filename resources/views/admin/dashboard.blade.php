@@ -7,7 +7,7 @@
                 <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
                     <h6 class="h3 fw-bold">Dashboard Page</h6>
                 </div>
-                <div class="card-body card-body-custom">
+                <div class="card-body card-body-admin-custom">
                     <div class="row">
                         <div class="col-12">
 

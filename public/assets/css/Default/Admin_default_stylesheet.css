@@ -168,10 +168,16 @@ body {
     max-height: 64vh;
 }
 
-.card-body-edit-custom {
+.card-body-admin-custom {
     overflow-y: auto;
     min-height: 72.3vh;
     max-height: 72.3vh;
+}
+
+.card-body-edit-custom {
+    overflow-y: auto;
+    min-height: 62.8vh;
+    max-height: 62.8vh;
 }
 
 .table-responsive {

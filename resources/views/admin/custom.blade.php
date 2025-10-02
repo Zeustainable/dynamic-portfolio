@@ -16,7 +16,7 @@
                             </button>
                         </div>
                     </div>
-                    <div class="card-body card-body-edit-custom">
+                    <div class="card-body card-body-admin-custom">
                         <div class="row mb-2">
                             <div class="col-md-4 mb-2">
                                 <label class="form-label fw-semibold" for="header_text">Header Text</label>

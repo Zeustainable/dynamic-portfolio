@@ -27,7 +27,7 @@
                 <form action="/edit_content/about/header/1" method="POST">
                     @csrf
                     @method('PUT')
-                    <div class="card-header bg-dark text-light ps-4 py-3 pb-2">
+                    <div class="card-header rounded-top bg-dark text-light ps-4 py-3 pb-2">
                         <div class="d-flex justify-content-between">
                             <h6 class="h3 fw-bold">Resume Header</h6>
                             <button type="submit" class="btn btn-light mb-2">

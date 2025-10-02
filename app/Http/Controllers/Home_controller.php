@@ -136,21 +136,21 @@ class Home_controller extends Controller
             case 'hero':
             {
                 $data = Home_hero_model::findOrFail($id);
-                $title = 'Home Hero';
+                $title = 'Hero';
 
                 break;
             }
             case 'technical-skill':
             {
                 $data = Home_technical_model::findOrFail($id);
-                $title = 'Home Technical Skills';
+                $title = 'Technical Skills';
 
                 break;
             }
             case 'tool-technology':
             {
                 $data = Home_tool_model::findOrFail($id);
-                $title = 'Home Tools and Technologies';
+                $title = 'Tools and Technologies';
 
                 break;
             }
