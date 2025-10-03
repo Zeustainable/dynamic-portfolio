@@ -17,7 +17,7 @@ class Home_hero_model extends Model
         'applicant_name',
         'applicant_position',
         'content_data',
-        'content_status',
-        'is_deleted'
+        'complete_file_name',
+        'file_path'
     ];
 }

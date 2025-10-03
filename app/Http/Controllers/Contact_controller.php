@@ -110,6 +110,8 @@ class Contact_controller extends Controller
      */
     public function update(Request $request, string $id)
     {
+        $record = Contact_page_model::findOrFail($id);
+
         $rules = [
             'contact_name'          => ['required'],
             'contact_description'   => ['required'],
@@ -119,8 +121,6 @@ class Contact_controller extends Controller
         ];
 
         $validated = $request->validate($rules);
-
-        $record = Contact_page_model::findOrFail($id);
 
         // Keep existing file details
         $complete_file_name = $record->complete_file_name;

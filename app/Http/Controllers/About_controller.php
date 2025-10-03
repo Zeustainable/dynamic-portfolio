@@ -41,23 +41,6 @@ class About_controller extends Controller
     {
         switch($about_type)
         {
-            case 'header':
-            {
-                $rules = [
-                    'content_category' => ['required'],
-                    'content_status'   => ['required'],
-                    'content_title'   => ['required'],
-                    'content_url'   => ['required'],
-                ];
-
-                // Validate inputs
-                $validateData = $request->validate($rules);
-
-                // Save to database
-                Resume_header_model::create($validateData);
-
-                break;
-            }
             case 'body':
             {
                 $rules = [
@@ -126,7 +109,7 @@ class About_controller extends Controller
                 $complete_file_name = $file->getClientOriginalName();
 
                 // Correct target path (inside /public)
-                $file_path = 'assets/img/public/content/about/hobbies_interest';
+                $file_path = '/assets/img/public/content/about/hobbies_interest';
 
                 if (!file_exists(public_path($file_path))) {
                     mkdir(public_path($file_path), 0777, true);
@@ -163,7 +146,7 @@ class About_controller extends Controller
                 $complete_file_name = $file->getClientOriginalName();
 
                 // Correct target path (inside /public)
-                $file_path = 'assets/img/public/content/about/educational_background';
+                $file_path = '/assets/img/public/content/about/educational_background';
 
                 if (!file_exists(public_path($file_path))) {
                     mkdir(public_path($file_path), 0777, true);
@@ -200,7 +183,7 @@ class About_controller extends Controller
                 $file_type          = $file->getClientOriginalExtension();
 
                 // Correct target path (inside /public)
-                $file_path = 'assets/img/public/content/about/awards_certifications';
+                $file_path = '/assets/img/public/content/about/awards_certifications';
 
                 // Ensure the folder exists
                 if (!file_exists(public_path($file_path))) {
@@ -349,6 +332,8 @@ class About_controller extends Controller
         {
             case 'header':
             {
+                $record = Resume_header_model::findOrFail($id);
+
                 $rules = [
                     'applicant_name'        => ['required'],
                     'applicant_objective'   => ['required'],
@@ -377,12 +362,12 @@ class About_controller extends Controller
                 // Validate inputs
                 $validateData = $request->validate($rules);
 
-                $record = Resume_header_model::findOrFail($id);
-
                 break;
             }
             case 'body':
             {
+                $record = Resume_body_model::findOrFail($id);
+
                 $rules = [
                     'content_category' => ['required'],
                     'format_type'      => ['required'],
@@ -426,59 +411,142 @@ class About_controller extends Controller
                 // Validate inputs
                 $validateData = $request->validate($rules);
 
-                $record = Resume_body_model::findOrFail($id);
-
                 break;
             }
             case 'hobbies-interests':
             {
+                $record = About_hobbies_interests_model::findOrFail($id);
+
                 $rules = [
                     'content_title'         => ['required'],
                     'content_data'          => ['required'],
-                    'complete_file_name'    => ['required'],
-                    'file_path'             => ['required'],
+                    'file'                  => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf,JPG,JPEG,PNG,PDF', 'max:102400'],
                     'content_status'        => ['required']
                 ];
 
-                // Validate inputs
-                $validateData = $request->validate($rules);
+                $validated = $request->validate($rules);
 
-                $record = About_hobbies_interests_model::findOrFail($id);
+                // Keep existing file details
+                $complete_file_name = $record->complete_file_name;
+                $file_path          = $record->file_path;
+
+                // If new file is uploaded
+                if ($request->hasFile('file')) {
+                    $file = $request->file('file');
+
+                    $complete_file_name = $file->getClientOriginalName();
+
+                    $base_path = '/assets/img/public/content/about/hobbies_interest';
+
+                    if (!file_exists(public_path($base_path))) {
+                        mkdir(public_path($base_path), 0777, true);
+                    }
+
+                    // Move new file
+                    $file->move(public_path($base_path), $complete_file_name);
+
+                    // Save full path with filename
+                    $file_path = "{$base_path}/{$complete_file_name}";
+                }
+
+                // Final update payload (either new file or old one)
+                $validateData = [
+                    'content_title'         => $validated['content_title'],
+                    'content_data'          => $validated['content_data'],
+                    'complete_file_name'    => $complete_file_name,
+                    'file_path'             => $file_path,
+                    'content_status'        => $validated['content_status'],
+                ];
 
                 break;
             }
             case 'educational-background':
             {
+                $record = About_educational_background_model::findOrFail($id);
+
                 $rules = [
                     'content_title'         => ['required'],
                     'content_data'          => ['required'],
-                    'complete_file_name'    => ['required'],
-                    'file_path'             => ['required'],
+                    'file'                  => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf,JPG,JPEG,PNG,PDF', 'max:102400'],
                     'content_status'        => ['required']
                 ];
 
-                // Validate inputs
-                $validateData = $request->validate($rules);
+                $validated = $request->validate($rules);
 
-                $record = About_educational_background_model::findOrFail($id);
+                // Keep existing file details
+                $complete_file_name = $record->complete_file_name;
+                $file_path          = $record->file_path;
+
+                // If new file is uploaded
+                if ($request->hasFile('file')) {
+                    $file = $request->file('file');
+
+                    $complete_file_name = $file->getClientOriginalName();
+
+                    $base_path = '/assets/img/public/content/about/educational_background';
+
+                    if (!file_exists(public_path($base_path))) {
+                        mkdir(public_path($base_path), 0777, true);
+                    }
+
+                    // Move new file
+                    $file->move(public_path($base_path), $complete_file_name);
+
+                    // Save full path with filename
+                    $file_path = "{$base_path}/{$complete_file_name}";
+                }
+
+                // Final update payload (either new file or old one)
+                $validateData = [
+                    'content_title'         => $validated['content_title'],
+                    'content_data'          => $validated['content_data'],
+                    'complete_file_name'    => $complete_file_name,
+                    'file_path'             => $file_path,
+                    'content_status'        => $validated['content_status'],
+                ];
 
                 break;
             }
             case 'awards-certifications':
             {
+                $record = About_awards_certifications_model::findOrFail($id);
+
                 $rules = [
-                    'content_title'         => ['required'],
-                    'complete_file_name'    => ['required'],
-                    'file_name'             => ['required'],
-                    'file_type'             => ['required'],
-                    'file_path'             => ['required'],
+                    'file'                  => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf,JPG,JPEG,PNG,PDF', 'max:102400'],
                     'content_status'        => ['required']
                 ];
 
-                // Validate inputs
-                $validateData = $request->validate($rules);
+                $validated = $request->validate($rules);
 
-                $record = About_awards_certifications_model::findOrFail($id);
+                // Keep existing file details
+                $complete_file_name = $record->complete_file_name;
+                $file_path          = $record->file_path;
+
+                // If new file is uploaded
+                if ($request->hasFile('file')) {
+                    $file = $request->file('file');
+
+                    $complete_file_name = $file->getClientOriginalName();
+
+                    $base_path = '/assets/img/public/content/about/awards_certifications';
+
+                    if (!file_exists(public_path($base_path))) {
+                        mkdir(public_path($base_path), 0777, true);
+                    }
+
+                    // Move new file
+                    $file->move(public_path($base_path), $complete_file_name);
+
+                    // Save full path with filename
+                    $file_path = "{$base_path}/{$complete_file_name}";
+                }
+
+                // Final update payload (either new file or old one)
+                $validateData = [
+                    'complete_file_name'    => $complete_file_name,
+                    'file_path'             => $file_path,
+                    'content_status'        => $validated['content_status'],
+                ];
 
                 break;
             }

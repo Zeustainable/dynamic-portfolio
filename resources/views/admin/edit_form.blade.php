@@ -330,6 +330,118 @@
                         </form>
                     @break
 
+                    {{-- EDIT | ABOUT - HOBBIES & INTERESTS AND EDUCATIONAL BACKGROUND PAGE --}}
+                    @case('Edit Hobbies & Interests')
+                    @case('Edit Educational Background')
+                        <form action="/edit_content/about/{{ $title == 'Edit Hobbies & Interests' ? 'hobbies-interests' : 'educational-background' }}/{{ $data->id }}" 
+                            method="POST" enctype="multipart/form-data">
+                            @csrf
+                            @method('PUT')
+                            <div class="card-body card-body-edit-custom pb-0 mb-0">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold" for="content_title">Content Title</label>
+                                        <input type="text" class="form-control" id="content_title" name="content_title" value="{{ $data->content_title }}" placeholder="Enter Content Title" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                                        <select class="form-select" name="content_status" id="content_status" required>
+                                            <option value="#" disabled>Select Status</option>
+                                            <option {{ $data->content_status == 'hidden' ? 'selected' : '' }} value="hidden">Hidden</option>
+                                            <option {{ $data->content_status == 'published' ? 'selected' : '' }} value="published">Published</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold" for="content_data">Description</label>
+                                        <textarea class="form-control" name="content_data" id="content_data" style="min-height: 42.5vh;" required>{{ $data->content_data }}</textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold text-dark mb-2" for="file">Insert File</label>
+                                            <div class="border rounded p-3 bg-light mb-3">
+                                                <div class="row g-3 align-items-center">
+                                                    <div class="col-md-8">
+                                                        <div class="text-center">
+                                                            @if($data->file_type == 'pdf' || $data->file_type == 'PDF')
+                                                                <img src="/assets/img/public/default/pdf-default-img.png" class="img-fluid rounded shadow-sm" alt="PDF Preview">
+                                                            @else
+                                                                <img src="{{ $data->file_path }}" class="img-fluid rounded shadow-sm" alt="File Preview">
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="alert alert-info mb-0 py-2" role="alert">
+                                                            <small class="mb-0">
+                                                                <strong>Current file:</br></strong> {{ basename($data->file_path) ?? 'No file' }}
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <input type="file" class="form-control border-2" id="file" name="file" placeholder="Insert File/Image">
+                                            <small class="form-text text-muted mt-2 d-block">Upload a new file to replace the current one</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex justify-content-end gap-2 py-3">
+                                <a href="/admin/about" class="btn btn-secondary" data-bs-dismiss="card">Close</a>
+                                <button type="submit" class="btn btn-dark">Save Changes</button>
+                            </div>
+                        </form>
+                    @break
+
+                    {{-- EDIT | ABOUT - AWARDS & CERTIFICATIONS --}}
+                    @case('Edit Awards & Certifications')
+                        <form action="/edit_content/about/awards-certifications/{{ $data->id }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            @method('PUT')
+                            <div class="card-body card-body-edit-custom pb-0 mb-0">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold" for="content_status">Content Status</label>
+                                    <select class="form-select" name="content_status" id="content_status" required>
+                                        <option value="#" disabled>Select Status</option>
+                                        <option {{ $data->content_status == 'hidden' ? 'selected' : '' }} value="hidden">Hidden</option>
+                                        <option {{ $data->content_status == 'published' ? 'selected' : '' }} value="published">Published</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold text-dark mb-2" for="file">Insert File</label>
+                                    <div class="border rounded p-3 bg-light mb-3">
+                                        <div class="row g-3 align-items-center">
+                                            <div class="col-md-6">
+                                                <div class="text-center">
+                                                    @if($data->file_type == 'pdf' || $data->file_type == 'PDF')
+                                                        <img src="/assets/img/public/default/pdf-default-img.png" class="img-fluid rounded shadow-sm" alt="PDF Preview">
+                                                    @else
+                                                        <img src="{{ $data->file_path }}" class="img-fluid rounded shadow-sm" alt="File Preview">
+                                                    @endif
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="alert alert-info mb-0 py-2" role="alert">
+                                                    <small class="mb-0">
+                                                        <strong>Current file:</br></strong> {{ basename($data->file_path) ?? 'No file' }}
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <input type="file" class="form-control border-2" id="file" name="file" placeholder="Insert File/Image">
+                                    <small class="form-text text-muted mt-2 d-block">Upload a new file to replace the current one</small>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex justify-content-end gap-2 py-3">
+                                <a href="/admin/about" class="btn btn-secondary" data-bs-dismiss="card">Close</a>
+                                <button type="submit" class="btn btn-dark">Save Changes</button>
+                            </div>
+                        </form>
+                    @break
+
                     {{-- ==================================== PROJECT - PAGE =================================== --}}
 
                     {{-- EDIT | PROJECT - GRAPHIC DESIGN PAGE --}}
@@ -362,7 +474,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="mb-4">
+                                <div class="mb-3">
                                     <label class="form-label fw-semibold text-dark mb-2" for="file">Insert File</label>
                                     <div class="border rounded p-3 bg-light mb-3">
                                         <div class="row g-3 align-items-center">

@@ -173,6 +173,8 @@ class Home_controller extends Controller
         {
             case 'custom':
             {
+                $record = Custom_page_model::findOrFail($id);
+
                 $rules = [
                     'header_text'       => ['required'],
                     'background_color'  => ['required'],
@@ -192,8 +194,6 @@ class Home_controller extends Controller
                 // Validate inputs
                 $validateData = $request->validate($rules);
 
-                $record = Custom_page_model::findOrFail($id);
-
                 $record->update($validateData);
 
                 return redirect('/admin/home/custom/1')->with('success', 'Data Has Been Updated!');
@@ -202,20 +202,60 @@ class Home_controller extends Controller
             }
             case 'hero':
             {
+                $record = Home_hero_model::findOrFail($id);
+
                 $rules = [
                     'applicant_name'        => ['required'],
                     'applicant_position'    => ['required'],
+                    'content_data'          => ['required'],
+                    'file' => [
+                        'nullable',
+                        'file',
+                        'mimes:jpg,jpeg,png',
+                        'max:10240',
+                        'dimensions:width=1000,height=1300'
+                    ],                ];
+
+                $validated = $request->validate($rules);
+
+                // Keep existing file details
+                $complete_file_name = $record->complete_file_name;
+                $file_path          = $record->file_path;
+
+                // If new file is uploaded
+                if ($request->hasFile('file')) {
+                    $file = $request->file('file');
+
+                    $complete_file_name = $file->getClientOriginalName();
+
+                    $base_path = '/assets/img/public/content/home';
+
+                    if (!file_exists(public_path($base_path))) {
+                        mkdir(public_path($base_path), 0777, true);
+                    }
+
+                    // Move new file
+                    $file->move(public_path($base_path), $complete_file_name);
+
+                    // Save full path with filename
+                    $file_path = "{$base_path}/{$complete_file_name}";
+                }
+
+                // Final update payload (either new file or old one)
+                $validateData = [
+                    'applicant_name'        => $validated['applicant_name'],
+                    'applicant_position'    => $validated['applicant_position'],
+                    'content_data'          => $validated['content_data'],
+                    'complete_file_name'    => $complete_file_name,
+                    'file_path'             => $file_path
                 ];
-
-                // Validate inputs
-                $validateData = $request->validate($rules);
-
-                $record = Home_hero_model::findOrFail($id);
 
                 break;
             }
             case 'technical-skill':
             {
+                $record = Home_technical_model::findOrFail($id);
+
                 $rules = [
                     'technical_skill'   => ['required'],
                     'content_theme'     => ['required'],
@@ -228,12 +268,12 @@ class Home_controller extends Controller
                 // Validate inputs
                 $validateData = $request->validate($rules);
 
-                $record = Home_technical_model::findOrFail($id);
-
                 break;
             }
             case 'tool-technology':
             {
+                $record = Home_tool_model::findOrFail($id);
+
                 $rules = [
                     'tool_used'         => ['required'],
                     'technology_used'   => ['required'],
@@ -244,8 +284,6 @@ class Home_controller extends Controller
 
                 // Validate inputs
                 $validateData = $request->validate($rules);
-
-                $record = Home_tool_model::findOrFail($id);
 
                 break;
             }

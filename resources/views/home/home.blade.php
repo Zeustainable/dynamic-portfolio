@@ -64,7 +64,7 @@
                 </button>
             </div>
             <div class="col-md-5">
-                <img src="/assets/img/public/content/home/home-me-image.png" class="img-custom" alt="Me"
+                <img src="{{ $item->file_path }}" class="img-custom" alt="Me"
                     data-aos="fade-zoom-in"
                     data-aos-easing="ease-in-back"
                     data-aos-delay="300"
@@ -114,7 +114,7 @@
                         <div class="card-body p-4">
                             <div class="d-flex align-items-center mb-3">
                                 <div class="{{ $item->content_theme }} text-white rounded-circle p-2 py-1 me-3">
-                                    <i class="{{ $item->content_icon }} fs-5"></i>
+                                    <i class="bi bi-{{ $item->content_icon }} fs-5"></i>
                                 </div>
                                 <h5 class="card-title mb-0 fw-bold">{{ $item->technical_skill }}</h5>
                             </div>
@@ -152,7 +152,7 @@
                                 @foreach($home_tool as $item)
                                 <div class="col-lg-3 col-md-4 col-sm-6">
                                     <div class="d-flex align-items-center p-3 bg-light rounded">
-                                        <i class="{{ $item->content_icon }} {{ $item->content_theme }} fs-2 me-3"></i>
+                                        <i class="bi bi-{{ $item->content_icon }} {{ $item->content_theme }} fs-2 me-3"></i>
                                         <div>
                                             <h6 class="mb-0 fw-semibold">{{ $item->tool_used }}</h6>
                                             <small class="text-muted">{{ $item->technology_used }}</small>

@@ -10,7 +10,7 @@ class Resume_header_model extends Model
     public $timestamps = false;
 
     // DATABASE TABLE
-    protected $table = 'resume_header_table_copy';
+    protected $table = 'resume_header_table';
     
     // MASS ASSIGNMENT
     protected $fillable = [

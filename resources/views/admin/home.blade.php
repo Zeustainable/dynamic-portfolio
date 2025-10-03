@@ -22,7 +22,7 @@
     <div id="section-hero" class="row">
         <div class="col-12">
             <div class="card rounded shadow">
-                <form action="/edit_content/home/hero/1" method="POST">
+                <form action="/edit_content/home/hero/1" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
                     <div class="card-header rounded-top bg-dark text-light ps-4 py-3 pb-2">
@@ -66,7 +66,7 @@
                                                         <i class="bi bi-card-text me-1"></i>
                                                         Description
                                                     </label>
-                                                    <textarea class="form-control shadow-sm" id="content_data" name="content_data" rows="12">{{ $item->content_data }}</textarea>
+                                                    <textarea class="form-control shadow-sm" id="content_data" name="content_data" rows="11">{{ $item->content_data }}</textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -81,18 +81,32 @@
                                                 </h5>
                                             </div>
                                             <div class="card-body d-flex flex-column justify-content-center align-items-center">
-                                                <div class="position-relative mb-4">
-                                                    <img id="profileImg" 
-                                                        src="/assets/img/public/content/home/home-me-image.png" 
-                                                        class="img-fluid rounded-3 border shadow" 
-                                                        width="350" alt="Profile Picture">
-                                                </div>
-                                                <input type="file" class="d-none" id="file" name="file" accept="image/png,image/jpeg,image/jpg">
-                                                <div class="d-grid gap-2 w-100">
-                                                    <button type="button" class="btn btn-primary shadow">
-                                                        <i class="bi bi-upload me-2"></i>
-                                                        Choose New Image
-                                                    </button>
+                                                <div class="mb-3">
+                                                    <label class="form-label fw-semibold text-dark mb-2" for="file"><i class="bi bi-cloud-arrow-up me-1"></i> Upload New Profile</label>
+                                                    <div class="border rounded p-3 bg-light mb-3">
+                                                        <div class="row g-3 align-items-center">
+                                                            <div class="col-md-6">
+                                                                <div class="text-center">
+                                                                    <img src="{{ $item->file_path }}" class="img-fluid rounded shadow-sm" alt="File Preview">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="alert alert-info mb-0 py-2" role="alert">
+                                                                    <small class="mb-0">
+                                                                        <strong>Current image:</br></strong> {{ $item->complete_file_name ?? 'No file' }}
+                                                                    </small>
+                                                                </div>
+                                                                <span class="mt-3 alert alert-info badge text-wrap">
+                                                                    Image must be exactly 1000 × 1300 pixels (JPG or PNG, max 10MB).
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <input type="file" class="form-control border-2" id="file" name="file" placeholder="Insert File/Image">
+                                                    <small class="form-text text-muted mt-2 d-block">
+                                                        Upload a new profile to replace the current one.
+                                                    </small>
                                                 </div>
                                             </div>
                                         </div>
@@ -146,7 +160,7 @@
 
                                                 </span>
                                             </td>
-                                            <td><i class="{{ $item->content_icon }} fs-5"></i></td>
+                                            <td><i class="bi bi-{{ $item->content_icon }} fs-5"></i></td>
                                             <td class="text-ellipsis-custom">{{ $item->content_data }}</td>
                                             <td>{{ $item->proficiency_level }}%</td>
                                             <td>
@@ -286,7 +300,7 @@
                                                     {{ $item->content_theme }}
                                                 </span>
                                             </td>
-                                            <td><i class="{{ $item->content_icon }} fs-5"></i></td>
+                                            <td><i class="bi bi-{{ $item->content_icon }} fs-5"></i></td>
                                             <td>
                                                 @if($item->content_status === 'hidden')
                                                 <span class="badge bg-secondary p-2 px-3 shadow-sm">
