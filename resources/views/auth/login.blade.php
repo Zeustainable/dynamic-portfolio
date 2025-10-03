@@ -9,10 +9,10 @@
     <title>Portfolio · {{ $title }}</title>
     <link rel="icon" type="image/x-icon" href="/assets/img/public/logo/logo.png" />
     <style>
-    body {
-        background-color: #212429ee !important;
-    }
-</style>
+        body {
+            background-color: #212429ee !important;
+        }
+    </style>
 </head>
 <body>
     <header id="section-header">
@@ -22,7 +22,8 @@
     <main id="section-main">
         <div class="page-content">
             <div class="d-flex justify-content-center align-items-center vh-100">
-                <form action="/admin/dashboard" method="GET">
+                <form action="/verify/login" method="POST">
+                    @csrf
                     <div class="card shadow border-0 w-100 rounded" data-bs-theme="dark" style="max-width: 400px;">
                         <div class="card-header p-4 rounded-top border-0">
                             <h1 class="h3 fw-bold text-uppercase text-info mb-1">Sign In</h1>
@@ -32,13 +33,13 @@
                             <label for="username" class="form-label small">Username</label>
                             <div class="input-group mb-3">
                                 <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
-                                <input type="text" class="form-control" placeholder="Username" id="username" required>
+                                <input type="text" class="form-control" placeholder="Username" name="username" id="username" required>
                             </div>
 
                             <label for="password" class="form-label small">Password</label>
                             <div class="input-group mb-3">
                                 <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
-                                <input type="password" class="form-control" placeholder="Password" id="password" required>
+                                <input type="password" class="form-control" placeholder="Password" name="password" id="password" required>
                             </div>
                         </div>
                         <div class="card-footer px-4 py-3 rounded-bottom border-0">

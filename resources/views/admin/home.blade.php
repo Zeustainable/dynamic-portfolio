@@ -40,11 +40,11 @@
                                 <div class="row g-4 justify-content-center">
                                     <div class="col-lg-6 col-md-12">
                                         <div class="card border-0 shadow-sm h-100">
-                                            <div class="card-header bg-dark text-white py-3">
-                                                <h5 class="mb-0 fw-bold">
+                                            <div class="card-header bg-dark text-white d-flex align-items-center">
+                                                <label class="form-label fw-bold fs-6 pt-2">
                                                     <i class="bi bi-file-person me-2"></i>
                                                     Profile Information
-                                                </h5>
+                                                </label>
                                             </div>
                                             <div class="card-body">
                                                 <div class="mb-4">
@@ -74,11 +74,11 @@
 
                                     <div class="col-lg-6 col-md-12">
                                         <div class="card border-0 shadow-sm h-100">
-                                            <div class="card-header bg-dark text-white py-3">
-                                                <h5 class="mb-0 fw-bold">
+                                            <div class="card-header bg-dark text-white d-flex align-items-center">
+                                                <label class="form-label fw-bold fs-6 pt-2">
                                                     <i class="bi bi-image me-2"></i>
                                                     Profile Image
-                                                </h5>
+                                                </label>
                                             </div>
                                             <div class="card-body d-flex flex-column justify-content-center align-items-center">
                                                 <div class="mb-3">

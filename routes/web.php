@@ -56,7 +56,7 @@ use App\Http\Controllers\Project_controller;
 
 // -------------------- LOGIN PAGE (START) | ROUTING -------------------- //
 
-    Route::view('/auth/login', 'auth.login', ['title' => 'Login', 'active' => 'login']);
+    Route::get('/redirect/login', [Login_controller::class, 'index']);
 
 // --------------------- LOGIN PAGE (END) | ROUTING --------------------- //
 
@@ -64,37 +64,55 @@ use App\Http\Controllers\Project_controller;
 
 // ========================== ADMIN | ROUTING =========================== //
 
+// -------------------- PROFILE PAGE (START) | ROUTING ------------------ //
+
+    Route::middleware('encrypt-admin-access')->group(function () {
+        Route::get('/admin/profile', [Login_controller::class, 'edit']);
+    });
+
+// --------------------- PROFILE PAGE (END) | ROUTING ------------------- //
+
 // ------------------ DASHBOARD PAGE (START) | ROUTING ------------------ //
 
-    Route::view('/admin/dashboard', 'admin.dashboard', ['title' => 'Dashboard', 'active' => 'admin_dashboard']);
+    Route::middleware('encrypt-admin-access')->group(function () {
+        Route::view('/admin/dashboard', 'admin.dashboard', ['title' => 'Dashboard', 'active' => 'admin_dashboard']);
+    });
 
 // ------------------- DASHBOARD PAGE (END) | ROUTING ------------------- //
 
 // --------------------- HOME PAGE (START) | ROUTING -------------------- //
 
-    Route::get('/admin/home', [Home_controller::class, 'index']);
-    Route::get('/admin/home/{home_type}/{id}', [Home_controller::class, 'edit']);
+    Route::middleware('encrypt-admin-access')->group(function () {
+        Route::get('/admin/home', [Home_controller::class, 'index']);
+        Route::get('/admin/home/{home_type}/{id}', [Home_controller::class, 'edit']);
+    });
 
 // ---------------------- HOME PAGE (END) | ROUTING --------------------- //
 
 // --------------------- ABOUT PAGE (START) | ROUTING ------------------- //
 
-    Route::get('/admin/about', [About_controller::class, 'index']);
-    Route::get('/admin/about/{about_type}/{id}', [About_controller::class, 'edit']);
+    Route::middleware('encrypt-admin-access')->group(function () {
+        Route::get('/admin/about', [About_controller::class, 'index']);
+        Route::get('/admin/about/{about_type}/{id}', [About_controller::class, 'edit']);
+    });
 
 // ---------------------- ABOUT PAGE (END) | ROUTING -------------------- //
 
 // -------------------- PROJECT PAGE (START) | ROUTING ------------------ //
 
-    Route::get('/admin/project', [Project_controller::class, 'index']);
-    Route::get('/admin/project/{project_type}/{id}', [Project_controller::class, 'edit']);
+    Route::middleware('encrypt-admin-access')->group(function () {
+        Route::get('/admin/project', [Project_controller::class, 'index']);
+        Route::get('/admin/project/{project_type}/{id}', [Project_controller::class, 'edit']);
+    });
 
 // --------------------- PROJECT PAGE (END) | ROUTING ------------------- //
 
 // -------------------- CONTACT PAGE (START) | ROUTING ------------------ //
 
-    Route::get('/admin/contact', [Contact_controller::class, 'index']);
-    Route::get('/admin/contact/{id}', [Contact_controller::class, 'edit']);
+    Route::middleware('encrypt-admin-access')->group(function () {
+        Route::get('/admin/contact', [Contact_controller::class, 'index']);
+        Route::get('/admin/contact/{id}', [Contact_controller::class, 'edit']);
+    });
 
 // --------------------- CONTACT PAGE (END) | ROUTING ------------------- //
 
@@ -104,41 +122,58 @@ use App\Http\Controllers\Project_controller;
 
 // -------------------- LOGIN FORM (START) | HANDLING ------------------- //
 
-    Route::post('/auth/login', [Login_controller::class, 'authenticate']);
+    Route::get('/auth/login', [Login_controller::class, 'index']);
+    Route::post('/verify/login', [Login_controller::class, 'authenticate']);
     Route::post('/auth/logout', [Login_controller::class, 'logout']);
 
 // --------------------- LOGIN FORM (END) | HANDLING -------------------- //
 
 // ======================== ADMIN | FORM HANDLING ======================= //
 
+// -------------------- PROFILE FORM (START) | ROUTING ------------------ //
+
+    Route::middleware('encrypt-admin-access')->group(function () {
+        Route::put('/admin/profile/update', [Login_controller::class, 'update']);
+    });
+
+// --------------------- PROFILE FORM (END) | ROUTING ------------------- //
+
 // --------------------- HOME FORM (START) | HANDLING ------------------- //
 
-    Route::post('/add_content/home/{home_type}', [Home_controller::class, 'store']);
-    Route::put('/edit_content/home/{home_type}/{id}', [Home_controller::class, 'update']);
-    Route::delete('/delete_content/home/{home_type}/{id}', [Home_controller::class, 'destroy']);
+    Route::middleware('encrypt-admin-access')->group(function () {
+        Route::post('/add_content/home/{home_type}', [Home_controller::class, 'store']);
+        Route::put('/edit_content/home/{home_type}/{id}', [Home_controller::class, 'update']);
+        Route::delete('/delete_content/home/{home_type}/{id}', [Home_controller::class, 'destroy']);
+    });
 
 // ---------------------- HOME FORM (END) | HANDLING -------------------- //
 
 // -------------------- ABOUT FORM (START) | HANDLING ------------------- //
 
-    Route::post('/add_content/about/{about_type}', [About_controller::class, 'store']);
-    Route::put('/edit_content/about/{about_type}/{id}', [About_controller::class, 'update']);
-    Route::delete('/delete_content/about/{about_type}/{id}', [About_controller::class, 'destroy']);
+    Route::middleware('encrypt-admin-access')->group(function () {
+        Route::post('/add_content/about/{about_type}', [About_controller::class, 'store']);
+        Route::put('/edit_content/about/{about_type}/{id}', [About_controller::class, 'update']);
+        Route::delete('/delete_content/about/{about_type}/{id}', [About_controller::class, 'destroy']);
+    });
 
 // --------------------- ABOUT FORM (END) | HANDLING -------------------- //
 
 // ------------------- PROJECT FORM (START) | HANDLING ------------------ //
 
-    Route::post('/add_content/project/{project_type}', [Project_controller::class, 'store']);
-    Route::put('/edit_content/project/{project_type}/{id}', [Project_controller::class, 'update']);
-    Route::delete('/delete_content/project/{project_type}/{id}', [Project_controller::class, 'destroy']);
+    Route::middleware('encrypt-admin-access')->group(function () {
+        Route::post('/add_content/project/{project_type}', [Project_controller::class, 'store']);
+        Route::put('/edit_content/project/{project_type}/{id}', [Project_controller::class, 'update']);
+        Route::delete('/delete_content/project/{project_type}/{id}', [Project_controller::class, 'destroy']);
+    });
 
 // -------------------- PROJECT FORM (END) | HANDLING ------------------- //
 
 // ------------------- CONTACT FORM (START) | HANDLING ------------------ //
 
-    Route::post('/add_content/contact', [Contact_controller::class, 'store']);
-    Route::put('/edit_content/contact/{id}', [Contact_controller::class, 'update']);
-    Route::delete('/delete_content/contact/{id}', [Contact_controller::class, 'destroy']);
+    Route::middleware('encrypt-admin-access')->group(function () {
+        Route::post('/add_content/contact', [Contact_controller::class, 'store']);
+        Route::put('/edit_content/contact/{id}', [Contact_controller::class, 'update']);
+        Route::delete('/delete_content/contact/{id}', [Contact_controller::class, 'destroy']);
+    });
 
 // -------------------- CONTACT FORM (END) | HANDLING ------------------- //

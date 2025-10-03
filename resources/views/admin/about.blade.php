@@ -90,16 +90,25 @@
                                             <label for="disable_slot_one" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot One</label>
                                         </div>
                                         <div class="card-body shadow-sm">
-                                            <div class="row">
+                                            <div class="row g-3">
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="content_type_one"><i class="bi bi-funnel me-2"></i>Format Type</label>
+                                                    <select class="form-select" name="content_type_one" id="content_type_one">
+                                                        <option value="#" selected disabled>Select Category</option>
+                                                        <option {{ $item->content_type_one == 'category-mail' ? 'selected' : '' }} value="category-mail">Mail</option>
+                                                        <option {{ $item->content_type_one == 'category-phone' ? 'selected' : '' }} value="category-phone">Phone</option>
+                                                        <option {{ $item->content_type_one == 'category-url' ? 'selected' : '' }} value="category-url">URL</option>
+                                                    </select>
+                                                </div>
                                                 <div class="col-12 col-md-6">
                                                     <label class="form-label fw-semibold" for="icon_slot_one"><i class="bi bi-image me-2"></i>Icon</label>
                                                     <input type="text" class="form-control" id="icon_slot_one" name="icon_slot_one" value="{{ $item->icon_slot_one }}" placeholder="Enter Icon">
                                                 </div>
-                                                <div class="col-12 col-md-6">
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2">
                                                     <label class="form-label fw-semibold" for="title_slot_one"><i class="bi bi-info-circle me-2"></i>Title</label>
                                                     <input type="text" class="form-control" id="title_slot_one" name="title_slot_one" value="{{ $item->title_slot_one }}" placeholder="Enter Title">
                                                 </div>
-                                                <div class="col-12 col-md-6 mt-3 mt-md-2 w-100">
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2">
                                                     <label class="form-label fw-semibold" for="url_slot_one"><i class="bi bi-link-45deg me-2"></i>URL</label>
                                                     <input type="text" class="form-control" id="url_slot_one" name="url_slot_one" value="{{ $item->url_slot_one }}" placeholder="Enter URL">
                                                 </div>
@@ -114,16 +123,25 @@
                                             <label for="disable_slot_two" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot Two</label>
                                         </div>
                                         <div class="card-body shadow-sm">
-                                            <div class="row">
+                                            <div class="row g-3">
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="content_type_two"><i class="bi bi-funnel me-2"></i>Format Type</label>
+                                                    <select class="form-select" name="content_type_two" id="content_type_two">
+                                                        <option value="#" selected disabled>Select Category</option>
+                                                        <option {{ $item->content_type_two == 'category-mail' ? 'selected' : '' }} value="category-mail">Mail</option>
+                                                        <option {{ $item->content_type_two == 'category-phone' ? 'selected' : '' }} value="category-phone">Phone</option>
+                                                        <option {{ $item->content_type_two == 'category-url' ? 'selected' : '' }} value="category-url">URL</option>
+                                                    </select>
+                                                </div>
                                                 <div class="col-12 col-md-6">
                                                     <label class="form-label fw-semibold" for="icon_slot_two"><i class="bi bi-image me-2"></i>Icon</label>
                                                     <input type="text" class="form-control" id="icon_slot_two" name="icon_slot_two" value="{{ $item->icon_slot_two }}" placeholder="Enter Icon">
                                                 </div>
-                                                <div class="col-12 col-md-6">
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2">
                                                     <label class="form-label fw-semibold" for="title_slot_two"><i class="bi bi-info-circle me-2"></i>Title</label>
                                                     <input type="text" class="form-control" id="title_slot_two" name="title_slot_two" value="{{ $item->title_slot_two }}" placeholder="Enter Title">
                                                 </div>
-                                                <div class="col-12 col-md-6 mt-3 mt-md-2 w-100">
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2">
                                                     <label class="form-label fw-semibold" for="url_slot_two"><i class="bi bi-link-45deg me-2"></i>URL</label>
                                                     <input type="text" class="form-control" id="url_slot_two" name="url_slot_two" value="{{ $item->url_slot_two }}" placeholder="Enter URL">
                                                 </div>
@@ -138,16 +156,25 @@
                                             <label for="disable_slot_three" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot Three</label>
                                         </div>
                                         <div class="card-body shadow-sm">
-                                            <div class="row">
+                                            <div class="row g-3">
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="content_type_three"><i class="bi bi-funnel me-2"></i>Format Type</label>
+                                                    <select class="form-select" name="content_type_three" id="content_type_three">
+                                                        <option value="#" selected disabled>Select Category</option>
+                                                        <option {{ $item->content_type_three == 'category-mail' ? 'selected' : '' }} value="category-mail">Mail</option>
+                                                        <option {{ $item->content_type_three == 'category-phone' ? 'selected' : '' }} value="category-phone">Phone</option>
+                                                        <option {{ $item->content_type_three == 'category-url' ? 'selected' : '' }} value="category-url">URL</option>
+                                                    </select>
+                                                </div>
                                                 <div class="col-12 col-md-6">
                                                     <label class="form-label fw-semibold" for="icon_slot_three"><i class="bi bi-image me-2"></i>Icon</label>
                                                     <input type="text" class="form-control" id="icon_slot_three" name="icon_slot_three" value="{{ $item->icon_slot_three }}" placeholder="Enter Icon">
                                                 </div>
-                                                <div class="col-12 col-md-6">
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2">
                                                     <label class="form-label fw-semibold" for="title_slot_three"><i class="bi bi-info-circle me-2"></i>Title</label>
                                                     <input type="text" class="form-control" id="title_slot_three" name="title_slot_three" value="{{ $item->title_slot_three }}" placeholder="Enter Title">
                                                 </div>
-                                                <div class="col-12 col-md-6 mt-3 mt-md-2 w-100">
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2">
                                                     <label class="form-label fw-semibold" for="url_slot_three"><i class="bi bi-link-45deg me-2"></i>URL</label>
                                                     <input type="text" class="form-control" id="url_slot_three" name="url_slot_three" value="{{ $item->url_slot_three }}" placeholder="Enter URL">
                                                 </div>
@@ -162,16 +189,25 @@
                                             <label for="disable_slot_four" class="form-label fw-bold fs-6 pt-2" style="cursor: pointer;">Slot Four</label>
                                         </div>
                                         <div class="card-body shadow-sm">
-                                            <div class="row">
+                                            <div class="row g-3">
+                                                <div class="col-12 col-md-6">
+                                                    <label class="form-label fw-semibold" for="content_type_four"><i class="bi bi-funnel me-2"></i>Format Type</label>
+                                                    <select class="form-select" name="content_type_four" id="content_type_four">
+                                                        <option value="#" selected disabled>Select Category</option>
+                                                        <option {{ $item->content_type_four == 'category-mail' ? 'selected' : '' }} value="category-mail">Mail</option>
+                                                        <option {{ $item->content_type_four == 'category-phone' ? 'selected' : '' }} value="category-phone">Phone</option>
+                                                        <option {{ $item->content_type_four == 'category-url' ? 'selected' : '' }} value="category-url">URL</option>
+                                                    </select>
+                                                </div>
                                                 <div class="col-12 col-md-6">
                                                     <label class="form-label fw-semibold" for="icon_slot_four"><i class="bi bi-image me-2"></i>Icon</label>
                                                     <input type="text" class="form-control" id="icon_slot_four" name="icon_slot_four" value="{{ $item->icon_slot_four }}" placeholder="Enter Icon">
                                                 </div>
-                                                <div class="col-12 col-md-6">
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2">
                                                     <label class="form-label fw-semibold" for="title_slot_four"><i class="bi bi-info-circle me-2"></i>Title</label>
                                                     <input type="text" class="form-control" id="title_slot_four" name="title_slot_four" value="{{ $item->title_slot_four }}" placeholder="Enter Title">
                                                 </div>
-                                                <div class="col-12 col-md-6 mt-3 mt-md-2 w-100">
+                                                <div class="col-12 col-md-6 mt-3 mt-md-2">
                                                     <label class="form-label fw-semibold" for="url_slot_four"><i class="bi bi-link-45deg me-2"></i>URL</label>
                                                     <input type="text" class="form-control" id="url_slot_four" name="url_slot_four" value="{{ $item->url_slot_four }}" placeholder="Enter URL">
                                                 </div>
@@ -188,8 +224,10 @@
     </div>
 
     <script>
-        function initSlot(slot, iconVal, titleVal, urlVal) {
+        function initSlot(slot, formatVal, iconVal, titleVal, urlVal) {
             const checkbox = document.getElementById(`disable_slot_${slot}`);
+
+            const formatInput = document.getElementById(`content_type_${slot}`);
             const iconInput = document.getElementById(`icon_slot_${slot}`);
             const titleInput = document.getElementById(`title_slot_${slot}`);
             const urlInput = document.getElementById(`url_slot_${slot}`);
@@ -198,24 +236,29 @@
             if (iconInput.value && urlInput.value) {
                 checkbox.checked = true;
 
+                formatInput.style.pointerEvents = "auto";
                 iconInput.readOnly = false;
                 titleInput.readOnly = false;
                 urlInput.readOnly = false;
 
+                formatInput.required = true;
                 iconInput.required = true;
                 titleInput.required = true;
                 urlInput.required = true;
             } else {
                 checkbox.checked = false;
 
+                formatInput.value = '#';
                 iconInput.value = '';
                 titleInput.value = '';
                 urlInput.value = '';
 
+                formatInput.style.pointerEvents = "none";
                 iconInput.readOnly = true;
                 titleInput.readOnly = true;
                 urlInput.readOnly = true;
 
+                formatInput.required = false;
                 iconInput.required = false;
                 titleInput.required = false;
                 urlInput.required = false;
@@ -224,26 +267,32 @@
             // Toggle event
             checkbox.addEventListener('change', function() {
                 if (this.checked) {
+                    formatInput.style.pointerEvents = "auto";
                     iconInput.readOnly = false;
                     titleInput.readOnly = false;
                     urlInput.readOnly = false;
 
+                    formatInput.required = true;
                     iconInput.required = true;
                     titleInput.required = true;
                     urlInput.required = true;
 
+                    formatInput.value = formatVal;
                     iconInput.value = iconVal;
                     titleInput.value = titleVal;
                     urlInput.value = urlVal;
                 } else {
+                    formatInput.value = '#';
                     iconInput.value = '';
                     titleInput.value = '';
                     urlInput.value = '';
 
+                    formatInput.style.pointerEvents = "none";
                     iconInput.readOnly = true;
                     titleInput.readOnly = true;
                     urlInput.readOnly = true;
 
+                    formatInput.required = false;
                     iconInput.required = false;
                     titleInput.required = false;
                     urlInput.required = false;
@@ -252,10 +301,26 @@
         }
 
         // Initialize all slots
-        initSlot("one",   "{{ $item->icon_slot_one }}", "{{ $item->title_slot_one }}", "{{ $item->url_slot_one }}");
-        initSlot("two",   "{{ $item->icon_slot_two }}", "{{ $item->title_slot_two }}", "{{ $item->url_slot_two }}");
-        initSlot("three", "{{ $item->icon_slot_three }}", "{{ $item->title_slot_three }}", "{{ $item->url_slot_three }}");
-        initSlot("four",  "{{ $item->icon_slot_four }}", "{{ $item->title_slot_four }}", "{{ $item->url_slot_four }}");
+        initSlot("one", 
+            "{{ $item->content_type_one }}",
+            "{{ $item->icon_slot_one }}",
+            "{{ $item->title_slot_one }}",
+            "{{ $item->url_slot_one }}");
+        initSlot("two",
+            "{{ $item->content_type_two }}",
+            "{{ $item->icon_slot_two }}",
+            "{{ $item->title_slot_two }}",
+            "{{ $item->url_slot_two }}");
+        initSlot("three",
+            "{{ $item->content_type_three }}",
+            "{{ $item->icon_slot_three }}",
+            "{{ $item->title_slot_three }}",
+            "{{ $item->url_slot_three }}");
+        initSlot("four",
+            "{{ $item->content_type_four }}",
+            "{{ $item->icon_slot_four }}",
+            "{{ $item->title_slot_four }}",
+            "{{ $item->url_slot_four }}");
     </script>
 
     <!-- ============================================= ABOUT | RESUME BODY SECTION ============================================= -->

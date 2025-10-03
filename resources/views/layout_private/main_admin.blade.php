@@ -7,11 +7,18 @@
             <li class="nav-item dropdown ms-auto list-unstyled m-1">
                 <a class="nav-link dropdown-toggle anchor-toggle d-flex align-items-center p-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="bi bi-person-circle"></i>
-                    <span class="d-none d-sm-inline">Rod Dominic Satsatin</span>
+                    <span class="d-none d-sm-inline">{{ auth()->user()->first_name ?? '' }} {{ auth()->user()->last_name ?? '' }}</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">
-                    <li><a class="dropdown-item" href="#">Profile</a></li>
-                    <li><a class="dropdown-item" href="/">Logout</a></li>
+                    <li><a class="dropdown-item" href="/admin/profile">Profile</a></li>
+                    <li>
+                        <form action="/auth/logout" method="POST">
+                            @csrf
+                            <button type="submit" class="dropdown-item">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
                 </ul>
             </li>
         </div>

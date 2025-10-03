@@ -58,16 +58,16 @@
                                 @foreach($resume_header as $item)
                                     <h1 class="text-uppercase fs-3 fw-bolder">{{ $item->applicant_name }}</h1>
                                     <div class="d-flex justify-content-center gap-3 gap-md-5 flex-wrap contact-links">
-                                        <a class="text-decoration-none text-dark" href="mailto:{{ $item->url_slot_one }}">
+                                        <a class="text-decoration-none text-dark" href="{{ $item->href_one }}{{ $item->url_slot_one }}" {{ $item->target_one }}>
                                             <i class="bi bi-{{ $item->icon_slot_one }} text-primary"></i> {{ $item->title_slot_one }}
                                         </a>
-                                        <a class="text-decoration-none text-dark" href="tel:{{ $item->url_slot_two }}">
+                                        <a class="text-decoration-none text-dark" href="{{ $item->href_two }}{{ $item->url_slot_two }}" {{ $item->target_two }}>
                                             <i class="bi bi-{{ $item->icon_slot_two }} text-primary"></i> {{ $item->title_slot_two }}
                                         </a>
-                                        <a class="text-decoration-none text-dark" href="{{ $item->url_slot_three }}" target="_blank">
+                                        <a class="text-decoration-none text-dark" href="{{ $item->href_three }}{{ $item->url_slot_three }}" {{ $item->target_three }}>
                                             <i class="bi bi-{{ $item->icon_slot_three }} text-primary"></i> {{ $item->title_slot_three }}
                                         </a>
-                                        <a class="text-decoration-none text-dark" href="{{ $item->url_slot_four }}" target="_blank">
+                                        <a class="text-decoration-none text-dark" href="{{ $item->href_four }}{{ $item->url_slot_four }}" {{ $item->target_four }}>
                                             <i class="bi bi-{{ $item->icon_slot_four }} text-primary"></i> {{ $item->title_slot_four }}
                                         </a>
                                     </div>

@@ -216,6 +216,20 @@ class About_controller extends Controller
     {
         $resume_header = Resume_header_model::all();
 
+        foreach ($resume_header as $item) {
+            $item->href_one   = $this->validateHref($item->content_type_one);
+            $item->target_one = $this->validateTarget($item->content_type_one);
+
+            $item->href_two   = $this->validateHref($item->content_type_two);
+            $item->target_two = $this->validateTarget($item->content_type_two);
+
+            $item->href_three = $this->validateHref($item->content_type_three);
+            $item->target_three = $this->validateTarget($item->content_type_three);
+
+            $item->href_four  = $this->validateHref($item->content_type_four);
+            $item->target_four = $this->validateTarget($item->content_type_four);
+        }
+
         $resume_body = Resume_body_model::where('content_status', 'published')
             ->where('is_deleted', 0)
             ->get();
@@ -224,7 +238,7 @@ class About_controller extends Controller
             'title'         => 'Resume',
             'active'        => 'about',
             'resume_header' => $resume_header,
-            'resume_body'   => $resume_body
+            'resume_body'   => $resume_body,
         ]);
     }
 
@@ -338,18 +352,22 @@ class About_controller extends Controller
                     'applicant_name'        => ['required'],
                     'applicant_objective'   => ['required'],
         
+                    'content_type_one'      => ['nullable'],
                     'icon_slot_one'         => ['nullable'],
                     'title_slot_one'        => ['nullable'],
                     'url_slot_one'          => ['nullable'],
 
+                    'content_type_two'      => ['nullable'],
                     'icon_slot_two'         => ['nullable'],
                     'title_slot_two'        => ['nullable'],
                     'url_slot_two'          => ['nullable'],
 
+                    'content_type_three'    => ['nullable'],
                     'icon_slot_three'       => ['nullable'],
                     'title_slot_three'      => ['nullable'],
                     'url_slot_three'        => ['nullable'],
 
+                    'content_type_four'     => ['nullable'],
                     'icon_slot_four'        => ['nullable'],
                     'title_slot_four'       => ['nullable'],
                     'url_slot_four'         => ['nullable'],
@@ -594,5 +612,30 @@ class About_controller extends Controller
         $record->update([ 'is_deleted' => 1 ]);
 
         return redirect('/admin/about')->with('success', 'Data Has Been Updated!');
+    }
+
+    /**
+     * Validate the content type if it is not equal to URL.
+     */
+    private function validateHref($type)
+    {
+        switch($type)
+        {
+            case 'category-mail': return 'mailto:';
+            case 'category-phone': return 'tel:';
+            case 'category-url': return '';
+        }
+    }
+
+    /**
+     * Validate the content type if it is equal to URL.
+     */
+    private function validateTarget($type)
+    {
+        switch($type)
+        {
+            case 'category-url': return 'target="_blank"';
+            default: return '';
+        }
     }
 }

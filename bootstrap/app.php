@@ -11,7 +11,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Global middleware (for every request):
+        // $middleware->append(\App\Http\Middleware\Authenticate_middleware::class);
+
+        // Or register as route middleware:
+        $middleware->alias([
+            'encrypt-admin-access' => \App\Http\Middleware\Authenticate_middleware::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
