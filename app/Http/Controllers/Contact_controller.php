@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+use App\Models\Custom_page_model;
 use App\Models\Contact_page_model;
 use App\Models\Resume_header_model;
 
@@ -77,17 +78,27 @@ class Contact_controller extends Controller
      */
     public function show()
     {
+        $custom_page = Custom_page_model::findOrFail(1);
+
         $contact = Contact_page_model::where('content_status', 'published')
             ->where('is_deleted', 0)
             ->get();
 
+        if($custom_page->background_color != 'bg-light') {
+            $preferred_color = str_replace('bg-', '', $custom_page->background_color);
+        } else {
+            $preferred_color = str_replace('text-', '', $custom_page->text_color);
+        }
+
         $location = Resume_header_model::all();
 
         return view('/home/contact', [
-            'title'     => 'Contact',
-            'active'    => 'contact',
-            'contact'   => $contact,
-            'location'  => $location
+            'title'             => 'Contact',
+            'active'            => 'contact',
+            'custom_page'       => $custom_page,
+            'preferred_color'   => $preferred_color,
+            'contact'           => $contact,
+            'location'          => $location
         ]);
     }
 
