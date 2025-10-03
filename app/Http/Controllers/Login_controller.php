@@ -64,32 +64,30 @@ class Login_controller extends Controller
      */
     public function update(Request $request)
     {
-        // Get logged in user
-        $record = Auth::user();
+        $record = Login_model::findOrFail(1);
 
-        // Validation
         $rules = [
-            'username'      => ['required'],
-            'first_name'    => ['required'],
-            'last_name'     => ['required'],
-            'email_address' => ['required', 'email'],
-            'password'      => ['nullable', 'confirmed', 'min:14'],
+            'username'              => ['required'],
+            'first_name'            => ['required'],
+            'last_name'             => ['required'],
+            'email_address'         => ['required', 'email'],
+            'password'              => ['nullable', 'min:10'],
+            'password_confirmation' => ['required_with:password', 'same:password'],
         ];
 
-        $validateData = $request->validate($rules);
+        $validated = $request->validate($rules);
 
-        // Hash password if provided
-        if (!empty($validateData['password'])) {
-            $validateData['password'] = Hash::make($validateData['password']);
+        // Handle password
+        if ($request->filled('password')) {
+            if ($request->password !== $request->password_confirmation) {
+                return back()->withErrors(['password_confirmation' => 'Passwords do not match.']);
+            }
+            $validated['password'] = Hash::make($request->password);
         } else {
-            unset($validateData['password']); // don't overwrite password with blank
+            unset($validated['password']); // Remove empty password so it doesn't overwrite with null
         }
 
-        // Update database row
-        $record->update($validateData);
-
-        // Refresh session with updated values
-        Auth::login($record);
+        $record->update($validated);
 
         return redirect('/admin/profile')->with('success', 'Profile Has Been Updated!');
     }
